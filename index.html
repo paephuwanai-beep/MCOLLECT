@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MC IPD3 — M COLLECT ทะเบียนผู้ป่วยในชาย</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233d5654' stroke='%23d4a020' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-size='32' font-weight='700' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -44,6 +45,7 @@ body::before{
   border-radius:50%;
   background:var(--gold);
   z-index:0;
+  pointer-events:none;
 }
 .app{
   position:relative;
@@ -58,7 +60,6 @@ body::before{
   box-shadow:0 30px 60px -20px rgba(40,70,70,.35);
   overflow:hidden;
 }
-/* SIDEBAR & LOGO เดิมจากเวอร์ชันก่อนหน้า */
 .side{background:var(--green);color:#e8f0ef;display:flex;flex-direction:column}
 .brand{padding:30px 20px 22px;text-align:center;background:var(--green-dark);cursor:pointer}
 .logo{
@@ -76,7 +77,7 @@ nav.snav{padding:14px 0;display:flex;flex-direction:column;gap:2px}
 .nav-btn{
   all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;
   padding:13px 26px;font-size:12.5px;letter-spacing:1.1px;font-weight:500;
-  text-transform:uppercase;color:#e6efee;border-radius:0 0 0 28px;transition:.2s;
+  text-transform:uppercase;color:#e6efee;border-radius:0 0 0 28px;transition:background .15s,color .15s;
 }
 .nav-btn svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .nav-btn:hover{background:rgba(255,255,255,.06)}
@@ -95,7 +96,7 @@ main{padding:22px 24px 30px;min-width:0}
 .bar p{font-size:12px;color:var(--mute);margin-top:2px}
 .search-box{
   background:var(--soft);border:1.5px solid transparent;border-radius:999px;
-  padding:8px 16px;display:flex;align-items:center;gap:8px;min-width:220px;transition:.2s;
+  padding:8px 16px;display:flex;align-items:center;gap:8px;min-width:220px;transition:border-color .15s,background .15s;
 }
 .search-box:focus-within{background:#fff;border-color:var(--gold)}
 .search-box input{border:none;outline:none;background:transparent;font:inherit;font-size:13px;color:var(--ink);width:100%}
@@ -103,10 +104,11 @@ main{padding:22px 24px 30px;min-width:0}
 .btn{
   all:unset;cursor:pointer;box-sizing:border-box;padding:10px 20px;border-radius:999px;
   font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;
-  background:var(--soft);color:var(--ink);transition:.2s;text-align:center;
+  background:var(--soft);color:var(--ink);transition:transform .15s,filter .15s;text-align:center;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
 }
 .btn:hover{filter:brightness(.96)}
+.btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn.gold{background:var(--gold);color:#fff}
 .btn.dark{background:var(--green);color:#fff}
@@ -121,45 +123,40 @@ main{padding:22px 24px 30px;min-width:0}
 .g4{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.dash-split{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}
 
 .card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 10px 26px -18px rgba(40,70,70,.25)}
 .ticket{
   all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;
-  min-height:185px;background:#fff;border-radius:24px;padding:22px;transition:.2s;
+  min-height:185px;background:#fff;border-radius:24px;padding:22px;transition:transform .16s,box-shadow .16s;
   box-shadow:0 10px 24px -18px rgba(40,70,70,.25);
 }
-.ticket:hover{transform:translateY(-4px);box-shadow:0 16px 30px -14px rgba(40,70,70,.38)}
+.ticket:hover{transform:translateY(-3px);box-shadow:0 16px 30px -14px rgba(40,70,70,.38)}
 .ticket.featured{background:var(--green);color:#fff}
 .ticket.featured p{color:#d8e5e3}
 .ticket.featured .ic{background:var(--green2);color:var(--gold)}
 .ticket.dashed{border:2px dashed #b9c9c8;background:rgba(255,255,255,.55)}
-.ticket .ic{width:46px;height:46px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--green);transition:.2s}
+.ticket .ic{width:46px;height:46px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--green);transition:background .15s,color .15s}
 .ticket:hover .ic{background:var(--gold);color:#fff}
 .ticket .top{display:flex;justify-content:space-between;align-items:flex-start}
 .ticket h3{font-size:18px;letter-spacing:.8px}
 .ticket p{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.55}
 
-.panel-dark{background:var(--green);color:#fff;border-radius:24px;padding:20px;cursor:pointer;transition:.2s;text-align:left;border:none;display:flex;flex-direction:column;justify-content:space-between;min-height:124px}
+.panel-dark{background:var(--green);color:#fff;border-radius:24px;padding:20px;cursor:pointer;transition:transform .15s,background .15s;text-align:left;border:none;display:flex;flex-direction:column;justify-content:space-between;min-height:128px}
 .panel-dark:hover{transform:translateY(-3px);background:var(--green2)}
 .panel-dark.gold-card{background:#fff;color:var(--ink);border:2px solid var(--gold)}
 .panel-dark.gold-card .stat{color:var(--green)}
 .stat{font-size:34px;font-weight:700;margin-top:8px;color:var(--gold)}
-.stat-l{font-size:12px;opacity:.85;display:flex;justify-content:space-between;align-items:center}
+.stat-l{font-size:12px;opacity:.88;display:flex;justify-content:space-between;align-items:center}
 .mini{font-size:12px;color:var(--mute)}
-.mini-list{display:flex;flex-direction:column;gap:10px}
-.mini-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:18px;background:var(--soft)}
-.mini-row b{font-size:13px;display:block;color:var(--ink)}
-.mini-row small{font-size:11.5px;color:var(--mute)}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
 .seg-group{display:inline-flex;background:var(--soft);padding:4px;border-radius:999px}
-.seg-btn{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);transition:.18s}
+.seg-btn{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;color:var(--mute);transition:background .15s,color .15s}
 .seg-btn.active{background:var(--green);color:#fff}
 
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;padding:10px 12px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);border-bottom:2px dashed #dbe5e5}
+th{text-align:left;padding:10px 12px;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--mute);border-bottom:2px dashed #dbe5e5;white-space:nowrap}
 td{padding:11px 12px;border-bottom:1px dashed #e2ecec;vertical-align:top}
 tr:hover td{background:#f5f9f9}
 
@@ -171,7 +168,7 @@ tr:hover td{background:#f5f9f9}
 
 label{display:block;font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--green);margin:0 0 6px 6px;text-transform:uppercase}
 label i{color:var(--rose);font-style:normal}
-.in,select.in,textarea.in{width:100%;background:var(--soft);border:2px solid transparent;border-radius:999px;padding:10px 16px;font:inherit;font-size:13px;color:var(--ink);transition:.2s}
+.in,select.in,textarea.in{width:100%;background:var(--soft);border:2px solid transparent;border-radius:999px;padding:10px 16px;font:inherit;font-size:13px;color:var(--ink);transition:border-color .15s,background .15s}
 textarea.in{border-radius:20px;resize:vertical}
 .in:focus{outline:none;background:#fff;border-color:var(--gold)}
 .in.err{border-color:var(--rose);background:#fff9f8}
@@ -195,17 +192,13 @@ textarea.in{border-radius:20px;resize:vertical}
 .modal .note{font-size:13.5px;line-height:1.7;background:var(--soft);border-radius:18px;padding:16px;margin:14px 0 20px}
 
 .mobile-bnav{display:none}
-@media(max-width:1024px){
-  .dash-split{grid-template-columns:1fr}
-}
 @media(max-width:820px){
   body{padding:8px 8px 82px}
   .app{grid-template-columns:1fr;border-radius:22px}
   .side{flex-direction:row;flex-wrap:wrap;align-items:center}
   .brand{padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
   .logo{margin:0;width:62px;height:62px;flex:none}.logo b{font-size:20px}.logo span{font-size:9px;margin-top:3px}
-  nav.snav{display:none}
-  .side-foot{display:none}
+  nav.snav,.side-foot{display:none}
   main{padding:16px 14px 24px}
   .search-box{min-width:100%}
   .mobile-bnav{
@@ -242,7 +235,7 @@ textarea.in{border-radius:20px;resize:vertical}
 </div>
 
 <div class="app">
-  <!-- SIDEBAR (คง UI/UX โลโก้และโทนเดิม) -->
+  <!-- SIDEBAR -->
   <aside class="side">
     <div class="brand" onclick="navigateTo('HOME')">
       <div class="logo"><b>MC</b><span>IPD3</span></div>
@@ -257,7 +250,7 @@ textarea.in{border-radius:20px;resize:vertical}
       <button class="nav-btn" data-nav="SETTINGS" onclick="navigateTo('SETTINGS')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>ตั้งค่า</button>
       <button class="nav-btn" onclick="openPdpaModal()"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>PDPA</button>
     </nav>
-    <div class="side-foot">Database<small id="sidebarDbInfo">ฐานข้อมูล: สำเนาของ REFER<br>ชีต: Admit, REFER, DOCTOR, NUR, CHA</small></div>
+    <div class="side-foot">Database<small>ฐานข้อมูล: สำเนาของ REFER<br>ชีต: Admit, REFER, DOCTOR, NUR, CHA</small></div>
   </aside>
 
   <main>
@@ -265,7 +258,7 @@ textarea.in{border-radius:20px;resize:vertical}
     <div class="bar">
       <div>
         <h2 id="pageTitle">หน้าหลัก (HOME)</h2>
-        <p id="syncCaption">ฐานข้อมูล: สำเนาของ REFER • เชื่อมต่อ Google Sheets + GitHub Pages</p>
+        <p id="syncCaption">กำลังเชื่อมต่อฐานข้อมูล...</p>
       </div>
       <div class="row" style="align-items:center">
         <div class="search-box">
@@ -282,11 +275,11 @@ textarea.in{border-radius:20px;resize:vertical}
       <div class="grid g4">
         <button class="ticket featured" onclick="navigateTo('DASHBOARD')">
           <div class="top"><div class="ic">DB</div><span class="chip gold">Dashboard</span></div>
-          <div><h3>DASHBOARD</h3><p>สรุปยอดผู้ป่วย กดดูตารางเต็ม เรียงใหม่-เก่า และสลับตาราง/Card ได้</p></div>
+          <div><h3>DASHBOARD</h3><p>กดการ์ดดูตารางเต็ม เลือกเรียงใหม่-เก่า และสลับตาราง/Card ได้</p></div>
         </button>
         <button class="ticket" onclick="navigateTo('ADMIT')">
           <div class="top"><div class="ic">AD</div><span class="chip">Inpatient</span></div>
-          <div><h3>ADMIT</h3><p>บันทึกผู้ป่วยรับใหม่ วางตารางแยกช่องอัตโนมัติ และบังคับกรอกครบทุกช่อง</p></div>
+          <div><h3>ADMIT</h3><p>บันทึกผู้ป่วยรับใหม่ วันที่อัตโนมัติ (วว ด.ด. ปปปป) และตารางด้านล่าง</p></div>
         </button>
         <button class="ticket" onclick="navigateTo('REFER')">
           <div class="top"><div class="ic">RF</div><span class="chip">Transfer</span></div>
@@ -299,24 +292,24 @@ textarea.in{border-radius:20px;resize:vertical}
       </div>
     </section>
 
-    <!-- DASHBOARD -->
+    <!-- DASHBOARD (เอาส่วนตาราง 2 คอลัมน์ตามภาพ 2 ออก เหลือเฉพาะการ์ดสรุป + เจาะดูตารางเต็ม) -->
     <section id="view-DASHBOARD" class="view hidden">
       <div class="label">
         <span>Dashboard Summary (กดการ์ดเพื่อดูทุกรายการ)</span>
-        <button class="btn sm dark" onclick="syncFromSheets()">รีเฟรชข้อมูล</button>
+        <button class="btn sm dark" onclick="syncFromSheets(true)">รีเฟรชข้อมูล</button>
       </div>
 
       <div class="grid g4">
         <button class="panel-dark gold-card" onclick="openDrilldown('ADMIT', 'ทะเบียน ADMIT ทั้งหมด')">
           <div class="stat-l"><span>ADMIT ทั้งหมด</span><span class="chip">ตารางเต็ม →</span></div>
           <div id="dashAdmitCount" class="stat">0</div>
-          <div class="mini">กดเพื่อดูทุกรายการ เรียงลำดับ และสลับตาราง/Card</div>
+          <div class="mini">กดดูทุกรายการ เรียงลำดับ และสลับตาราง/Card</div>
         </button>
 
         <button class="panel-dark" onclick="openDrilldown('REFER', 'รายการ REFER ทั้งหมด')">
           <div class="stat-l"><span>REFER ทั้งหมด</span><span class="chip gold">ตารางเต็ม →</span></div>
           <div id="dashReferCount" class="stat">0</div>
-          <div class="mini" style="color:#d4e2e0">กดเพื่อดูทุกรายการส่งต่อ</div>
+          <div class="mini" style="color:#d4e2e0">กดดูทุกรายการส่งต่อ</div>
         </button>
 
         <button class="panel-dark" onclick="openDrilldown('REFER_24HR', 'รายการ REFER 24 ชั่วโมง')">
@@ -328,19 +321,8 @@ textarea.in{border-radius:20px;resize:vertical}
         <button class="panel-dark" onclick="navigateTo('SETTINGS')">
           <div class="stat-l"><span>DROPDOWN</span><span class="chip gold">ตั้งค่า</span></div>
           <div id="dashDocCount" class="stat">0</div>
-          <div class="mini" style="color:#d4e2e0">จำนวนรายชื่อแพทย์ (กดตั้งค่าตัวเลือก)</div>
+          <div class="mini" style="color:#d4e2e0">รายชื่อแพทย์ (กดตั้งค่าตัวเลือก)</div>
         </button>
-      </div>
-
-      <div class="dash-split">
-        <div class="card">
-          <div class="label" style="margin-top:0"><span>สรุปตามกลุ่มผู้ป่วย</span><button class="btn sm" onclick="openDrilldown('ADMIT', 'ทะเบียน ADMIT ทั้งหมด')">เปิดดูทั้งหมด</button></div>
-          <div id="groupSummaryList" class="mini-list"></div>
-        </div>
-        <div class="card">
-          <div class="label" style="margin-top:0"><span>รายการ REFER ล่าสุด</span><button class="btn sm" onclick="navigateTo('REFER')">ไปที่ REFER</button></div>
-          <div id="dashRecentRefer" class="mini-list"></div>
-        </div>
       </div>
 
       <!-- DRILLDOWN FULL EXPLORER -->
@@ -379,14 +361,14 @@ textarea.in{border-radius:20px;resize:vertical}
             <button type="button" class="btn sm" onclick="clearSmartPaste()">ล้าง</button>
           </div>
         </div>
-        <textarea id="smartPasteInput" rows="2" class="in" placeholder="ตัวอย่าง: 2/12/2026	เช้า	1	690004285	0068617	นายเดช เรืองเจริญ	91 ปี	57 หมู่ 04 ต.ดงกลาง อ.คอนสาร จ.ชัยภูมิ	# severe HT	อายุรกรรม	พญ.วราภรณ์ ศรีพงษ์(ว76173)"></textarea>
+        <textarea id="smartPasteInput" rows="2" class="in" placeholder="ตัวอย่าง: 02 ธ.ค. 2569	เช้า	1	690004285	0068617	นายเดช เรืองเจริญ	91 ปี	57 หมู่ 04 ต.ดงกลาง อ.คอนสาร จ.ชัยภูมิ	# severe HT	อายุรกรรม	พญ.วราภรณ์ ศรีพงษ์(ว76173)"></textarea>
         <p id="parseStatusMsg" class="mini" style="margin-top:8px"></p>
       </div>
 
-      <form id="admitForm" onsubmit="handleAdmitSubmit(event)" novalidate class="card grid" style="gap:14px">
+      <form id="admitForm" onsubmit="handleAdmitSubmit(event)" novalidate class="card grid" style="gap:14px;margin-bottom:18px">
         <div class="label" style="margin:0"><span>แบบฟอร์มบันทึก ADMIT (บังคับกรอกทุกช่อง)</span></div>
         <div class="grid f4">
-          <div><label>วันที่ <i>*</i></label><input class="in req-admit" type="text" name="วันที่" placeholder="เช่น 2/12/2026"></div>
+          <div><label>วันที่ (วว ด.ด. ปปปป) <i>*</i></label><input id="admitDateInput" class="in req-admit" type="date" name="วันที่"></div>
           <div><label>เวร <i>*</i></label><select class="in req-admit" name="เวร"><option value="">-- เลือกเวร --</option><option>เช้า</option><option>บ่าย</option><option>ดึก</option></select></div>
           <div><label>ลำดับที่ <i>*</i></label><input class="in req-admit" type="text" name="ลำดับที่" placeholder="เช่น 1"></div>
           <div><label>AN <i>*</i></label><input class="in req-admit" type="text" name="AN" placeholder="เช่น 690004285"></div>
@@ -411,6 +393,27 @@ textarea.in{border-radius:20px;resize:vertical}
           <button id="submitAdmitBtn" type="submit" class="btn gold">บันทึกข้อมูล ADMIT</button>
         </div>
       </form>
+
+      <!-- ตารางผู้ป่วย ADMIT ที่ลงบันทึกไว้แล้ว -->
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h3 style="color:var(--green)">รายชื่อผู้ป่วย ADMIT ที่บันทึกไว้แล้ว</h3>
+            <p id="admitListMeta" class="mini"></p>
+          </div>
+          <div class="row" style="align-items:center">
+            <div class="seg-group">
+              <button id="admSortNewBtn" class="seg-btn active" onclick="setAdmitSort('desc')">ใหม่ไปเก่า</button>
+              <button id="admSortOldBtn" class="seg-btn" onclick="setAdmitSort('asc')">เก่าไปใหม่</button>
+            </div>
+            <div class="seg-group">
+              <button id="admModeTableBtn" class="seg-btn active" onclick="setAdmitMode('table')">แบบตาราง</button>
+              <button id="admModeCardBtn" class="seg-btn" onclick="setAdmitMode('card')">แบบ Card</button>
+            </div>
+          </div>
+        </div>
+        <div id="admitListContainer"></div>
+      </div>
     </section>
 
     <!-- REFER -->
@@ -422,7 +425,7 @@ textarea.in{border-radius:20px;resize:vertical}
         <div class="grid f4">
           <div><label>AN (ดึงทะเบียนอัตโนมัติ) <i>*</i></label><input id="referAnInput" class="in req-refer" type="text" name="AN" placeholder="กรอกเลข AN..." oninput="lookupPatientByAN(this.value)"></div>
           <div><label>HN <i>*</i></label><input id="referHnInput" class="in req-refer" type="text" name="HN" placeholder="HN"></div>
-          <div><label>วันที่ <i>*</i></label><input class="in req-refer" type="text" name="วันที่" placeholder="เช่น 2/12/2569"></div>
+          <div><label>วันที่ (วว ด.ด. ปปปป) <i>*</i></label><input id="referDateInput" class="in req-refer" type="date" name="วันที่"></div>
           <div><label>Refer 24 hr <i>*</i></label><select class="in req-refer" name="Refer 24 hr"><option value="">-- เลือก --</option><option>ไม่ใช่ 24 ชั่วโมง</option><option>REFER 24 ชั่วโมง</option></select></div>
         </div>
 
@@ -537,10 +540,75 @@ textarea.in{border-radius:20px;resize:vertical}
 </nav>
 
 <script>
-const DEAD_MENU_URL = "https://script.google.com/macros/s/AKfycbylNMoVzsKJWLje_05h_OrLd1qnSIAruTT45EZzmVwjT-PTjHAvgQzpZmo3R4WSkZgd/exec"; // ใส่ลิงก์เมนู DEAD เมื่อส่งมาเพิ่มเติม
-const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx4hwlEOHJdb5mBfzBGutAzDsH6COtWiSYwi8iS1BDMMcMpvjucyW37DqwvH3oPZRiJlQ/exec"; // ใส่ Web App URL ของ Google Apps Script
+const DEAD_MENU_URL = "";
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx4hwlEOHJdb5mBfzBGutAzDsH6COtWiSYwi8iS1BDMMcMpvjucyW37DqwvH3oPZRiJlQ/exec";
+const CACHE_KEY = "mc_ipd3_cache_v1";
 
 const $ = (id) => document.getElementById(id);
+
+const THAI_MONTHS_SHORT = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+
+// คืนค่าวันที่ปัจจุบันสำหรับ input[type="date"] (YYYY-MM-DD)
+function getTodayISO(){
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+// แปลงวันที่ทุกรูปแบบให้เป็น "วว ด.ด. ปปปป" (พ.ศ.)
+function formatThaiDateShort(raw){
+  if (!raw) return "-";
+  const str = String(raw).trim();
+  if (/^\d{2}\s[ก-ฮ]{1,3}\.\s\d{4}$/.test(str)) return str;
+
+  let dObj = null;
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)){
+    const [y, m, d] = str.slice(0, 10).split("-").map(Number);
+    dObj = new Date(y, m - 1, d);
+  } else if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)){
+    const [a, b, yRaw] = str.split("/").map(Number);
+    const y = yRaw > 2400 ? yRaw - 543 : yRaw;
+    dObj = new Date(y, b - 1, a);
+  } else {
+    const parsed = new Date(str);
+    if (!isNaN(parsed.getTime())) dObj = parsed;
+  }
+
+  if (!dObj || isNaN(dObj.getTime())) return str;
+  const day = String(dObj.getDate()).padStart(2, "0");
+  const mon = THAI_MONTHS_SHORT[dObj.getMonth()] || "";
+  const yearBE = dObj.getFullYear() + 543;
+  return `${day} ${mon} ${yearBE}`;
+}
+
+// แปลงข้อความวันที่กลับเป็น YYYY-MM-DD สำหรับใส่ใน input[type="date"]
+function toInputDateValue(raw){
+  if (!raw) return getTodayISO();
+  const str = String(raw).trim();
+  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)){
+    const [d, m, yRaw] = str.split("/").map(Number);
+    const y = yRaw > 2400 ? yRaw - 543 : yRaw;
+    return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  }
+  const mThai = str.match(/^(\d{1,2})\s([ก-ฮ]{1,3}\.)\s(\d{4})$/);
+  if (mThai){
+    const d = Number(mThai[1]);
+    const idx = THAI_MONTHS_SHORT.indexOf(mThai[2]);
+    let y = Number(mThai[3]);
+    if (y > 2400) y -= 543;
+    if (idx >= 0) return `${y}-${String(idx+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+  }
+  return getTodayISO();
+}
+
+function setDefaultDates(){
+  const today = getTodayISO();
+  if ($("admitDateInput")) $("admitDateInput").value = today;
+  if ($("referDateInput")) $("referDateInput").value = today;
+}
 
 const DEFAULT_DROPDOWNS = {
   doctors: [
@@ -568,7 +636,10 @@ let dropdowns = JSON.parse(localStorage.getItem("mc_dropdowns_v1") || "null") ||
 let admitRecords = [];
 let referRecords = [];
 let searchQuery = "";
+let searchTimer = null;
+
 let drillState = { type: "ADMIT", title: "", sort: "desc", mode: "table" };
+let admitListState = { sort: "desc", mode: "table" };
 let referState = { sort: "desc", mode: "table" };
 
 function openPdpaModal(){ $("pdpaModal").classList.remove("hidden"); }
@@ -591,15 +662,20 @@ function navigateTo(view){
   });
   $("pageTitle").textContent = VIEW_TITLES[view] || "M COLLECT";
   if (view === "DASHBOARD") renderDashboard();
+  if (view === "ADMIT") renderAdmitList();
   if (view === "REFER") renderReferList();
   if (view === "SETTINGS") renderSettingsUI();
-  window.scrollTo({top: 0, behavior: "smooth"});
+  requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
 }
 
 function handleGlobalSearch(q){
-  searchQuery = (q || "").trim().toLowerCase();
-  if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
-  renderReferList();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchQuery = (q || "").trim().toLowerCase();
+    if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
+    if (!$("view-ADMIT").classList.contains("hidden")) renderAdmitList();
+    if (!$("view-REFER").classList.contains("hidden")) renderReferList();
+  }, 120);
 }
 
 function renderAllDropdownSelects(){
@@ -708,7 +784,13 @@ function parseTableRowToAdmit(){
   const form = $("admitForm"); let n = 0;
   order.forEach((f, i) => {
     const el = form.elements[f];
-    if (el && parts[i]) { el.value = parts[i]; n++; }
+    if (!el || !parts[i]) return;
+    if (el.type === "date") {
+      el.value = toInputDateValue(parts[i]);
+    } else {
+      el.value = parts[i];
+    }
+    n++;
   });
   st.style.color = "var(--ok)";
   st.textContent = `แยกข้อมูลลงฟอร์มแล้ว ${n} ช่อง กรุณาตรวจสอบความครบถ้วนก่อนกดบันทึก`;
@@ -716,9 +798,16 @@ function parseTableRowToAdmit(){
 
 function resetAdmitForm(){
   $("admitForm").reset();
+  setDefaultDates();
   $("admitErrorAlert").classList.add("hidden");
   $("admitSuccessAlert").classList.add("hidden");
   document.querySelectorAll(".req-admit").forEach(e => e.classList.remove("err"));
+}
+
+function saveCache(){
+  try {
+    sessionStorage.setItem(CACHE_KEY, JSON.stringify({ admit: admitRecords, refer: referRecords, ts: Date.now() }));
+  } catch (_) {}
 }
 
 async function handleAdmitSubmit(ev){
@@ -727,7 +816,8 @@ async function handleAdmitSubmit(ev){
   eb.classList.add("hidden"); sb.classList.add("hidden");
   const missing = [], payload = {};
   form.querySelectorAll(".req-admit").forEach(el => {
-    const v = (el.value || "").trim();
+    let v = (el.value || "").trim();
+    if (el.name === "วันที่" && v) v = formatThaiDateShort(v);
     payload[el.name] = v;
     el.classList.toggle("err", !v);
     if (!v) missing.push(el.name);
@@ -748,10 +838,13 @@ async function handleAdmitSubmit(ev){
       });
     }
     admitRecords.push({ _order: Date.now(), ...payload });
+    saveCache();
     renderDashboard();
-    sb.textContent = `บันทึกข้อมูล ADMIT สำเร็จ (AN: ${payload.AN} — ${payload["ชื่อ-นามสกุล"]})`;
+    renderAdmitList();
+    sb.textContent = `บันทึกข้อมูล ADMIT สำเร็จ (${payload["วันที่"]} • AN: ${payload.AN} — ${payload["ชื่อ-นามสกุล"]})`;
     sb.classList.remove("hidden");
     form.reset();
+    setDefaultDates();
   } catch (e) {
     eb.textContent = "เกิดข้อผิดพลาดในการบันทึกข้อมูล";
     eb.classList.remove("hidden");
@@ -762,6 +855,7 @@ async function handleAdmitSubmit(ev){
 
 function resetReferForm(){
   $("referForm").reset();
+  setDefaultDates();
   $("referErrorAlert").classList.add("hidden");
   $("referSuccessAlert").classList.add("hidden");
   document.querySelectorAll(".req-refer").forEach(e => e.classList.remove("err"));
@@ -774,7 +868,8 @@ async function handleReferSubmit(ev){
   eb.classList.add("hidden"); sb.classList.add("hidden");
   const missing = [], payload = {};
   form.querySelectorAll(".req-refer").forEach(el => {
-    const v = (el.value || "").trim();
+    let v = (el.value || "").trim();
+    if (el.name === "วันที่" && v) v = formatThaiDateShort(v);
     payload[el.name] = v;
     el.classList.toggle("err", !v);
     if (!v) missing.push(el.name);
@@ -796,11 +891,13 @@ async function handleReferSubmit(ev){
       });
     }
     referRecords.push({ _order: Date.now(), ...payload });
+    saveCache();
     renderDashboard();
     renderReferList();
-    sb.textContent = `บันทึกข้อมูล REFER สำเร็จ (AN: ${payload.AN} — ${payload["ชื่อ-นามสกุล"]})`;
+    sb.textContent = `บันทึกข้อมูล REFER สำเร็จ (${payload["วันที่"]} • AN: ${payload.AN} — ${payload["ชื่อ-นามสกุล"]})`;
     sb.classList.remove("hidden");
     form.reset();
+    setDefaultDates();
     lookupPatientByAN("");
   } catch (e) {
     eb.textContent = "เกิดข้อผิดพลาดในการบันทึกข้อมูล REFER";
@@ -816,21 +913,6 @@ function renderDashboard(){
   $("dashReferCount").textContent = referRecords.length;
   $("dashRefer24Count").textContent = r24;
   $("dashDocCount").textContent = dropdowns.doctors.length;
-
-  const groupMap = {};
-  admitRecords.forEach(r => {
-    const g = r["กลุ่มผู้ป่วย"] || "ไม่ระบุกลุ่ม";
-    groupMap[g] = (groupMap[g] || 0) + 1;
-  });
-  const entries = Object.entries(groupMap);
-  $("groupSummaryList").innerHTML = entries.length
-    ? entries.map(([g, cnt]) => `<div class="mini-row"><div><b>${esc(g)}</b><small>กลุ่มผู้ป่วยในทะเบียน Admit</small></div><span class="chip">${cnt} ราย</span></div>`).join("")
-    : `<div class="mini">ยังไม่มีข้อมูลในทะเบียน Admit</div>`;
-
-  const recentRef = [...referRecords].slice(-5).reverse();
-  $("dashRecentRefer").innerHTML = recentRef.length
-    ? recentRef.map(r => `<div class="mini-row"><div><b>${esc(r["ชื่อ-นามสกุล"] || "-")}</b><small>AN ${esc(r["AN"] || "-")} • ${esc(r["สถานที่/ปลายทาง"] || "-")}</small></div><span class="chip">${esc(r["วันที่"] || "-")}</span></div>`).join("")
-    : `<div class="mini">ยังไม่มีรายการ REFER</div>`;
 }
 
 function openDrilldown(type, title){
@@ -838,7 +920,7 @@ function openDrilldown(type, title){
   drillState.title = title;
   $("drilldownPanel").classList.remove("hidden");
   renderDrilldown();
-  $("drilldownPanel").scrollIntoView({behavior: "smooth"});
+  requestAnimationFrame(() => $("drilldownPanel").scrollIntoView({ behavior: "smooth" }));
 }
 function closeDrilldown(){ $("drilldownPanel").classList.add("hidden"); }
 
@@ -853,6 +935,19 @@ function setDisplayMode(mode){
   $("modeTableBtn").classList.toggle("active", mode === "table");
   $("modeCardBtn").classList.toggle("active", mode === "card");
   renderDrilldown();
+}
+
+function setAdmitSort(order){
+  admitListState.sort = order;
+  $("admSortNewBtn").classList.toggle("active", order === "desc");
+  $("admSortOldBtn").classList.toggle("active", order === "asc");
+  renderAdmitList();
+}
+function setAdmitMode(mode){
+  admitListState.mode = mode;
+  $("admModeTableBtn").classList.toggle("active", mode === "table");
+  $("admModeCardBtn").classList.toggle("active", mode === "card");
+  renderAdmitList();
 }
 
 function setReferSort(order){
@@ -886,6 +981,12 @@ function renderDrilldown(){
   $("drilldownContainer").innerHTML = buildRecordsMarkup(rows, drillState.type.startsWith("REFER") ? "REFER" : "ADMIT", drillState.mode);
 }
 
+function renderAdmitList(){
+  const rows = getFilteredSorted(admitRecords, admitListState.sort);
+  $("admitListMeta").textContent = `ทั้งหมด ${rows.length} รายการ • เรียงจาก${admitListState.sort === "desc" ? "ใหม่ไปเก่า" : "เก่าไปใหม่"}`;
+  $("admitListContainer").innerHTML = buildRecordsMarkup(rows, "ADMIT", admitListState.mode);
+}
+
 function renderReferList(){
   const rows = getFilteredSorted(referRecords, referState.sort);
   $("referListMeta").textContent = `ทั้งหมด ${rows.length} รายการ • เรียงจาก${referState.sort === "desc" ? "ใหม่ไปเก่า" : "เก่าไปใหม่"}`;
@@ -897,7 +998,7 @@ function buildRecordsMarkup(rows, kind, mode){
   if (mode === "card"){
     return `<div class="rec-cards">` + rows.map(r => `
       <div class="rec-card">
-        <div class="head"><span class="chip">${esc(r["วันที่"] || "-")}</span><span class="mini">AN: <b>${esc(r["AN"] || "-")}</b></span></div>
+        <div class="head"><span class="chip">${esc(formatThaiDateShort(r["วันที่"]))}</span><span class="mini">AN: <b>${esc(r["AN"] || "-")}</b></span></div>
         <div class="title">${esc(r["ชื่อ-นามสกุล"] || "-")}</div>
         <div class="meta">
           HN: ${esc(r["HN"] || "-")} • อายุ: ${esc(r["อายุ"] || "-")}<br>
@@ -913,7 +1014,7 @@ function buildRecordsMarkup(rows, kind, mode){
       <thead><tr><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>24 hr</th><th>วินิจฉัยล่าสุด/แรกรับ</th><th>ปลายทาง</th></tr></thead>
       <tbody>` + rows.map(r => `
         <tr>
-          <td>${esc(r["วันที่"] || "-")}</td><td><b>${esc(r["AN"] || "-")}</b></td><td>${esc(r["HN"] || "-")}</td>
+          <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td><b>${esc(r["AN"] || "-")}</b></td><td>${esc(r["HN"] || "-")}</td>
           <td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(r["อายุ"] || "-")}</td>
           <td><span class="chip">${esc(r["Refer 24 hr"] || "-")}</span></td>
           <td>${esc(r["วินิจฉัยล่าสุด(Refer)"] || r["วินิจฉัยแรกรับ"] || "-")}</td><td>${esc(r["สถานที่/ปลายทาง"] || "-")}</td>
@@ -924,17 +1025,39 @@ function buildRecordsMarkup(rows, kind, mode){
     <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>วินิจฉัย</th><th>กลุ่มผู้ป่วย</th><th>แพทย์</th></tr></thead>
     <tbody>` + rows.map(r => `
       <tr>
-        <td>${esc(r["วันที่"] || "-")}</td><td>${esc(r["เวร"] || "-")}</td><td><b>${esc(r["AN"] || "-")}</b></td>
+        <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td>${esc(r["เวร"] || "-")}</td><td><b>${esc(r["AN"] || "-")}</b></td>
         <td>${esc(r["HN"] || "-")}</td><td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(r["อายุ"] || "-")}</td>
         <td>${esc(r["วินิจฉัย"] || "-")}</td><td><span class="chip">${esc(r["กลุ่มผู้ป่วย"] || "-")}</span></td><td>${esc(r["แพทย์"] || "-")}</td>
       </tr>
     `).join("") + `</tbody></table></div>`;
 }
 
-async function syncFromSheets(){
+function hydrateFromCache(){
+  try {
+    const raw = sessionStorage.getItem(CACHE_KEY);
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed.admit) && Array.isArray(parsed.refer)){
+      admitRecords = parsed.admit;
+      referRecords = parsed.refer;
+      $("syncCaption").textContent = `ซิงก์ล่าสุดสำเร็จ • Admit ${admitRecords.length} ราย • Refer ${referRecords.length} ราย`;
+      renderDashboard();
+      renderAdmitList();
+      renderReferList();
+      return true;
+    }
+  } catch (_) {}
+  return false;
+}
+
+async function syncFromSheets(forceRefresh = false){
+  if (!forceRefresh && hydrateFromCache()){
+    return;
+  }
   if (!GAS_WEBAPP_URL.trim()){
-    $("syncCaption").textContent = "ฐานข้อมูล: สำเนาของ REFER • รอใส่ GAS_WEBAPP_URL เพื่อดึงข้อมูลสดจาก Sheet";
+    $("syncCaption").textContent = "ฐานข้อมูล: สำเนาของ REFER";
     renderDashboard();
+    renderAdmitList();
     renderReferList();
     return;
   }
@@ -955,6 +1078,7 @@ async function syncFromSheets(){
         localStorage.setItem("mc_dropdowns_v1", JSON.stringify(dropdowns));
         renderAllDropdownSelects();
       }
+      saveCache();
       $("syncCaption").textContent = `ซิงก์ล่าสุดสำเร็จ • Admit ${admitRecords.length} ราย • Refer ${referRecords.length} ราย`;
     }
   } catch (e) {
@@ -962,13 +1086,16 @@ async function syncFromSheets(){
     $("syncCaption").textContent = "ไม่สามารถซิงก์ข้อมูลจาก Google Sheets ได้";
   }
   renderDashboard();
+  renderAdmitList();
   renderReferList();
 }
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
+setDefaultDates();
 renderAllDropdownSelects();
 renderDashboard();
+renderAdmitList();
 renderReferList();
 syncFromSheets();
 </script>
