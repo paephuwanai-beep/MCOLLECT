@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC IPD3 — M COLLECT ทะเบียนผู้ป่วยในชาย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e3eeee;--panel:#e0e9e9;--green:#3d5654;--green2:#456360;--gold:#d4a020;--ink:#3a4f4d;--mute:#7a8f8d;--card:#fff;--soft:#e8f0f0;--rose:#b4534b}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Google Sans','Product Sans','Sarabun',sans-serif;background:var(--bg);color:var(--ink);padding:20px;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;top:-120px;left:-120px;width:380px;height:380px;border-radius:50%;background:var(--gold);z-index:0}
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto;min-height:calc(100vh - 40px);display:grid;grid-template-columns:240px 1fr;background:var(--panel);border-radius:28px;box-shadow:0 30px 60px -20px rgba(40,70,70,.35);overflow:hidden}
+.side{background:var(--green);color:#e8f0ef;display:flex;flex-direction:column}
+.brand{padding:32px 20px 22px;text-align:center;background:#3a504e}
+.logo{width:92px;height:92px;border-radius:50%;margin:0 auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--green2);border:3px solid var(--gold);color:#fff;line-height:1}
+.logo b{font-size:30px;font-weight:700;letter-spacing:1px}
+.logo span{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-top:4px}
+.brand h1{font-size:17px;letter-spacing:1.5px;color:#fff}
+.brand p{font-size:12px;opacity:.8;margin-top:5px;font-weight:500}
+nav{padding:14px 0;display:flex;flex-direction:column;gap:2px}
+.nav-btn{all:unset;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 26px;font-size:13px;letter-spacing:1.2px;font-weight:500;text-transform:uppercase;color:#e6efee;border-radius:0 0 0 28px;transition:.2s}
+.nav-btn svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav-btn:hover{background:rgba(255,255,255,.06)}
+.nav-btn.active{background:var(--panel);color:var(--green);margin-left:14px;padding-left:12px;border-radius:28px 0 0 28px;font-weight:600}
+.side-foot{margin-top:auto;padding:20px 26px;font-size:11px;color:var(--gold);letter-spacing:1.2px;text-transform:uppercase}
+.side-foot small{display:block;color:#cfdad9;text-transform:none;letter-spacing:0;margin-top:6px;line-height:1.5}
+main{padding:22px 24px 28px;min-width:0}
+.view.hidden,.hidden{display:none!important}
+.bar{background:#fff;border-radius:26px;padding:20px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.bar h2{font-size:20px;letter-spacing:.5px;flex:1;min-width:200px}
+.bar p{font-size:12px;color:var(--mute);margin-top:2px}
+.btn{all:unset;cursor:pointer;box-sizing:border-box;padding:11px 24px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;background:var(--soft);color:var(--ink);transition:.2s;text-align:center}
+.btn:hover{filter:brightness(.96)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#fff}
+.btn.dark{background:var(--green);color:#fff}
+.chip{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--soft);font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--green)}
+.label{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin:0 4px 14px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border-radius:24px;padding:22px}
+.ticket{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;background:#fff;border-radius:24px;padding:22px;transition:.2s;position:relative}
+.ticket:hover{transform:translateY(-4px);box-shadow:0 16px 30px -14px rgba(40,70,70,.4)}
+.ticket .ic{width:46px;height:46px;border-radius:16px;background:var(--soft);display:grid;place-items:center;font-weight:700;color:var(--green)}
+.ticket:hover .ic{background:var(--gold);color:#fff}
+.ticket .top{display:flex;justify-content:space-between;align-items:flex-start}
+.ticket h3{font-size:19px;letter-spacing:1px}
+.ticket p{font-size:12px;color:var(--mute);margin-top:6px;line-height:1.55}
+.ticket.dashed{border:2px dashed #b9c9c8;background:transparent}
+.panel-dark{background:var(--green);color:#fff;border-radius:24px;padding:22px}
+.stat{font-size:38px;font-weight:600;margin-top:8px;color:var(--gold)}
+.stat-l{font-size:12px;opacity:.8}
+.mini{font-size:12px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--mute);border-bottom:2px dashed #dbe5e5}
+td{padding:12px;border-bottom:1px dashed #dbe5e5}
+.tw{overflow-x:auto}
+label{display:block;font-size:11px;font-weight:600;letter-spacing:.8px;color:var(--green);margin:0 0 6px 6px;text-transform:uppercase}
+label i{color:var(--rose);font-style:normal}
+.in,select.in,textarea.in{width:100%;background:var(--soft);border:2px solid transparent;border-radius:999px;padding:11px 18px;font:inherit;font-size:13px;color:var(--ink);transition:.2s}
+textarea.in{border-radius:20px;resize:vertical}
+.in:focus{outline:none;background:#fff;border-color:var(--gold)}
+.in.err{border-color:var(--rose)}
+.f4{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.f2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.alert{border-radius:18px;padding:12px 16px;font-size:13px;font-weight:500}
+.alert.e{background:#f8e3e0;color:var(--rose)}
+.alert.s{background:#dcefe3;color:#2f6b47}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.modal{position:fixed;inset:0;background:rgba(30,50,50,.55);backdrop-filter:blur(4px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:28px;max-width:520px;width:100%;padding:28px}
+.modal h3{font-size:18px;margin:10px 0}
+.modal .note{font-size:13.5px;line-height:1.7;background:var(--soft);border-radius:18px;padding:16px;margin:14px 0 20px}
+@media(max-width:820px){
+ body{padding:8px}
+ .app{grid-template-columns:1fr;border-radius:22px}
+ .side{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .brand{padding:14px 16px;display:flex;gap:12px;align-items:center;text-align:left;width:100%}
+ .logo{margin:0;width:62px;height:62px;flex:none}.logo b{font-size:20px}.logo span{font-size:9px;margin-top:3px}
+ nav{flex-direction:row;overflow-x:auto;width:100%;padding:8px 10px}
+ .nav-btn{padding:10px 14px;border-radius:999px;white-space:nowrap}
+ .nav-btn.active{margin:0;padding-left:14px;border-radius:999px}
+ .side-foot{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="pdpaModal" class="modal">
+  <div class="box">
+    <span class="chip" style="background:#f6e7bd;color:#8a6410">PDPA NOTICE</span>
+    <h3>ข้อควรระวังด้านการคุ้มครองข้อมูลส่วนบุคคล</h3>
+    <p class="note">การนำชุดข้อมูล ชื่อ นามสกุล อายุ ที่อยู่ และผลการวินิจฉัยโรค ของผู้อื่นไปเผยแพร่โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดกฎหมายอย่างร้ายแรง เนื่องจากเป็นการนำข้อมูลส่วนบุคคลทั่วไปมารวมกับ "ข้อมูลสุขภาพ" ซึ่งเป็นข้อมูลส่วนบุคคลอ่อนไหว (Sensitive Data) ตาม มาตรา 26 แห่ง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และยังอาจผิดกฎหมายเฉพาะด้านสาธารณสุขร่วมด้วย</p>
+    <div class="row"><button id="acceptPdpaBtn" class="btn gold" type="button">รับทราบและเข้าสู่ระบบ</button></div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo"><b>MC</b><span>IPD3</span></div>
+      <div><h1>M COLLECT</h1><p>ทะเบียนผู้ป่วยในชาย</p></div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-nav="HOME" onclick="navigateTo('HOME')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+      <button class="nav-btn" data-nav="DASHBOARD" onclick="navigateTo('DASHBOARD')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</button>
+      <button class="nav-btn" data-nav="ADMIT" onclick="navigateTo('ADMIT')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Admit</button>
+      <button class="nav-btn" data-nav="REFER" onclick="navigateTo('REFER')"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Refer</button>
+      <button class="nav-btn" data-nav="DEAD" onclick="handleDeadMenu()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Dead</button>
+      <button class="nav-btn" onclick="openPdpaModal()"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>PDPA</button>
+    </nav>
+    <div class="side-foot">Database<small>ฐานข้อมูล: สำเนาของ REFER<br>ชีต: Admit, REFER, HHC, Palliative, Death</small></div>
+  </aside>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-HOME" class="view">
+      <div class="bar">
+        <div><h2>หน้าหลัก (HOME)</h2><p>ระบบรวบรวมข้อมูลผู้ป่วยและการส่งต่อ • ฐานข้อมูล สำเนาของ REFER</p></div>
+        <button class="btn gold" onclick="navigateTo('ADMIT')">+ ADMIT</button>
+      </div>
+      <div class="label"><span>Menu (4)</span><span class="chip">เลือกการ์ดเพื่อเริ่มต้น</span></div>
+      <div class="grid g4">
+        <button class="ticket" onclick="navigateTo('DASHBOARD')">
+          <div class="top"><div class="ic">DB</div><span class="chip">Overview</span></div>
+          <div><h3>DASHBOARD</h3><p>สรุปภาพรวมจำนวนผู้ป่วย Admit, Refer และแยกตามกลุ่มผู้ป่วย</p></div>
+        </button>
+        <button class="ticket" onclick="navigateTo('ADMIT')">
+          <div class="top"><div class="ic">AD</div><span class="chip">Inpatient</span></div>
+          <div><h3>ADMIT</h3><p>บันทึกข้อมูลผู้ป่วยรับใหม่ วางข้อมูลจากตารางแยกช่องอัตโนมัติ</p></div>
+        </button>
+        <button class="ticket" onclick="navigateTo('REFER')">
+          <div class="top"><div class="ic">RF</div><span class="chip">Transfer</span></div>
+          <div><h3>REFER</h3><p>จัดการและบันทึกข้อมูลการส่งต่อผู้ป่วยไปยังสถานพยาบาลปลายทาง</p></div>
+        </button>
+        <button class="ticket dashed" onclick="handleDeadMenu()">
+          <div class="top"><div class="ic">DD</div><span class="chip">รอเชื่อมลิงก์</span></div>
+          <div><h3>DEAD</h3><p>ช่องลิงก์เมนู DEAD (เว้นไว้พร้อมตั้งค่าลิงก์ปลายทางทันทีเมื่อส่งมา)</p></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-DASHBOARD" class="view hidden">
+      <div class="bar">
+        <div><h2>Dashboard</h2><p id="dbSyncStatus">สรุปสถานะข้อมูลจากฐานข้อมูล สำเนาของ REFER</p></div>
+        <div class="row">
+          <button class="btn" onclick="loadSheetDashboard()">รีเฟรชข้อมูล</button>
+          <button class="btn gold" onclick="navigateTo('ADMIT')">+ บันทึกข้อมูล ADMIT</button>
+        </div>
+      </div>
+      <div class="grid g3" style="margin-bottom:18px">
+        <div class="panel-dark"><div class="stat-l">ยอดรวม ADMIT ในฐานข้อมูล</div><div id="statAdmitCount" class="stat">0</div></div>
+        <div class="panel-dark"><div class="stat-l">ยอดรวม REFER ในฐานข้อมูล</div><div id="statReferCount" class="stat">0</div></div>
+        <div class="panel-dark"><div class="stat-l">สถานะเมนู DEAD</div><div id="statDeadStatus" style="font-size:16px;font-weight:600;margin-top:16px;color:var(--gold)">รอระบุลิงก์เพิ่มเติม</div></div>
+      </div>
+      <div class="card">
+        <div class="label" style="margin-top:0">รายการบันทึกล่าสุดจากชีต Admit</div>
+        <div class="tw"><table>
+          <thead><tr><th>หมวด</th><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>วินิจฉัย</th></tr></thead>
+          <tbody id="recentActivityBody"><tr><td colspan="6" class="mini" style="text-align:center;padding:24px">กำลังโหลดข้อมูลจาก Google Sheets...</td></tr></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ADMIT -->
+    <section id="view-ADMIT" class="view hidden">
+      <div class="bar">
+        <div><h2>บันทึกข้อมูลผู้ป่วยรับใหม่ (ADMIT)</h2><p>วางข้อมูลจากตารางเพื่อแยกช่องอัตโนมัติ และบังคับกรอกครบทุกช่องก่อนบันทึก</p></div>
+        <button class="btn" onclick="navigateTo('HOME')">กลับ HOME</button>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div><div class="label" style="margin:0">Auto-Split Parser</div><p class="mini">วาง 1 แถวจากตาราง (คั่นด้วย Tab หรือ |) ระบบจะแยกใส่ช่องให้อัตโนมัติ</p></div>
+          <div class="row"><button type="button" class="btn dark" onclick="parseTableRowToAdmit()">แยกข้อมูลลงช่อง</button><button type="button" class="btn" onclick="clearSmartPaste()">ล้าง</button></div>
+        </div>
+        <textarea id="smartPasteInput" rows="2" class="in" placeholder="ตัวอย่าง: 2/12/2026	เช้า	1	690004285	0068617	นายเดช เรืองเจริญ	91 ปี	57 หมู่ 04 ต.ดงกลาง อ.คอนสาร จ.ชัยภูมิ	# severe HT	อายุรกรรม	พญ.วราภรณ์ ศรีพงษ์(ว76173)"></textarea>
+        <p id="parseStatusMsg" class="mini" style="margin-top:8px"></p>
+      </div>
+
+      <form id="admitForm" onsubmit="handleAdmitSubmit(event)" novalidate class="card" style="display:grid;gap:16px">
+        <div class="grid f4">
+          <div><label>วันที่ <i>*</i></label><input class="in req-field" type="text" name="วันที่" placeholder="เช่น 2/12/2026"></div>
+          <div><label>เวร <i>*</i></label><select class="in req-field" name="เวร"><option value="">-- เลือกเวร --</option><option>เช้า</option><option>บ่าย</option><option>ดึก</option></select></div>
+          <div><label>ลำดับที่ <i>*</i></label><input class="in req-field" type="text" name="ลำดับที่" placeholder="เช่น 1"></div>
+          <div><label>AN <i>*</i></label><input class="in req-field" type="text" name="AN" placeholder="เช่น 690004285"></div>
+          <div><label>HN <i>*</i></label><input class="in req-field" type="text" name="HN" placeholder="เช่น 0068617"></div>
+          <div><label>อายุ <i>*</i></label><input class="in req-field" type="text" name="อายุ" placeholder="เช่น 65 ปี"></div>
+        </div>
+        <div class="grid f2">
+          <div><label>ชื่อ-นามสกุล <i>*</i></label><input class="in req-field" type="text" name="ชื่อ-นามสกุล" placeholder="คำนำหน้า ชื่อ นามสกุล"></div>
+          <div><label>วินิจฉัย <i>*</i></label><input class="in req-field" type="text" name="วินิจฉัย" placeholder="ผลการวินิจฉัยโรค"></div>
+        </div>
+        <div><label>ที่อยู่ <i>*</i></label><input class="in req-field" type="text" name="ที่อยู่" placeholder="บ้านเลขที่ หมู่ ตำบล อำเภอ จังหวัด"></div>
+        <div class="grid f2">
+          <div><label>กลุ่มผู้ป่วย <i>*</i></label><select class="in req-field" name="กลุ่มผู้ป่วย"><option value="">-- เลือกกลุ่มผู้ป่วย --</option><option>อายุรกรรม</option><option>ศัลยกรรม</option><option>ออร์โธปิดิกส์</option><option>กุมารเวชกรรม</option><option>EENT</option><option>จิตเวช</option></select></div>
+          <div><label>แพทย์ <i>*</i></label><input class="in req-field" type="text" name="แพทย์" placeholder="ชื่อแพทย์ผู้ดูแล"></div>
+        </div>
+        <div id="formErrorAlert" class="alert e hidden"></div>
+        <div id="formSuccessAlert" class="alert s hidden"></div>
+        <div class="row">
+          <button type="button" class="btn" onclick="resetAdmitForm()">ล้างฟอร์ม</button>
+          <button id="submitAdmitBtn" type="submit" class="btn gold">บันทึกข้อมูล ADMIT</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- REFER -->
+    <section id="view-REFER" class="view hidden">
+      <div class="bar">
+        <div><h2>เมนู REFER</h2><p>เชื่อมโยงกับชีต REFER ในฐานข้อมูล สำเนาของ REFER</p></div>
+        <button class="btn" onclick="navigateTo('HOME')">กลับ HOME</button>
+      </div>
+      <div class="card"><p style="font-size:14px;line-height:1.7">หน้าโมดูล <b>REFER</b> พร้อมขยายฟอร์มและตารางดึงข้อมูลจากชีต <code>REFER</code> ต่อได้ทันที</p></div>
+    </section>
+  </main>
+</div>
+
+<div id="deadModal" class="modal hidden">
+  <div class="box">
+    <h3>เมนู DEAD</h3>
+    <p class="note">ขณะนี้เว้นช่องลิงก์สำหรับเมนู <b>DEAD</b> ไว้รอรับลิงก์เพิ่มเติม เมื่อได้ลิงก์แล้วให้ใส่ในตัวแปร <code>DEAD_MENU_URL</code> ในสคริปต์ด้านล่าง</p>
+    <div class="row"><button class="btn dark" onclick="closeDeadModal()">ปิดหน้าต่าง</button></div>
+  </div>
+</div>
+
+<script>
+const DEAD_MENU_URL = "";
+// นำ URL ของ Google Apps Script Web App ที่ผูกกับฐานข้อมูลใหม่มาใส่ด้านล่างนี้
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwOI_R5_0fawWFrPLHWo28wrDrPuc-3eO-bYzzZSIWWHFenJhrT8nQGCJZO6oeRNlDYoQ/exec";
+
+const sessionLogs = [];
+const $ = (id) => document.getElementById(id);
+
+function openPdpaModal(){ $("pdpaModal").classList.remove("hidden"); }
+function closePdpaModal(){ $("pdpaModal").classList.add("hidden"); }
+$("acceptPdpaBtn").addEventListener("click", closePdpaModal);
+
+function navigateTo(view){
+  ["HOME","DASHBOARD","ADMIT","REFER"].forEach(v => $("view-"+v).classList.toggle("hidden", v !== view));
+  document.querySelectorAll(".nav-btn[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === view));
+  if (view === "DASHBOARD") loadSheetDashboard();
+  window.scrollTo({top:0});
+}
+
+function handleDeadMenu(){
+  if (DEAD_MENU_URL.trim()) { window.open(DEAD_MENU_URL, "_blank", "noopener,noreferrer"); return; }
+  $("deadModal").classList.remove("hidden");
+}
+function closeDeadModal(){ $("deadModal").classList.add("hidden"); }
+
+function clearSmartPaste(){ $("smartPasteInput").value = ""; $("parseStatusMsg").textContent = ""; }
+
+function parseTableRowToAdmit(){
+  const raw = $("smartPasteInput").value.trim();
+  const st = $("parseStatusMsg");
+  if (!raw){ st.style.color = "var(--rose)"; st.textContent = "กรุณาวางข้อความจากตารางก่อนกดแยกข้อมูล"; return; }
+  const d = raw.includes("\t") ? "\t" : (raw.includes("|") ? "|" : null);
+  if (!d){ st.style.color = "#8a6410"; st.textContent = "ไม่พบตัวคั่นคอลัมน์แบบ Tab หรือ | — กรุณาตรวจสอบรูปแบบข้อความที่ก๊อปมา"; return; }
+  const parts = raw.split(d).map(s => s.trim()).filter((v, i, a) => !(i === 0 && a.length >= 12 && /^\d+$/.test(v)));
+  const order = ["วันที่","เวร","ลำดับที่","AN","HN","ชื่อ-นามสกุล","อายุ","ที่อยู่","วินิจฉัย","กลุ่มผู้ป่วย","แพทย์"];
+  const form = $("admitForm"); let n = 0;
+  order.forEach((f, i) => { const el = form.elements[f]; if (el && parts[i]) { el.value = parts[i]; n++; } });
+  st.style.color = "#2f6b47";
+  st.textContent = `แยกข้อมูลลงฟอร์มแล้ว ${n} ช่อง กรุณาตรวจสอบความครบถ้วนก่อนกดบันทึก`;
+}
+
+function resetAdmitForm(){
+  $("admitForm").reset();
+  $("formErrorAlert").classList.add("hidden"); $("formSuccessAlert").classList.add("hidden");
+  document.querySelectorAll(".req-field").forEach(e => e.classList.remove("err"));
+}
+
+async function handleAdmitSubmit(ev){
+  ev.preventDefault();
+  const form = ev.target, eb = $("formErrorAlert"), sb = $("formSuccessAlert"), btn = $("submitAdmitBtn");
+  eb.classList.add("hidden"); sb.classList.add("hidden");
+  const missing = [], payload = {};
+  form.querySelectorAll(".req-field").forEach(el => {
+    const v = (el.value || "").trim(); payload[el.name] = v;
+    el.classList.toggle("err", !v); if (!v) missing.push(el.name);
+  });
+  if (missing.length){
+    eb.textContent = `กรุณากรอกข้อมูลให้ครบทุกช่อง ช่องที่ยังว่าง: ${missing.join(", ")}`;
+    eb.classList.remove("hidden");
+    return;
+  }
+
+  if (!GAS_WEBAPP_URL.trim()){
+    eb.textContent = "ยังไม่ได้ตั้งค่า GAS_WEBAPP_URL สำหรับเชื่อมฐานข้อมูล Google Sheets";
+    eb.classList.remove("hidden");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "กำลังบันทึก...";
+
+  try {
+    await fetch(GAS_WEBAPP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sheet: "Admit", data: payload })
+    });
+
+    sessionLogs.unshift({ category: "ADMIT", ...payload });
+    sb.textContent = `บันทึกข้อมูลลงชีต Admit เรียบร้อยแล้ว (AN: ${payload.AN} — ${payload["ชื่อ-นามสกุล"]})`;
+    sb.classList.remove("hidden");
+    form.reset();
+    setTimeout(() => loadSheetDashboard(), 800);
+  } catch (err) {
+    console.error(err);
+    eb.textContent = "เกิดข้อผิดพลาดในการส่งข้อมูลไปยัง Google Sheets กรุณาลองใหม่อีกครั้ง";
+    eb.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "บันทึกข้อมูล ADMIT";
+  }
+}
+
+async function loadSheetDashboard(){
+  if (!GAS_WEBAPP_URL.trim()){
+    $("dbSyncStatus").textContent = "ยังไม่ได้ระบุ GAS_WEBAPP_URL (แสดงเฉพาะข้อมูลในเซสชันนี้)";
+    renderTableRows(sessionLogs);
+    return;
+  }
+
+  $("dbSyncStatus").textContent = "กำลังซิงก์ข้อมูลกับ Google Sheets...";
+  try {
+    const res = await fetch(GAS_WEBAPP_URL);
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || "โหลดข้อมูลไม่สำเร็จ");
+
+    $("statAdmitCount").textContent = json.counts?.admit ?? 0;
+    $("statReferCount").textContent = json.counts?.refer ?? 0;
+    $("dbSyncStatus").textContent = "ซิงก์ข้อมูลจากฐานข้อมูล สำเนาของ REFER ล่าสุดแล้ว";
+
+    const rows = (json.recentAdmit || []).map(item => ({
+      category: "ADMIT",
+      "วันที่": item["วันที่"] || "-",
+      "AN": item["AN"] || "-",
+      "HN": item["HN"] || "-",
+      "ชื่อ-นามสกุล": item["ชื่อ-นามสกุล"] || "-",
+      "วินิจฉัย": item["วินิจฉัย"] || "-"
+    }));
+    renderTableRows(rows);
+  } catch (err) {
+    console.error(err);
+    $("dbSyncStatus").textContent = "ไม่สามารถดึงข้อมูลจาก Google Sheets ได้";
+    renderTableRows(sessionLogs);
+  }
+}
+
+function renderTableRows(rows){
+  if (!rows.length){
+    $("recentActivityBody").innerHTML = `<tr><td colspan="6" class="mini" style="text-align:center;padding:24px">ไม่พบข้อมูลรายการ</td></tr>`;
+    return;
+  }
+  $("recentActivityBody").innerHTML = rows.slice(0, 20).map(i => `<tr>
+    <td><span class="chip">${esc(i.category || "ADMIT")}</span></td>
+    <td>${esc(i["วันที่"] || "-")}</td>
+    <td><b>${esc(i.AN || "-")}</b></td>
+    <td>${esc(i.HN || "-")}</td>
+    <td>${esc(i["ชื่อ-นามสกุล"] || "-")}</td>
+    <td>${esc(i["วินิจฉัย"] || "-")}</td>
+  </tr>`).join("");
+}
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+loadSheetDashboard();
+</script>
+</body>
+</html>
