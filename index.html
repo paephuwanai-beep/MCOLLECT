@@ -167,6 +167,35 @@ main{padding:20px 24px 30px;min-width:0}
 }
 .bar h2{font-size:20px;letter-spacing:.4px;color:var(--green)}
 .bar p{font-size:12px;color:var(--mute);margin-top:2px}
+.sync-progress-wrap{
+  margin-top:6px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:340px;
+}
+.sync-progress-track{
+  flex:1;
+  height:8px;
+  background:var(--soft);
+  border-radius:999px;
+  overflow:hidden;
+  border:1px solid #cfe0df;
+}
+.sync-progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, var(--green), var(--gold));
+  border-radius:999px;
+  transition:width .25s ease;
+}
+.sync-progress-pct{
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--green);
+  min-width:38px;
+  text-align:right;
+}
 .search-box{
   background:var(--soft);border:1.5px solid transparent;border-radius:999px;
   padding:8px 16px;display:flex;align-items:center;gap:8px;min-width:215px;transition:border-color .15s,background .15s;
@@ -704,14 +733,10 @@ body::after{
 .dolist-slot-cell{min-width:68px;text-align:center;font-weight:700;line-height:1.45}
 .dolist-lab-cell{color:#b42318;font-weight:700;min-width:140px;line-height:1.45}
 
-/* A4 PORTRAIT PRINT CARD PREVIEW & SHEET (EXACT A4 FIT) */
-@page {
-  size: A4 portrait;
-  margin: 7mm;
-}
+/* A4 PORTRAIT PRINT CARD PREVIEW & SHEET (MATCHING IMAGE 4) */
 .a4-card-sheet{
   width:100%;
-  max-width:196mm;
+  max-width:790px;
   margin:0 auto;
   background:#ffffff;
   color:#000000;
@@ -719,7 +744,6 @@ body::after{
   box-shadow:0 16px 40px -16px rgba(0,0,0,.28);
   font-size:13.5px;
   line-height:1.35;
-  box-sizing:border-box;
 }
 .a4-card-sheet table{
   width:100%;
@@ -749,11 +773,9 @@ body::after{
   letter-spacing:.5px;
 }
 .a4-pt-name{
-  font-size:29px;
+  font-size:21px;
   font-weight:700;
   color:#000;
-  line-height:1.15;
-  letter-spacing:.2px;
 }
 .a4-dark-hdr{
   background:#1f2323;
@@ -819,19 +841,11 @@ body::after{
   body.printing-marv3-a4 .a4-card-sheet{
     max-width:none!important;
     width:100%!important;
-    height:281mm!important;
-    display:flex!important;
-    flex-direction:column!important;
-    justify-content:space-between!important;
     box-shadow:none!important;
     border:2px solid #000!important;
     page-break-inside:avoid;
-    break-inside:avoid;
     -webkit-print-color-adjust:exact;
     print-color-adjust:exact;
-  }
-  body.printing-marv3-a4 .a4-card-sheet table{
-    flex:1 1 auto;
   }
 }
 
@@ -941,7 +955,11 @@ body::after{
     <div class="bar">
       <div>
         <h2 id="pageTitle">หน้าหลัก (HOME)</h2>
-        <p id="syncCaption">กำลังเชื่อมต่อฐานข้อมูล...</p>
+        <p id="syncCaption">กำลังดึงข้อมูล กรุณารอสักครู่...</p>
+        <div id="syncProgressWrap" class="sync-progress-wrap">
+          <div class="sync-progress-track"><div id="syncProgressFill" class="sync-progress-fill"></div></div>
+          <span id="syncProgressPct" class="sync-progress-pct">0%</span>
+        </div>
       </div>
       <div class="row" style="align-items:center">
         <div class="search-box">
@@ -1302,6 +1320,13 @@ body::after{
         <h2>treatment</h2>
         <button class="btn dark sm" type="button" onclick="openMedCardFormMode(null)">+ เพิ่มรายการ</button>
       </div>
+      <div id="mcSyncStatusBox" class="hidden" style="margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--green);margin-bottom:3px">
+          <span id="mcSyncText">กำลังดึงข้อมูล กรุณารอสักครู่...</span>
+          <span id="mcSyncPct">0%</span>
+        </div>
+        <div class="sync-progress-track"><div id="mcSyncFill" class="sync-progress-fill"></div></div>
+      </div>
       <input id="mcBedSearchInput" class="mc-bed-search" type="search" placeholder="🔍 ค้นหาเตียง, ชื่อผู้ป่วย, AN, LAB..." oninput="renderMedCardBedsPane()">
     </div>
     <div id="mcBedsListContainer" class="mc-beds-list"></div>
@@ -1382,17 +1407,11 @@ body::after{
         <div class="mc-order-item" id="box_DTX">
           <label class="mc-chk"><input type="checkbox" id="chk_DTX" onchange="toggleOrderBox('DTX')"><span>DTX</span></label>
           <div class="mc-order-fields">
-            <select id="freq_DTX" class="mc-in" style="min-width:165px;font-weight:600" onchange="applyPresetTimes('DTX', this.value)" disabled>
+            <select id="freq_DTX" class="mc-in" style="min-width:175px;font-weight:600" onchange="applyPresetTimes('DTX', this.value)" disabled>
               <option value="">-- เลือกความถี่ DTX --</option>
-              <option value="premeal , hs">premeal , hs</option>
-              <option value="q 6 hr">q 6 hr</option>
-              <option value="q 8 hr (6,14,22)">q 8 hr (6, 14, 22)</option>
-              <option value="q 8 hr (2,10,18)">q 8 hr (2, 10, 18)</option>
-              <option value="q 12 hr (2,14)">q 12 hr (2, 14)</option>
-              <option value="q 12 hr (6,18)">q 12 hr (6, 18)</option>
-              <option value="q 12 hr (8,20)">q 12 hr (8, 20)</option>
-              <option value="q 12 hr (10,22)">q 12 hr (10, 22)</option>
-              <option value="q 12 hr (12,24)">q 12 hr (12, 24)</option>
+              <option value="premeal , hs">premeal , hs (7, 11, 15, 20)</option>
+              <option value="q 6 hr">q 6 hr (6, 12, 18, 24)</option>
+              <option value="q 8 hr.">q 8 hr. (6, 14, 22)</option>
               <option value="q 4 hr">q 4 hr</option>
               <option value="q 2 hr">q 2 hr</option>
               <option value="q 1 hr">q 1 hr</option>
@@ -1411,17 +1430,12 @@ body::after{
         <div class="mc-order-item" id="box_HCT">
           <label class="mc-chk"><input type="checkbox" id="chk_HCT" onchange="toggleOrderBox('HCT')"><span>HCT</span></label>
           <div class="mc-order-fields">
-            <select id="freq_HCT" class="mc-in" style="min-width:165px;font-weight:600" onchange="applyPresetTimes('HCT', this.value)" disabled>
+            <select id="freq_HCT" class="mc-in" style="min-width:175px;font-weight:600" onchange="applyPresetTimes('HCT', this.value)" disabled>
               <option value="">-- เลือกความถี่ HCT --</option>
-              <option value="q 6 hr">q 6 hr</option>
-              <option value="q 8 hr (6,14,22)">q 8 hr (6, 14, 22)</option>
-              <option value="q 8 hr (2,10,18)">q 8 hr (2, 10, 18)</option>
-              <option value="q 12 hr (2,14)">q 12 hr (2, 14)</option>
-              <option value="q 12 hr (6,18)">q 12 hr (6, 18)</option>
-              <option value="q 12 hr (8,20)">q 12 hr (8, 20)</option>
-              <option value="q 12 hr (10,22)">q 12 hr (10, 22)</option>
-              <option value="q 12 hr (12,24)">q 12 hr (12, 24)</option>
+              <option value="q 6 hr">q 6 hr (6, 12, 18, 24)</option>
+              <option value="q 8 hr.">q 8 hr. (6, 14, 22)</option>
               <option value="q 4 hr">q 4 hr</option>
+              <option value="q 12 hr">q 12 hr</option>
               <option value="OD">OD</option>
             </select>
             <input type="text" id="t_HCT_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
@@ -1598,17 +1612,17 @@ body::after{
     <div id="mcRightSelectPrintPane" class="hidden">
       <div class="mc-work-topbar no-print">
         <div>
-          <span class="chip blue">SYNC TO ชีต FR (สำเนาของ REFER) &rarr; IMPORTRANGE MARV3</span>
+          <span class="chip blue">SYNC TO MARV3 • ชีต FR (แถว 2) &amp; A4 PDF</span>
           <h2 style="font-size:20px;color:var(--green);margin-top:4px">Select พิมพ์ — เลือกรายชื่อ (เลือกได้ 1 รายชื่อ)</h2>
         </div>
         <div class="row">
-          <button id="sendToMarv3Btn" class="btn gold sm" type="button" onclick="sendSelectedBedsToMARV3()">💾 บันทึกลงชีต FR (แถว 2)</button>
+          <button id="sendToMarv3Btn" class="btn gold sm" type="button" onclick="sendSelectedBedsToMARV3()">💾 บันทึกส่งชีต FR (แถว 2)</button>
           <button class="btn dark sm" type="button" onclick="printMarv3A4Card()">🖨️ พิมพ์ / บันทึก PDF (A4)</button>
         </div>
       </div>
 
       <div class="alert i no-print" style="margin-bottom:14px">
-        เลือกผู้ป่วยได้ <b>ครั้งละ 1 รายชื่อ</b> เมื่อกดบันทึก ระบบจะเขียนลง <b>ชีต FR (แถวที่ 2)</b> ในไฟล์ <b>สำเนาของ REFER</b> ทันที (รองรับสูตร <code>IMPORTRANGE</code> ไปยังไฟล์ MARV3) และสร้าง QR Code จาก <b>HN 7 หลัก</b>
+        เลือกผู้ป่วยได้ <b>ครั้งละ 1 รายชื่อเท่านั้น</b> เมื่อกดบันทึก ข้อมูลจะส่งไปยัง <b>MARV3 ชีต FR แถวที่ 2</b> (เฉพาะแถวเดียว) พร้อมเติม<b>อายุ</b>ให้ครบ และแสดงตัวอย่างใบติดเตียง/ใบกลับบ้านขนาด <b>A4</b> ด้านล่าง
       </div>
 
       <div id="marv3SyncAlert" class="alert s hidden no-print" style="margin-bottom:14px"></div>
@@ -1617,8 +1631,8 @@ body::after{
 
       <div class="card no-print" style="background:#f8fbfb;border:1.5px solid var(--line);margin-bottom:18px">
         <div class="toolbar" style="margin-bottom:8px">
-          <h3 style="font-size:14.5px;color:var(--green)">ข้อมูลที่จะบันทึกลงชีต FR (สำเนาของ REFER) แถวที่ 2</h3>
-          <a href="https://docs.google.com/spreadsheets/d/1cEblCoIGOtxSzaBWfUVYdarEdJ1WGGHAjKpAW9APSDM/edit#gid=0" target="_blank" rel="noopener" class="btn dark sm">เปิดชีต FR (สำเนาของ REFER) &nearr;</a>
+          <h3 style="font-size:14.5px;color:var(--green)">ข้อมูลที่จะบันทึกลง MARV3 ชีต FR (แถวที่ 2)</h3>
+          <a href="https://docs.google.com/spreadsheets/d/1OBoT1a7RL4ePxubhWBr_vKUtJmpSr8i4LEl7aRkOMAk/edit?gid=1434266931#gid=1434266931" target="_blank" rel="noopener" class="btn dark sm">เปิดชีต FR (MARV3) &nearr;</a>
         </div>
         <div id="marv3PreviewTable" class="tw"></div>
       </div>
@@ -2038,14 +2052,7 @@ function applyPresetTimes(prefix, freqVal){
     "premeal , hs": ["07.00", "11.00", "15.00", "20.00"],
     "q 6 hr": ["06.00", "12.00", "18.00", "24.00"],
     "q 8 hr.": ["06.00", "14.00", "22.00"],
-    "q 8 hr (6,14,22)": ["06.00", "14.00", "22.00"],
-    "q 8 hr (2,10,18)": ["02.00", "10.00", "18.00"],
     "q 12 hr": ["06.00", "18.00"],
-    "q 12 hr (2,14)": ["02.00", "14.00"],
-    "q 12 hr (6,18)": ["06.00", "18.00"],
-    "q 12 hr (8,20)": ["08.00", "20.00"],
-    "q 12 hr (10,22)": ["10.00", "22.00"],
-    "q 12 hr (12,24)": ["12.00", "24.00"],
     "OD": ["09.00"],
     "BID": ["09.00", "18.00"]
   };
@@ -2108,15 +2115,10 @@ function addContMedRow(drugVal = "", timesArr = []){
       <span class="mini" style="font-weight:700;color:var(--green)">เวลาให้ยา (คลิกช่องแรกเพื่อเลือกชุดเวลา):</span>
       <select class="mc-in cmed-preset-sel hidden" style="background:#fff7e6;border:1.5px solid var(--gold);font-weight:600;color:#8c640d" onchange="applyMedTimePresetDropdown(this)">
         <option value="">-- แนะนำชุดเวลา --</option>
-        <option value="6,14,22">6, 14, 22 (q 8 hr แบบ 1)</option>
-        <option value="2,10,18">2, 10, 18 (q 8 hr แบบ 2)</option>
-        <option value="2,14">2, 14 (q 12 hr)</option>
-        <option value="6,18">6, 18 (q 12 hr)</option>
-        <option value="8,20">8, 20 (q 12 hr)</option>
-        <option value="10,22">10, 22 (q 12 hr)</option>
-        <option value="12,24">12, 24 (q 12 hr)</option>
+        <option value="6,14,22">6, 14, 22 (q 8 hr)</option>
         <option value="6,12,18,24">6, 12, 18, 24 (q 6 hr)</option>
         <option value="7,11,15,20">7, 11, 15, 20 (premeal, hs)</option>
+        <option value="6,18">6, 18 (q 12 hr)</option>
         <option value="9,13,17,20">9, 13, 17, 20 (tid pc + hs)</option>
         <option value="9,13,17">9, 13, 17 (tid pc)</option>
         <option value="9,18">9, 18 (bid)</option>
@@ -2733,19 +2735,42 @@ function formatHN7Digits(rawHN){
   return digits.padStart(7, "0");
 }
 
+function findMatchingAdmitRecord(mc){
+  if (!mc) return {};
+  const cleanAN = String(mc["AN"] || "").trim();
+  const cleanHN = String(mc["HN"] || "").replace(/\D/g, "").replace(/^0+/, "");
+  const cleanName = String(mc["ชื่อ-นามสกุล"] || "").replace(/\s+/g, " ").trim();
+
+  if (cleanAN){
+    const byAN = admitRecords.find(a => String(a["AN"] || "").trim() === cleanAN);
+    if (byAN) return byAN;
+  }
+  if (cleanHN){
+    const byHN = admitRecords.find(a => String(a["HN"] || "").replace(/\D/g, "").replace(/^0+/, "") === cleanHN);
+    if (byHN) return byHN;
+  }
+  if (cleanName){
+    const byName = admitRecords.find(a => String(a["ชื่อ-นามสกุล"] || "").replace(/\s+/g, " ").trim() === cleanName);
+    if (byName) return byName;
+  }
+  return {};
+}
+
 function buildMarv3RowsForSelected(){
   const beds = getSortedMedCards();
   const chosenId = Array.from(mcAppState.selectedPrintIds)[0] || beds[0]?.ID;
   const mc = beds.find(r => r.ID === chosenId);
   if (!mc) return [];
 
-  const cleanAN = String(mc["AN"] || "").trim();
-  const cleanHN = String(mc["HN"] || "").trim();
-  const adm = admitRecords.find(a => String(a["AN"] || "").trim() === cleanAN) || {};
+  const adm = findMatchingAdmitRecord(mc);
+  const cleanAN = String(mc["AN"] || adm["AN"] || "").trim();
+  const cleanHN = String(mc["HN"] || adm["HN"] || "").trim();
   const name = mc["ชื่อ-นามสกุล"] || adm["ชื่อ-นามสกุล"] || "";
-  const hn7 = formatHN7Digits(cleanHN || adm["HN"] || "");
+  const hn7 = formatHN7Digits(cleanHN);
   const fullAge = resolvePatientFullAge(mc, adm);
   const rights = mc["สิทธิการรักษา"] || adm["สิทธิการรักษา"] || "";
+  const admitDateRaw = adm["วันที่"] || mc["วันที่"] || getTodayISO();
+  const addressRaw = adm["ที่อยู่"] || mc["ที่อยู่"] || "";
 
   return [{
     "AN": cleanAN,
@@ -2756,8 +2781,9 @@ function buildMarv3RowsForSelected(){
     "วินิจฉัย": mc["วินิจฉัย"] || adm["วินิจฉัย"] || "",
     "แพทย์": mc["แพทย์"] || adm["แพทย์"] || "",
     "AN/HN/ชื่อ": `${name}  HN: ${hn7}  AN: ${cleanAN}`,
-    "วันที่": formatThaiDateShort(mc["วันที่"] || adm["วันที่"] || getTodayISO()),
-    "ที่อยู่": adm["ที่อยู่"] || mc["ที่อยู่"] || "",
+    "วันที่": formatThaiDateShort(admitDateRaw),
+    "วันที่ Admit": formatThaiDateShort(admitDateRaw),
+    "ที่อยู่": addressRaw,
     "อายุ": fullAge,
     "สิทธิการรักษา": rights,
     "Record": mc["Record"] || "",
@@ -2850,25 +2876,24 @@ function renderMarv3A4Card(){
     return;
   }
   const r = rows[0];
-  const hn7Code = formatHN7Digits(r["HN_RAW"] || r["HN"]);
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&data=${encodeURIComponent(hn7Code)}`;
+  const qrPayload = encodeURIComponent(`AN:${r["AN"]}|HN:${r["HN_RAW"]}|${r["ชื่อ"]}|เตียง:${r["เตียง"]}`);
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${qrPayload}`;
 
   box.innerHTML = `
     <div class="a4-card-sheet">
       <!-- ส่วนบน: ข้อมูลผู้ป่วยติดเตียง / ใบกลับบ้าน -->
       <table>
         <tr>
-          <td style="width:12%;font-weight:700;font-size:17px">เตียง</td>
+          <td style="width:12%;font-weight:700;font-size:16px">เตียง</td>
           <td style="width:24%" class="a4-top-bed">${esc(r["เตียง"])}</td>
           <td style="width:44%" class="a4-ward-banner">IPDชาย</td>
           <td rowspan="3" style="width:20%;text-align:center;padding:4px">
-            <img src="${qrUrl}" alt="QR HN ${esc(hn7Code)}" style="width:84px;height:84px;display:block;margin:0 auto">
-            <div style="font-size:11px;font-weight:700;margin-top:2px;letter-spacing:.5px">${esc(hn7Code)}</div>
+            <img src="${qrUrl}" alt="QR" style="width:86px;height:86px;display:block;margin:0 auto">
           </td>
         </tr>
         <tr>
-          <td style="font-weight:700;font-size:16px">ชื่อ :</td>
-          <td colspan="2" class="a4-pt-name">${esc(r["ชื่อ"])} <span style="font-size:17px;font-weight:700;color:#222">(อายุ ${esc(r["อายุ"])})</span></td>
+          <td style="font-weight:700;font-size:15px">ชื่อ :</td>
+          <td colspan="2" class="a4-pt-name">${esc(r["ชื่อ"])} <span style="font-size:15px;font-weight:600;color:#222">(อายุ ${esc(r["อายุ"])})</span></td>
         </tr>
         <tr>
           <td style="font-weight:700">วันที่เข้ารักษา</td>
@@ -2978,16 +3003,15 @@ function renderMarv3A4Card(){
         </tr>
         <tr>
           <td style="font-size:18px;font-weight:700;text-align:center">ชื่อ - สกุล :</td>
-          <td colspan="2" style="font-size:31px;font-weight:700;padding:9px 12px;line-height:1.15;letter-spacing:.2px">
-            ${esc(r["ชื่อ"])} <span style="font-size:18px;font-weight:700">(${esc(r["อายุ"])})</span>
+          <td colspan="2" style="font-size:24px;font-weight:700;padding:8px 12px">
+            ${esc(r["ชื่อ"])} <span style="font-size:16px;font-weight:600">(${esc(r["อายุ"])})</span>
           </td>
         </tr>
         <tr>
           <td style="font-weight:700;text-align:center">วันที่เข้ารักษา :</td>
           <td>${esc(r["วันที่"])} &nbsp;&nbsp; <b>อายุ :</b> ${esc(r["อายุ"])}</td>
           <td rowspan="3" style="text-align:center;padding:4px">
-            <img src="${qrUrl}" alt="QR HN ${esc(hn7Code)}" style="width:86px;height:86px;display:block;margin:0 auto">
-            <div style="font-size:11px;font-weight:700;margin-top:2px;letter-spacing:.5px">${esc(hn7Code)}</div>
+            <img src="${qrUrl}" alt="QR Bottom" style="width:88px;height:88px;display:block;margin:0 auto">
           </td>
         </tr>
         <tr>
@@ -3024,7 +3048,7 @@ async function sendSelectedBedsToMARV3(){
   const btn = $("sendToMarv3Btn");
   const alertBox = $("marv3SyncAlert");
   btn.disabled = true;
-  btn.textContent = "กำลังบันทึกลงชีต FR (แถว 2)...";
+  btn.textContent = "กำลังส่งไปชีต FR แถว 2...";
 
   try {
     if (GAS_WEBAPP_URL.trim()){
@@ -3033,22 +3057,25 @@ async function sendSelectedBedsToMARV3(){
         mode: "no-cors",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          action: "saveLocalFR",
-          sheet: "FR",
+          action: "syncToMARV3",
+          targetSheet: "FR",
+          targetGid: "1434266931",
           targetRow: 2,
           singleRowOnly: true,
-          row: singleRow
+          replaceMode: true,
+          row: singleRow,
+          rows: [singleRow]
         })
       });
     }
-    alertBox.innerHTML = `บันทึกข้อมูล <b>เตียง ${esc(singleRow["เตียง"])} — ${esc(singleRow["ชื่อ"])} (HN: ${esc(singleRow["HN"])})</b> ลงใน <b>ชีต FR (สำเนาของ REFER) แถวที่ 2</b> เรียบร้อยแล้ว`;
+    alertBox.innerHTML = `บันทึกข้อมูล <b>เตียง ${esc(singleRow["เตียง"])} — ${esc(singleRow["ชื่อ"])} (อายุ ${esc(singleRow["อายุ"])})</b> ส่งไปยัง <b>MARV3 ชีต FR แถวที่ 2</b> เรียบร้อยแล้ว`;
     alertBox.classList.remove("hidden");
-    showFloatingToast("บันทึกลงชีต FR (แถว 2) สำเร็จ", `เตียง ${singleRow["เตียง"]} • ${singleRow["ชื่อ"]} (HN: ${singleRow["HN"]})`, false);
+    showFloatingToast("ส่งข้อมูลไปชีต FR (แถว 2) สำเร็จ", `เตียง ${singleRow["เตียง"]} • ${singleRow["ชื่อ"]} (อายุ ${singleRow["อายุ"]})`, false);
   } catch (e) {
-    alert("เกิดข้อผิดพลาดในการบันทึกลงชีต FR");
+    alert("เกิดข้อผิดพลาดในการส่งข้อมูลไป MARV3 ชีต FR");
   } finally {
     btn.disabled = false;
-    btn.textContent = "💾 บันทึกลงชีต FR (แถว 2)";
+    btn.textContent = "💾 บันทึกส่งชีต FR (แถว 2)";
   }
 }
 
@@ -3674,15 +3701,45 @@ function normalizeRowsFromGAS(rawArr){
   });
 }
 
+let syncProgressTimer = null;
+
+function setSyncProgressUI(pct, labelText, isDone = false){
+  const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+  if ($("syncCaption")) $("syncCaption").textContent = labelText;
+  if ($("syncProgressWrap")){
+    $("syncProgressWrap").classList.toggle("hidden", isDone);
+    if ($("syncProgressFill")) $("syncProgressFill").style.width = clamped + "%";
+    if ($("syncProgressPct")) $("syncProgressPct").textContent = clamped + "%";
+  }
+  if ($("mcSyncStatusBox")){
+    $("mcSyncStatusBox").classList.toggle("hidden", isDone);
+    if ($("mcSyncText")) $("mcSyncText").textContent = labelText;
+    if ($("mcSyncFill")) $("mcSyncFill").style.width = clamped + "%";
+    if ($("mcSyncPct")) $("mcSyncPct").textContent = clamped + "%";
+  }
+}
+
 async function syncFromSheets(forceRefresh = false){
   if (!GAS_WEBAPP_URL.trim()){
-    $("syncCaption").textContent = "ยังไม่ได้ใส่ URL ของ Google Apps Script";
+    setSyncProgressUI(100, "ยังไม่ได้ใส่ URL ของ Google Apps Script", true);
     return;
   }
-  $("syncCaption").textContent = "กำลังซิงก์ข้อมูลจาก Google Sheets...";
+
+  let currentPct = 8;
+  clearInterval(syncProgressTimer);
+  setSyncProgressUI(currentPct, `กำลังดึงข้อมูล กรุณารอสักครู่... (${currentPct}%)`, false);
+
+  syncProgressTimer = setInterval(() => {
+    if (currentPct < 88){
+      currentPct += currentPct < 50 ? 7 : (currentPct < 75 ? 4 : 2);
+      setSyncProgressUI(currentPct, `กำลังดึงข้อมูล กรุณารอสักครู่... (${currentPct}%)`, false);
+    }
+  }, 240);
+
   try {
     const url = GAS_WEBAPP_URL + (GAS_WEBAPP_URL.includes("?") ? "&" : "?") + "t=" + Date.now();
     const res = await fetch(url, { method: "GET", redirect: "follow" });
+    setSyncProgressUI(92, "กำลังดึงข้อมูล กรุณารอสักครู่... (92%)", false);
     const text = await res.text();
     let data = {};
     try { data = JSON.parse(text); } catch (err) { throw new Error("Apps Script ไม่ได้ส่ง JSON กลับมา"); }
@@ -3722,10 +3779,15 @@ async function syncFromSheets(forceRefresh = false){
     }
 
     saveCache();
-    $("syncCaption").textContent = `ซิงก์ล่าสุดสำเร็จ • Admit ${admitRecords.length} • MED Card ${medCardRecords.length} • คิวพิเศษ ${vipQueueRecords.length} • Refer ${referRecords.length}`;
+    clearInterval(syncProgressTimer);
+    setSyncProgressUI(100, "กำลังดึงข้อมูล กรุณารอสักครู่... (100%)", false);
+    setTimeout(() => {
+      setSyncProgressUI(100, `ดึงข้อมูลเรียบร้อยแล้ว • Admit ${admitRecords.length} • MED Card ${medCardRecords.length} • คิวพิเศษ ${vipQueueRecords.length} • Refer ${referRecords.length}`, true);
+    }, 450);
   } catch (e) {
     console.error(e);
-    $("syncCaption").textContent = `ซิงก์ไม่สำเร็จ: ${e.message || "ตรวจสอบสิทธิ์ Anyone ใน Apps Script"}`;
+    clearInterval(syncProgressTimer);
+    setSyncProgressUI(0, `ดึงข้อมูลไม่สำเร็จ: ${e.message || "ตรวจสอบสิทธิ์ Anyone ใน Apps Script"}`, true);
   }
   renderDashboard();
   renderAdmitList();
@@ -3735,6 +3797,9 @@ async function syncFromSheets(forceRefresh = false){
   if (!$("medCardStandaloneApp").classList.contains("hidden")){
     if (!mcAppState.selectedId && medCardRecords.length) mcAppState.selectedId = getSortedMedCards()[0].ID;
     showMedCardDetailPane(mcAppState.selectedId);
+    if (!$("mcRightSelectPrintPane").classList.contains("hidden")){
+      renderSelectPrintPane();
+    }
   }
 }
 
