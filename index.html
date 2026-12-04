@@ -393,7 +393,7 @@ body::after{
   box-shadow:0 16px 30px -12px rgba(30,60,60,.45);
 }
 
-.view:not(.hidden), #mcRightDetailPane:not(.hidden), #mcStandaloneForm:not(.hidden), #mcRightDoListPane:not(.hidden), #mcRightSelectPrintPane:not(.hidden), #mcRightVipQueuePane:not(.hidden){
+.view:not(.hidden), #mcRightDetailPane:not(.hidden), #mcRightBedMapPane:not(.hidden), #mcStandaloneForm:not(.hidden), #mcRightDoListPane:not(.hidden), #mcRightSelectPrintPane:not(.hidden), #mcRightVipQueuePane:not(.hidden){
   animation:fadeSlideUp .28s cubic-bezier(.22,1,.36,1);
 }
 
@@ -525,6 +525,65 @@ body::after{
   font-size:12px;font-weight:500;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;
 }
 
+/* BED OVERVIEW MAP CARDS (1-20, พ.1-พ.10, ส.1-ส.6) */
+.bedmap-section-title{
+  font-size:14px;font-weight:700;color:var(--green);
+  margin:16px 0 10px;padding-bottom:6px;border-bottom:2px dashed var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.bedmap-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(225px,1fr));
+  gap:12px;
+  margin-bottom:14px;
+}
+.bedmap-card{
+  background:#f8fbfb;
+  border:1.5px solid var(--line);
+  border-radius:18px;
+  padding:13px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  cursor:pointer;
+  transition:transform .16s,border-color .16s,box-shadow .16s,background .16s;
+}
+.bedmap-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+  box-shadow:0 10px 22px -12px rgba(40,70,70,.3);
+}
+.bedmap-card.occupied{
+  background:#ffffff;
+  border-color:var(--green);
+}
+.bedmap-card.vip-card{
+  background:#fffdf6;
+  border-color:#e3c169;
+}
+.bedmap-top{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.bedmap-num{
+  background:var(--green);color:#fff;font-weight:700;font-size:14px;
+  padding:3px 10px;border-radius:10px;
+}
+.bedmap-num.vip{background:var(--gold);color:#fff}
+.bedmap-num.aux{background:#5c7472;color:#fff}
+.bedmap-pt{
+  font-size:14.5px;font-weight:700;color:#162b29;line-height:1.3;
+  min-height:20px;
+}
+.bedmap-pt.empty{color:var(--mute);font-weight:500;font-size:12.5px}
+.bedmap-items{
+  font-size:11.5px;line-height:1.45;color:var(--ink);
+  background:var(--soft);border-radius:12px;padding:8px 10px;
+  display:flex;flex-direction:column;gap:3px;
+}
+.bedmap-row{display:flex;gap:6px;align-items:baseline}
+.bedmap-row b{color:var(--green);min-width:56px;flex:none}
+.bedmap-row.has-val b{color:var(--rose)}
+
 /* HERO BANNER FOR SELECTED BED & PATIENT IN DETAIL VIEW */
 .mc-hero-patient{
   background:linear-gradient(135deg, #2d4745 0%, #3d5654 65%, #4b6b68 100%);
@@ -629,19 +688,32 @@ body::after{
   margin-bottom:16px;
 }
 .cont-med-row{
-  background:#fff;
-  border:1.5px solid #e4decb;
+  background:#ffffff;
+  border:2px solid #d7c082;
   border-radius:16px;
-  padding:12px 14px;
+  padding:13px 14px;
   display:flex;
   flex-direction:column;
   gap:10px;
   margin-top:10px;
+  box-shadow:0 6px 16px -10px rgba(140,100,13,.25);
 }
 .cont-med-top{
   display:flex;
   gap:8px;
   align-items:center;
+}
+.cmed-name{
+  background:#ffffff !important;
+  border:2px solid #9db4b2 !important;
+  color:#132624 !important;
+  font-weight:700 !important;
+  font-size:14px !important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+}
+.cmed-name:focus{
+  border-color:var(--gold) !important;
+  box-shadow:0 0 0 3px rgba(212,160,32,.22) !important;
 }
 .cont-med-times{
   display:flex;
@@ -835,6 +907,7 @@ body::after{
   body:not(.printing-marv3-a4) .dolist-table th, body:not(.printing-marv3-a4) .dolist-table td{border:1px solid #000!important;padding:5px 6px!important;font-size:11.5px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.printing-marv3-a4 #mcRightDoListPane,
   body.printing-marv3-a4 #mcRightDetailPane,
+  body.printing-marv3-a4 #mcRightBedMapPane,
   body.printing-marv3-a4 #mcStandaloneForm,
   body.printing-marv3-a4 #mcRightVipQueuePane{display:none!important}
   body.printing-marv3-a4 #mcRightSelectPrintPane{display:block!important;padding:0!important}
@@ -917,9 +990,12 @@ body::after{
 <div id="deadModal" class="modal hidden">
   <div class="box">
     <span class="chip">MENU DEAD</span>
-    <h3>ช่องลิงก์เมนู DEAD</h3>
-    <p class="note">ขณะนี้เว้นช่องลิงก์สำหรับเมนู <b>DEAD</b> ไว้รอรับลิงก์เพิ่มเติม เมื่อส่งลิงก์มาแล้วให้ใส่ในตัวแปร <code>DEAD_MENU_URL</code> ในสคริปต์ด้านล่าง</p>
-    <div class="row"><button class="btn dark" onclick="closeDeadModal()">ปิดหน้าต่าง</button></div>
+    <h3>ทะเบียนผู้เสียชีวิต (DEAD)</h3>
+    <p class="note">เปิดลิงก์ทะเบียนผู้เสียชีวิต: <b>https://paephuwanai-beep.github.io/AllDeceased/</b></p>
+    <div class="row">
+      <a class="btn gold" href="https://paephuwanai-beep.github.io/AllDeceased/" target="_blank" rel="noopener noreferrer">เปิดทะเบียน Dead &nearr;</a>
+      <button class="btn dark" onclick="closeDeadModal()">ปิดหน้าต่าง</button>
+    </div>
   </div>
 </div>
 
@@ -936,7 +1012,7 @@ body::after{
       <button class="nav-btn active" data-nav="HOME" onclick="switchToRegistry('HOME')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
       <button class="nav-btn" data-nav="DASHBOARD" onclick="switchToRegistry('DASHBOARD')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</button>
       <button class="nav-btn" data-nav="ADMIT" onclick="switchToRegistry('ADMIT')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>Admit</button>
-      <button class="nav-btn" data-nav="REFER" onclick="switchToRegistry('REFER')"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Refer</button>
+      <button class="nav-btn" data-nav="REFER" onclick="switchToRegistry('REFER')"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Refer . Dead</button>
       <button class="nav-btn" data-nav="DEAD" onclick="handleDeadMenu()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Dead</button>
       <button class="nav-btn" data-nav="SETTINGS" onclick="switchToRegistry('SETTINGS')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>ตั้งค่าเตียง</button>
       <button class="nav-btn" onclick="openPdpaModal()"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>PDPA</button>
@@ -990,11 +1066,11 @@ body::after{
         </button>
         <button class="ticket" onclick="switchToRegistry('REFER')">
           <div class="top"><div class="ic">RF</div><span class="chip">Transfer</span></div>
-          <div><h3>REFER</h3><p>กรอก AN ดึงข้อมูลจากทะเบียนทันที พร้อมรายการ REFER แบบตาราง/Card</p></div>
+          <div><h3>Refer . Dead</h3><p>กรอก AN ดึงข้อมูลจากทะเบียนทันที พร้อมรายการ REFER แบบตาราง/Card</p></div>
         </button>
         <button class="ticket dashed" onclick="handleDeadMenu()">
-          <div class="top"><div class="ic">DD</div><span class="chip gold">รอเชื่อมลิงก์</span></div>
-          <div><h3>DEAD</h3><p>ช่องลิงก์เมนู DEAD (เว้นไว้พร้อมผูก URL ทันทีเมื่อส่งลิงก์เพิ่ม)</p></div>
+          <div class="top"><div class="ic">DD</div><span class="chip gold">AllDeceased</span></div>
+          <div><h3>DEAD</h3><p>ทะเบียนผู้เสียชีวิต (https://paephuwanai-beep.github.io/AllDeceased/)</p></div>
         </button>
       </div>
     </section>
@@ -1025,14 +1101,14 @@ body::after{
           <div class="mini" style="color:#d4e2e0">ตัดคิวอัตโนมัติเมื่อย้ายเตียง พ.</div>
         </button>
 
-        <button class="panel-dark" onclick="openDrilldown('REFER', 'รายการ REFER ทั้งหมด')">
-          <div class="stat-l"><span>REFER ทั้งหมด</span><span class="chip gold">ตารางเต็ม &rarr;</span></div>
+        <button class="panel-dark" onclick="openDrilldown('REFER', 'รายการ Refer . Dead ทั้งหมด')">
+          <div class="stat-l"><span>Refer . Dead</span><span class="chip gold">ตารางเต็ม &rarr;</span></div>
           <div id="dashReferCount" class="stat">0</div>
           <div class="mini" style="color:#d4e2e0">กดดูทุกรายการส่งต่อ</div>
         </button>
 
-        <button class="panel-dark" onclick="openDrilldown('REFER_24HR', 'รายการ REFER 24 ชั่วโมง')">
-          <div class="stat-l"><span>REFER 24 HR</span><span class="chip rose">ด่วน</span></div>
+        <button class="panel-dark" onclick="openDrilldown('REFER_24HR', 'รายการ Refer . Dead 24 ชั่วโมง')">
+          <div class="stat-l"><span>Refer . Dead 24 HR</span><span class="chip rose">ด่วน</span></div>
           <div id="dashRefer24Count" class="stat">0</div>
           <div class="mini" style="color:#d4e2e0">เคสที่ระบุส่งต่อภายใน 24 ชม.</div>
         </button>
@@ -1132,7 +1208,7 @@ body::after{
     <!-- REFER -->
     <section id="view-REFER" class="view hidden">
       <form id="referForm" onsubmit="handleReferSubmit(event)" novalidate class="card grid" style="gap:14px;margin-bottom:18px">
-        <div class="label" style="margin:0"><span>แบบฟอร์มบันทึก REFER (กรอก AN ดึงทะเบียนอัตโนมัติ)</span></div>
+        <div class="label" style="margin:0"><span>แบบฟอร์มบันทึก Refer . Dead (กรอก AN ดึงทะเบียนอัตโนมัติ)</span></div>
         <div id="anLookupStatus" class="alert i">กรอกเลข <b>AN</b> ในช่องด้านล่าง ระบบจะดึง HN, ชื่อ-นามสกุล, อายุ และวินิจฉัยจากทะเบียน Admit มาเติมให้อัตโนมัติทันที</div>
 
         <div class="grid f4">
@@ -1177,7 +1253,7 @@ body::after{
       <div class="card">
         <div class="toolbar">
           <div>
-            <h3 style="color:var(--green)">รายการ REFER ทั้งหมด</h3>
+            <h3 style="color:var(--green)">รายการ Refer . Dead ทั้งหมด</h3>
             <p id="referListMeta" class="mini"></p>
           </div>
           <div class="row" style="align-items:center">
@@ -1268,7 +1344,7 @@ body::after{
      ========================================================= -->
 <div id="medCardStandaloneApp" class="medcard-shell hidden">
   <aside class="mc-pane-nav">
-    <div class="mc-mini-logo" onclick="openMedCardFormMode(null)" title="medCARD IPD3">
+    <div class="mc-mini-logo" onclick="openBedOverviewMap()" title="กดเพื่อดูผังเตียงรวม (เตียง 1-20, พ.1-พ.10, ส.1-ส.6)">
       <b>MC</b><span>CARD</span>
     </div>
     <button class="mc-nav-icon active" id="mcNavTreatment" onclick="setMedCardRightMode('detail')">
@@ -1332,7 +1408,7 @@ body::after{
     <div id="mcBedsListContainer" class="mc-beds-list"></div>
   </section>
 
-  <!-- แถบที่ 3: แถบแสดงข้อมูล / ฟอร์ม / Select พิมพ์ / คิวห้องพิเศษ (ขวา) -->
+  <!-- แถบที่ 3: แถบแสดงข้อมูล / ฟอร์ม / Select พิมพ์ / คิวห้องพิเศษ / ผังเตียงรวม (ขวา) -->
   <section class="mc-pane-work">
     <!-- โหมด A: แสดงรายละเอียดผู้ป่วยและหัตถการของเตียงที่เลือก -->
     <div id="mcRightDetailPane">
@@ -1342,6 +1418,7 @@ body::after{
           <h2 id="mcDetailHeaderTitle" style="font-size:20px;color:var(--green);margin-top:4px">รายละเอียดการรักษา (MED CARD)</h2>
         </div>
         <div class="row" id="mcDetailActionBtns">
+          <button class="btn dark sm" type="button" onclick="openBedOverviewMap()">🛏️ ผังเตียงรวม</button>
           <button class="btn dark sm" type="button" onclick="editSelectedMedCard()">✏️ แก้ไข</button>
           <button class="btn rose sm" type="button" onclick="deleteSelectedMedCard()">🗑️ ลบ</button>
         </div>
@@ -1350,6 +1427,20 @@ body::after{
       <div id="mcDetailBodyContainer" class="mc-detail-card">
         <div class="mini" style="text-align:center;padding:30px">เลือกเตียงจากแถบกลาง หรือกด <b>+ เพิ่มรายการ</b> เพื่อเริ่มลง MED CARD</div>
       </div>
+    </div>
+
+    <!-- โหมด ผังเตียงรวม (เมื่อกดที่โลโก้ MC CARD) -->
+    <div id="mcRightBedMapPane" class="hidden">
+      <div class="mc-work-topbar">
+        <div>
+          <span class="chip gold">WARD BED MAP • เตียง 1-20 • พ.1-พ.10 • ส.1-ส.6</span>
+          <h2 style="font-size:20px;color:var(--green);margin-top:4px">ภาพรวมเตียงผู้ป่วยในชาย (แบบ Card)</h2>
+        </div>
+        <div class="row">
+          <button class="btn dark sm" type="button" onclick="setMedCardRightMode('detail')">กลับหน้ารายละเอียด</button>
+        </div>
+      </div>
+      <div id="bedOverviewMapContainer"></div>
     </div>
 
     <!-- โหมด B: แบบฟอร์มกรอก / แก้ไขข้อมูล MED CARD -->
@@ -1361,17 +1452,32 @@ body::after{
         </div>
         <div class="row">
           <button class="btn sm" type="button" onclick="setMedCardRightMode('detail')">ยกเลิก</button>
-          <button id="mcSaveBtn" class="btn gold sm" type="submit">บันทึก MED CARD</button>
+          <button id="mcSaveBtn" class="btn gold sm" type="submit">บันทึก MED CARD ในระบบ</button>
         </div>
       </div>
 
       <div id="mcStepBanner" class="alert i" style="margin-bottom:14px">
-        เลือก <b>เตียง</b> ที่กำหนดไว้ หรือกรอก <b>AN</b> เพื่อดึงข้อมูลผู้ป่วยจากทะเบียน Admit อัตโนมัติ
+        เลือก <b>เตียง</b> และ <b>รายชื่อผู้ป่วย</b> จาก Dropdown ด้านล่าง เพื่อรองรับผู้ป่วยจำนวนมาก และดึงข้อมูลอัตโนมัติ
+      </div>
+
+      <!-- เมนู Select เลือกเตียง และ เลือกชื่อผู้ป่วย (Dropdown รองรับปริมาณผู้ป่วยเยอะ ๆ) -->
+      <div class="card" style="background:#fffdf6;border:2px solid var(--gold);margin-bottom:14px;padding:16px">
+        <div class="label" style="margin:0 0 10px"><span>เลือกเตียง &amp; เลือกชื่อผู้ป่วย (Dropdown)</span></div>
+        <div class="grid f2">
+          <div>
+            <label>Select เลือกเตียง <i>*</i></label>
+            <select id="mcQuickBedSelect" class="in" style="background:#fff;border:2px solid var(--green);font-weight:700" onchange="onQuickBedSelectChange(this.value)"></select>
+          </div>
+          <div>
+            <label>Select เลือกชื่อผู้ป่วย (จากทะเบียน Admit ทั้งหมด)</label>
+            <select id="mcQuickPatientSelect" class="in" style="background:#fff;border:2px solid var(--green);font-weight:700" onchange="onQuickPatientSelectChange(this.value)"></select>
+          </div>
+        </div>
       </div>
 
       <div class="card" style="background:#f8fbfb;border:1.5px solid var(--line);margin-bottom:16px">
         <div class="grid f4" style="margin-bottom:12px">
-          <div><label>เตียง <i>*</i></label><select id="mcFormBed" class="in req-mc2" name="เตียง"></select></div>
+          <div><label>เตียง <i>*</i></label><select id="mcFormBed" class="in req-mc2" name="เตียง" onchange="syncQuickBedDropdown(this.value)"></select></div>
           <div><label>AN (ดึงข้อมูลอัตโนมัติ) <i>*</i></label><input id="mcFormAn" class="in req-mc2" type="text" name="AN" placeholder="กรอกเลข AN..." oninput="autofillMedCardFromAdmit(this.value)"></div>
           <div><label>HN <i>*</i></label><input id="mcFormHn" class="in req-mc2" type="text" name="HN" placeholder="เลข HN"></div>
           <div><label>วันที่ Admit / สั่งการ <i>*</i></label><input id="mcFormDate" class="in req-mc2" type="date" name="วันที่"></div>
@@ -1574,7 +1680,7 @@ body::after{
       <div id="mcFormErr" class="alert e hidden" style="margin-top:14px"></div>
       <div class="row" style="margin-top:16px">
         <button class="btn" type="button" onclick="setMedCardRightMode('detail')">ยกเลิก</button>
-        <button class="btn gold" type="submit">บันทึก MED CARD ลงฐานข้อมูล</button>
+        <button class="btn gold" type="submit">บันทึก MED CARD ในระบบ</button>
       </div>
     </form>
 
@@ -1616,7 +1722,7 @@ body::after{
           <h2 style="font-size:20px;color:var(--green);margin-top:4px">Select พิมพ์ — เลือกรายชื่อ (เลือกได้ 1 รายชื่อ)</h2>
         </div>
         <div class="row">
-          <button id="sendToMarv3Btn" class="btn gold sm" type="button" onclick="sendSelectedBedsToMARV3()">💾 บันทึกส่งชีต FR (แถว 2)</button>
+          <button id="sendToMarv3Btn" class="btn gold sm" type="button" onclick="sendSelectedBedsToMARV3()">บันทึกข้อมูลไปยัง MAR</button>
           <button class="btn dark sm" type="button" onclick="printMarv3A4Card()">🖨️ พิมพ์ / บันทึก PDF (A4)</button>
         </div>
       </div>
@@ -1714,7 +1820,7 @@ body::after{
   <button class="mb-btn" data-nav="DASHBOARD" onclick="switchToRegistry('DASHBOARD')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dash</button>
   <button class="mb-btn" data-nav="ADMIT" onclick="switchToRegistry('ADMIT')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Admit</button>
   <button class="mb-btn" onclick="openMedCardApp()"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 10h8M8 14h5"/></svg>MED</button>
-  <button class="mb-btn" data-nav="REFER" onclick="switchToRegistry('REFER')"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Refer</button>
+  <button class="mb-btn" data-nav="REFER" onclick="handleDeadMenu()"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Refer.Dead</button>
   <button class="mb-btn" data-nav="SETTINGS" onclick="switchToRegistry('SETTINGS')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/></svg>ตั้งค่า</button>
 </nav>
 
@@ -1731,12 +1837,18 @@ body::after{
 </datalist>
 
 <script>
-const DEAD_MENU_URL = "";
+const DEAD_MENU_URL = "https://paephuwanai-beep.github.io/AllDeceased/";
 const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwc0J6_cgTo4fOk9asce2pwNmxUY3P2SANjJecYUXixa6vLEovTjla7KOPprFIe94o75g/exec";
 const CACHE_KEY = "mc_ipd3_cache_v4";
 
 const $ = (id) => document.getElementById(id);
 const THAI_MONTHS_SHORT = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+
+const WARD_ALL_BEDS = [
+  ...Array.from({ length: 20 }, (_, i) => String(i + 1)),
+  ...Array.from({ length: 10 }, (_, i) => `พ.${i + 1}`),
+  ...Array.from({ length: 6 }, (_, i) => `ส.${i + 1}`)
+];
 
 function getTodayISO(){
   const now = new Date();
@@ -1822,7 +1934,7 @@ function formatRoundTime24(inputEl){
 }
 
 const DEFAULT_DROPDOWNS = {
-  beds: ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","แยก 1","แยก 2","พ.1","พ.2","พ.3","พ.4","พ.5","พ.6"],
+  beds: ["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","แยก 1","แยก 2","พ.1","พ.2","พ.3","พ.4","พ.5","พ.6","พ.7","พ.8","พ.9","พ.10","ส.1","ส.2","ส.3","ส.4","ส.5","ส.6"],
   doctors: [
     "นพ.ศุภพงศ์ ไชยมงคล (ว34725)",
     "พญ.จิรภาพร น้อยดี (ว50132)",
@@ -1851,7 +1963,7 @@ const VIEW_TITLES = {
   HOME: "หน้าหลัก (HOME)",
   DASHBOARD: "Dashboard",
   ADMIT: "บันทึกผู้ป่วยรับใหม่ (ADMIT)",
-  REFER: "ส่งต่อผู้ป่วย (REFER)",
+  REFER: "Refer . Dead",
   SETTINGS: "ตั้งค่าเตียง & Dropdown ระบบ"
 };
 
@@ -1941,6 +2053,7 @@ function openMedCardApp(prefillPatient = null){
 function setMedCardRightMode(mode){
   const isForm = (mode === "form");
   $("mcRightDetailPane").classList.toggle("hidden", mode !== "detail");
+  $("mcRightBedMapPane").classList.toggle("hidden", mode !== "bedMap");
   $("mcStandaloneForm").classList.toggle("hidden", !isForm);
   $("mcPaneMeds").classList.toggle("hidden", !isForm);
   $("medCardStandaloneApp").classList.toggle("form-4pane", isForm);
@@ -1948,16 +2061,168 @@ function setMedCardRightMode(mode){
   $("mcRightSelectPrintPane").classList.toggle("hidden", mode !== "selectPrint");
   $("mcRightVipQueuePane").classList.toggle("hidden", mode !== "vipQueue");
 
-  $("mcNavTreatment").classList.toggle("active", mode === "detail");
+  $("mcNavTreatment").classList.toggle("active", mode === "detail" || mode === "bedMap");
   $("mcNavAdd").classList.toggle("active", isForm);
   $("mcNavDoList").classList.toggle("active", mode === "doList");
   $("mcNavSelectPrint").classList.toggle("active", mode === "selectPrint");
   $("mcNavVipQueue").classList.toggle("active", mode === "vipQueue");
 
   if (mode === "detail") showMedCardDetailPane(mcAppState.selectedId);
+  if (mode === "bedMap") renderBedOverviewMap();
   if (mode === "doList") renderDoListPane();
   if (mode === "selectPrint") renderSelectPrintPane();
   if (mode === "vipQueue") renderVipQueuePane();
+}
+
+function openBedOverviewMap(){
+  if ($("medCardStandaloneApp").classList.contains("hidden")){
+    openMedCardApp();
+  }
+  setMedCardRightMode("bedMap");
+}
+
+function normalizeBedKey(b){
+  const s = String(b || "").trim();
+  const mNum = s.match(/^0*([1-9]\d*)$/);
+  if (mNum) return mNum[1];
+  return s;
+}
+
+function renderBedOverviewMap(){
+  const box = $("bedOverviewMapContainer");
+  if (!box) return;
+
+  const byBed = new Map();
+  medCardRecords.forEach(r => {
+    const k = normalizeBedKey(r["เตียง"]);
+    if (k) byBed.set(k, r);
+  });
+
+  const groups = [
+    { title: "เตียงสามัญ (เตียง 1 – 20)", beds: Array.from({ length: 20 }, (_, i) => String(i + 1)), type: "std" },
+    { title: "ห้องพิเศษ (พ.1 – พ.10)", beds: Array.from({ length: 10 }, (_, i) => `พ.${i + 1}`), type: "vip" },
+    { title: "เตียงเสริม (ส.1 – ส.6)", beds: Array.from({ length: 6 }, (_, i) => `ส.${i + 1}`), type: "aux" }
+  ];
+
+  box.innerHTML = groups.map(grp => {
+    const cardsHtml = grp.beds.map(bedCode => {
+      const rec = byBed.get(normalizeBedKey(bedCode));
+      const hasPatient = Boolean(rec && rec["ชื่อ-นามสกุล"]);
+      const labVal = [rec?.["LAB 1"], rec?.["LAB 2"]].filter(Boolean).join(" / ") || "-";
+      const xrayVal = rec?.["Film X-ray"] || "-";
+      const consultVal = rec?.["consult"] || "-";
+      const recordVal = rec?.["Record"] || "-";
+      const hcVal = [rec?.["H/C day 2"], rec?.["H/C day 5"]].filter(Boolean).join(" / ") || "-";
+
+      const badgeCls = grp.type === "vip" ? "vip" : (grp.type === "aux" ? "aux" : "");
+      const cardCls = grp.type === "vip" ? "vip-card" : (hasPatient ? "occupied" : "");
+      const clickAction = hasPatient
+        ? `selectMedCardBed('${esc(rec.ID)}')`
+        : `openMedCardFormWithBed('${esc(bedCode)}')`;
+
+      return `
+        <div class="bedmap-card ${cardCls}" onclick="${clickAction}">
+          <div class="bedmap-top">
+            <span class="bedmap-num ${badgeCls}">เตียง ${esc(bedCode)}</span>
+            <span class="chip ${hasPatient ? "ok" : ""}">${hasPatient ? `AN: ${esc(rec["AN"] || "-")}` : "ว่าง"}</span>
+          </div>
+          <div class="bedmap-pt ${hasPatient ? "" : "empty"}">${hasPatient ? esc(rec["ชื่อ-นามสกุล"]) : "ไม่มีผู้ป่วย (กดเพื่อลงเตียง)"}</div>
+          <div class="bedmap-items">
+            <div class="bedmap-row ${labVal !== "-" ? "has-val" : ""}"><b>LAB</b><span>${esc(labVal)}</span></div>
+            <div class="bedmap-row ${xrayVal !== "-" ? "has-val" : ""}"><b>X-ray</b><span>${esc(xrayVal)}</span></div>
+            <div class="bedmap-row ${consultVal !== "-" ? "has-val" : ""}"><b>Consult</b><span>${esc(consultVal)}</span></div>
+            <div class="bedmap-row ${recordVal !== "-" ? "has-val" : ""}"><b>Record</b><span>${esc(recordVal)}</span></div>
+            <div class="bedmap-row ${hcVal !== "-" ? "has-val" : ""}"><b>ตามผล H/C</b><span>${esc(hcVal)}</span></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="bedmap-section-title">
+        <span>${esc(grp.title)}</span>
+        <span class="chip">${grp.beds.length} เตียง</span>
+      </div>
+      <div class="bedmap-grid">${cardsHtml}</div>
+    `;
+  }).join("");
+}
+
+function openMedCardFormWithBed(bedCode){
+  openMedCardFormMode(null);
+  const matchingBedOption = dropdowns.beds.find(b => normalizeBedKey(b) === normalizeBedKey(bedCode)) || bedCode;
+  if (!dropdowns.beds.includes(matchingBedOption)){
+    dropdowns.beds.push(matchingBedOption);
+    renderAllDropdownSelects();
+  }
+  $("mcFormBed").value = matchingBedOption;
+  syncQuickBedDropdown(matchingBedOption);
+}
+
+function populateQuickSelectDropdowns(){
+  const bedSel = $("mcQuickBedSelect");
+  if (bedSel){
+    const prevBed = bedSel.value;
+    const allBeds = Array.from(new Set([...WARD_ALL_BEDS, ...dropdowns.beds]));
+    bedSel.innerHTML = `<option value="">-- เลือกเตียง (1-20, พ.1-พ.10, ส.1-ส.6) --</option>` +
+      allBeds.map(b => `<option value="${esc(b)}">เตียง ${esc(b)}</option>`).join("");
+    if (prevBed) bedSel.value = prevBed;
+  }
+
+  const ptSel = $("mcQuickPatientSelect");
+  if (ptSel){
+    const prevPt = ptSel.value;
+    const sortedAdmits = [...admitRecords].sort((a, b) => (b._order || 0) - (a._order || 0));
+    ptSel.innerHTML = `<option value="">-- เลือกชื่อผู้ป่วยจากทะเบียน Admit (${sortedAdmits.length} ราย) --</option>` +
+      sortedAdmits.map((r, idx) => {
+        const nm = r["ชื่อ-นามสกุล"] || "-";
+        const an = r["AN"] || "-";
+        const hn = r["HN"] || "-";
+        const age = extractFullAgeText(r) || "-";
+        return `<option value="${idx}">AN ${esc(an)} • ${esc(nm)} (HN: ${esc(hn)}, อายุ ${esc(age)})</option>`;
+      }).join("");
+    if (prevPt) ptSel.value = prevPt;
+  }
+}
+
+function syncQuickBedDropdown(bedVal){
+  const qBed = $("mcQuickBedSelect");
+  if (!qBed) return;
+  const matched = Array.from(qBed.options).find(o => normalizeBedKey(o.value) === normalizeBedKey(bedVal));
+  qBed.value = matched ? matched.value : (bedVal || "");
+}
+
+function onQuickBedSelectChange(bedVal){
+  if (!bedVal) return;
+  if (!dropdowns.beds.includes(bedVal)){
+    dropdowns.beds.push(bedVal);
+    renderAllDropdownSelects();
+  }
+  $("mcFormBed").value = bedVal;
+}
+
+function onQuickPatientSelectChange(idxStr){
+  if (idxStr === "") return;
+  const sortedAdmits = [...admitRecords].sort((a, b) => (b._order || 0) - (a._order || 0));
+  const pt = sortedAdmits[Number(idxStr)];
+  if (!pt) return;
+  if (pt["AN"]) $("mcFormAn").value = pt["AN"];
+  if (pt["HN"]) $("mcFormHn").value = pt["HN"];
+  if (pt["วันที่"]) $("mcFormDate").value = toInputDateValue(pt["วันที่"]);
+  if (pt["ชื่อ-นามสกุล"]) $("mcFormName").value = pt["ชื่อ-นามสกุล"];
+  const fullAge = extractFullAgeText(pt);
+  if (fullAge) $("mcFormAge").value = fullAge;
+  if (pt["วินิจฉัย"]) $("mcFormDiag").value = pt["วินิจฉัย"];
+  if (pt["แพทย์"]){
+    const doc = String(pt["แพทย์"]).trim();
+    if (!dropdowns.doctors.includes(doc)){
+      dropdowns.doctors.push(doc);
+      renderAllDropdownSelects();
+    }
+    $("mcFormDoctor").value = doc;
+  }
+  $("mcStepBanner").className = "alert s";
+  $("mcStepBanner").textContent = `เลือกผู้ป่วยจาก Dropdown แล้ว: ${pt["ชื่อ-นามสกุล"]} (AN: ${pt["AN"] || "-"}, HN: ${pt["HN"] || "-"})`;
 }
 
 function handleGlobalSearch(q){
@@ -1987,6 +2252,7 @@ function renderAllDropdownSelects(){
   fill("referDocSelect", dropdowns.doctors, "-- เลือกแพทย์เวร/ผู้ประสาน --");
   fill("referNurseSelect", dropdowns.nurses, "-- เลือกพยาบาล 1 --");
   fill("referDriverSelect", dropdowns.drivers, "-- เลือก พขร. --");
+  populateQuickSelectDropdowns();
 }
 
 function renderSettingsUI(){
@@ -2108,7 +2374,7 @@ function addContMedRow(drugVal = "", timesArr = []){
 
   div.innerHTML = `
     <div class="cont-med-top">
-      <input type="text" class="mc-in cmed-name" style="flex:1" value="${esc(drugVal)}" placeholder="ชื่อยา/ขนาด/ความถี่ เช่น Fortum 2 g IV q 8 hr.">
+      <input type="text" class="mc-in cmed-name" style="flex:1" value="${esc(drugVal)}" placeholder="กรอกชื่อยา/ขนาด/ความถี่ เช่น Fortum 2 g IV q 8 hr.">
       <button type="button" class="btn rose sm" onclick="removeContMedRow('${rowId}')" title="ลบรายการยานี้">ลบ</button>
     </div>
     <div class="cont-med-times">
@@ -2206,6 +2472,8 @@ function resetMedCardStandaloneForm(){
   mcAppState.editingId = null;
   $("mcFormErr").classList.add("hidden");
   document.querySelectorAll(".req-mc2").forEach(el => el.classList.remove("err"));
+  if ($("mcQuickBedSelect")) $("mcQuickBedSelect").value = "";
+  if ($("mcQuickPatientSelect")) $("mcQuickPatientSelect").value = "";
   $("contMedListContainer").innerHTML = "";
   addContMedRow();
   ORDER_BOX_KEYS.forEach(k => {
@@ -2216,6 +2484,7 @@ function resetMedCardStandaloneForm(){
 }
 
 function openMedCardFormMode(prefillPatient = null, editRecord = null){
+  renderAllDropdownSelects();
   resetMedCardStandaloneForm();
   setMedCardRightMode("form");
 
@@ -2224,8 +2493,9 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
     $("mcFormStepBadge").textContent = `แก้ไข MED CARD • เตียง ${editRecord["เตียง"]}`;
     $("mcFormTitle").textContent = `แก้ไขรายการ: ${editRecord["ชื่อ-นามสกุล"]}`;
     $("mcStepBanner").className = "alert i";
-    $("mcStepBanner").textContent = "แก้ไขรายการยาต่อเนื่อง หัตถการ หรือเวลา แล้วกดบันทึก MED CARD";
+    $("mcStepBanner").textContent = "แก้ไขรายการยาต่อเนื่อง หัตถการ หรือเวลา แล้วกดบันทึก MED CARD ในระบบ";
     populateMedCardFormFromRecord(editRecord);
+    syncQuickBedDropdown(editRecord["เตียง"] || "");
   } else if (prefillPatient){
     $("mcFormStepBadge").textContent = "STEP 2: เลือกเตียง & สั่งการพยาบาล";
     $("mcFormTitle").textContent = "เพิ่ม MED CARD จากทะเบียน ADMIT";
@@ -2246,12 +2516,12 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
       }
       $("mcFormDoctor").value = doc;
     }
-    requestAnimationFrame(() => $("mcFormBed").focus());
+    requestAnimationFrame(() => $("mcQuickBedSelect").focus());
   } else {
-    $("mcFormStepBadge").textContent = "STEP 1: เลือกเตียง & กรอก AN";
+    $("mcFormStepBadge").textContent = "STEP 1: เลือกเตียง & เลือกผู้ป่วย";
     $("mcFormTitle").textContent = "เพิ่มรายการ MED CARD ใหม่";
     $("mcStepBanner").className = "alert i";
-    $("mcStepBanner").innerHTML = "เลือก <b>เตียง</b> ที่กำหนดไว้ หรือกรอก <b>AN</b> เพื่อดึงข้อมูลผู้ป่วยจากทะเบียน Admit อัตโนมัติ";
+    $("mcStepBanner").innerHTML = "เลือก <b>เตียง</b> และ <b>รายชื่อผู้ป่วย</b> จาก Dropdown ด้านบน หรือกรอก <b>AN</b> เพื่อดึงข้อมูลอัตโนมัติ";
   }
 }
 
@@ -2549,13 +2819,13 @@ async function handleMedCardSave(ev){
 
     setMedCardRightMode("detail");
     renderMedCardBedsPane();
-    showFloatingToast("บันทึก MED CARD สำเร็จ", `เตียง ${payload["เตียง"]} • ${payload["ชื่อ-นามสกุล"]}`, false);
+    showFloatingToast("บันทึก MED CARD ในระบบสำเร็จ", `เตียง ${payload["เตียง"]} • ${payload["ชื่อ-นามสกุล"]}`, false);
   } catch (e) {
     errBox.textContent = "เกิดข้อผิดพลาดในการบันทึกข้อมูล";
     errBox.classList.remove("hidden");
   } finally {
     btn.disabled = false;
-    btn.textContent = "บันทึก MED CARD";
+    btn.textContent = "บันทึก MED CARD ในระบบ";
   }
 }
 
@@ -2881,7 +3151,6 @@ function renderMarv3A4Card(){
 
   box.innerHTML = `
     <div class="a4-card-sheet">
-      <!-- ส่วนบน: ข้อมูลผู้ป่วยติดเตียง / ใบกลับบ้าน -->
       <table>
         <tr>
           <td style="width:12%;font-weight:700;font-size:16px">เตียง</td>
@@ -2911,7 +3180,6 @@ function renderMarv3A4Card(){
         </tr>
       </table>
 
-      <!-- ส่วนกลาง: ค่าห้องพิเศษ + ผู้ป่วยที่แพทย์ให้กลับบ้าน -->
       <div style="display:grid;grid-template-columns:30% 70%;border-top:2px solid #000">
         <table style="border-right:2px solid #000">
           <tr><td colspan="2" class="a4-dark-hdr">ค่าห้องพิเศษ</td></tr>
@@ -2957,7 +3225,6 @@ function renderMarv3A4Card(){
         </table>
       </div>
 
-      <!-- สถานะการชำระค่าห้องพิเศษ + ยาเดิม -->
       <table>
         <tr>
           <td style="width:18%" class="a4-sub-gray">สถานะการชำระ<br>ค่าห้องพิเศษ</td>
@@ -2990,7 +3257,6 @@ function renderMarv3A4Card(){
         </tr>
       </table>
 
-      <!-- ส่วนล่าง: ป้ายติดหัวเตียง / ปลายเตียง IPD3 KHONSAN HOSPITAL -->
       <table style="border-top:2px solid #000">
         <tr>
           <td style="width:28%" class="a4-ksh-bar">IPD3</td>
@@ -3048,7 +3314,7 @@ async function sendSelectedBedsToMARV3(){
   const btn = $("sendToMarv3Btn");
   const alertBox = $("marv3SyncAlert");
   btn.disabled = true;
-  btn.textContent = "กำลังส่งไปชีต FR แถว 2...";
+  btn.textContent = "กำลังส่งข้อมูลไปยัง MAR...";
 
   try {
     if (GAS_WEBAPP_URL.trim()){
@@ -3068,14 +3334,14 @@ async function sendSelectedBedsToMARV3(){
         })
       });
     }
-    alertBox.innerHTML = `บันทึกข้อมูล <b>เตียง ${esc(singleRow["เตียง"])} — ${esc(singleRow["ชื่อ"])} (อายุ ${esc(singleRow["อายุ"])})</b> ส่งไปยัง <b>MARV3 ชีต FR แถวที่ 2</b> เรียบร้อยแล้ว`;
+    alertBox.innerHTML = `บันทึกข้อมูล <b>เตียง ${esc(singleRow["เตียง"])} — ${esc(singleRow["ชื่อ"])} (อายุ ${esc(singleRow["อายุ"])})</b> ไปยัง <b>MAR (MARV3 ชีต FR แถวที่ 2)</b> เรียบร้อยแล้ว`;
     alertBox.classList.remove("hidden");
-    showFloatingToast("ส่งข้อมูลไปชีต FR (แถว 2) สำเร็จ", `เตียง ${singleRow["เตียง"]} • ${singleRow["ชื่อ"]} (อายุ ${singleRow["อายุ"]})`, false);
+    showFloatingToast("บันทึกข้อมูลไปยัง MAR สำเร็จ", `เตียง ${singleRow["เตียง"]} • ${singleRow["ชื่อ"]} (อายุ ${singleRow["อายุ"]})`, false);
   } catch (e) {
-    alert("เกิดข้อผิดพลาดในการส่งข้อมูลไป MARV3 ชีต FR");
+    alert("เกิดข้อผิดพลาดในการส่งข้อมูลไปยัง MAR");
   } finally {
     btn.disabled = false;
-    btn.textContent = "💾 บันทึกส่งชีต FR (แถว 2)";
+    btn.textContent = "บันทึกข้อมูลไปยัง MAR";
   }
 }
 
@@ -3374,7 +3640,7 @@ function parseTableRowToAdmit(){
   const raw = $("smartPasteInput").value.trim();
   const st = $("parseStatusMsg");
   if (!raw){ st.style.color = "var(--rose)"; st.textContent = "กรุณาวางข้อความจากตารางก่อนกดแยกข้อมูล"; return; }
-  const d = raw.includes("\t") ? "\t" : (raw.includes("|") ? "|" : null);
+  const d = raw.includes("	") ? "	" : (raw.includes("|") ? "|" : null);
   if (!d){ st.style.color = "#8c640d"; st.textContent = "ไม่พบตัวคั่นคอลัมน์แบบ Tab หรือ |"; return; }
   const parts = raw.split(d).map(s => s.trim()).filter((v, i, a) => !(i === 0 && a.length >= 12 && /^\d+$/.test(v)));
   const order = ["วันที่","เวร","ลำดับที่","AN","HN","ชื่อ-นามสกุล","อายุ","ที่อยู่","วินิจฉัย","กลุ่มผู้ป่วย","แพทย์"];
@@ -3442,6 +3708,7 @@ async function handleAdmitSubmit(ev, goMedCard = false){
       });
     }
     admitRecords.push({ _order: Date.now(), ...payload });
+    populateQuickSelectDropdowns();
     saveCache();
     renderDashboard();
     renderAdmitList();
@@ -3765,6 +4032,7 @@ async function syncFromSheets(forceRefresh = false){
     }));
 
     await autoPruneVipQueue();
+    populateQuickSelectDropdowns();
 
     if (data.settings){
       dropdowns = {
@@ -3782,7 +4050,7 @@ async function syncFromSheets(forceRefresh = false){
     clearInterval(syncProgressTimer);
     setSyncProgressUI(100, "กำลังดึงข้อมูล กรุณารอสักครู่... (100%)", false);
     setTimeout(() => {
-      setSyncProgressUI(100, `ดึงข้อมูลเรียบร้อยแล้ว • Admit ${admitRecords.length} • MED Card ${medCardRecords.length} • คิวพิเศษ ${vipQueueRecords.length} • Refer ${referRecords.length}`, true);
+      setSyncProgressUI(100, `ดึงข้อมูลเรียบร้อยแล้ว • Admit ${admitRecords.length} • MED Card ${medCardRecords.length} • คิวพิเศษ ${vipQueueRecords.length} • Refer . Dead ${referRecords.length}`, true);
     }, 450);
   } catch (e) {
     console.error(e);
@@ -3797,6 +4065,9 @@ async function syncFromSheets(forceRefresh = false){
   if (!$("medCardStandaloneApp").classList.contains("hidden")){
     if (!mcAppState.selectedId && medCardRecords.length) mcAppState.selectedId = getSortedMedCards()[0].ID;
     showMedCardDetailPane(mcAppState.selectedId);
+    if (!$("mcRightBedMapPane").classList.contains("hidden")){
+      renderBedOverviewMap();
+    }
     if (!$("mcRightSelectPrintPane").classList.contains("hidden")){
       renderSelectPrintPane();
     }
@@ -3875,7 +4146,6 @@ function extractTimedItemsForRecord(rec, shiftKey){
     if (h && slotMap[h]) slotMap[h].push(label);
   };
 
-  // 1. ยาต่อเนื่อง (รูปแบบ: ชื่อยา [06.00, 14.00, 22.00])
   if (rec["ยาต่อเนื่อง"]){
     String(rec["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(item => {
       const m = item.match(/^(.*?)\s*\[(.*?)\]$/);
@@ -3888,7 +4158,6 @@ function extractTimedItemsForRecord(rec, shiftKey){
     });
   }
 
-  // 2. DTX & HCT
   ["DTX", "HCT"].forEach(key => {
     if (!rec[key]) return;
     const raw = String(rec[key]);
@@ -3897,7 +4166,6 @@ function extractTimedItemsForRecord(rec, shiftKey){
     else allShiftItems.push(raw);
   });
 
-  // 3. ยา Stat / One day 1 & 2
   ["ยา Stat, one day 1", "ยา stat, one day 2"].forEach(key => {
     if (!rec[key]) return;
     const raw = String(rec[key]).trim();
@@ -3907,7 +4175,6 @@ function extractTimedItemsForRecord(rec, shiftKey){
     else allShiftItems.push(raw);
   });
 
-  // 4. ทำแผล / พ่นยา / Flushing / อื่นๆ
   [
     { key: "ทำแผล", fallback: "ทำแผล" },
     { key: "พ่นยา 1", fallback: "พ่นยา" },
@@ -3922,7 +4189,6 @@ function extractTimedItemsForRecord(rec, shiftKey){
     else if (cfg.key !== "Flushing") allShiftItems.push(raw);
   });
 
-  // 5. LAB / Film / NPO / Consult / H/C (แสดงในช่อง LAB / หัตถการประจำเวร)
   const labItems = [];
   if (rec["LAB 1"]) labItems.push(rec["LAB 1"]);
   if (rec["LAB 2"]) labItems.push(rec["LAB 2"]);
@@ -3944,26 +4210,27 @@ function renderDoListPane(){
   const beds = getSortedMedCards();
   const box = $("doListTableContainer");
   if (!beds.length){
-    box.innerHTML = `<div class="card mini" style="text-align:center;padding:28px">ยังไม่มีข้อมูลผู้ป่วยใน MED CARD</div>`;
+    box.innerHTML = `<div class="card mini" style="text-align:center;padding:24px">ไม่มีข้อมูลผู้ป่วยใน MED CARD สำหรับสร้าง DO LIST</div>`;
     return;
   }
 
-  const headerCols = cfg.headers.map(h => `<th>${esc(h)}</th>`).join("");
+  const slotThs = cfg.headers.map(h => `<th>${esc(h)}</th>`).join("");
   const bodyRows = beds.map(rec => {
     const { slotMap, allShiftItems, labItems } = extractTimedItemsForRecord(rec, currentDoListShift);
-    const ivNote = allShiftItems.join(" // ");
-    const hourCells = cfg.hours.map(h => {
+    const ivText = allShiftItems.join("<br>") || "-";
+    const slotTds = cfg.hours.map(h => {
       const items = slotMap[h] || [];
-      return `<td class="dolist-slot-cell">${items.map(x => esc(x)).join(" // ")}</td>`;
+      return `<td class="dolist-slot-cell">${items.map(x => `<div>${esc(x)}</div>`).join("<hr style='border:none;border-top:1px dashed #cbd5d5;margin:3px 0'>")}</td>`;
     }).join("");
+    const labText = labItems.join("<br>") || "-";
 
     return `
       <tr>
         <td class="dolist-bed-cell">${esc(rec["เตียง"] || "-")}</td>
-        <td class="dolist-name-cell">${esc(rec["ชื่อ-นามสกุล"] || "-")}</td>
-        <td class="dolist-iv-cell">${esc(ivNote)}</td>
-        ${hourCells}
-        <td class="dolist-lab-cell">${labItems.map(x => esc(x)).join(" /// ")}</td>
+        <td class="dolist-name-cell">${esc(rec["ชื่อ-นามสกุล"] || "-")}<div style="font-size:11px;font-weight:500;color:#444">AN ${esc(rec["AN"] || "-")}</div></td>
+        <td class="dolist-iv-cell">${ivText}</td>
+        ${slotTds}
+        <td class="dolist-lab-cell">${labText}</td>
       </tr>
     `;
   }).join("");
@@ -3972,38 +4239,38 @@ function renderDoListPane(){
     <table class="dolist-table">
       <thead>
         <tr class="top-hdr">
-          <th rowspan="2" style="background:#e9ecec;color:#111">เตียง</th>
-          <th rowspan="2" style="background:#fff;color:#111">NAME</th>
-          <th rowspan="2" style="background:#fff;color:#111">IV / Continuous</th>
-          <th colspan="${cfg.hours.length}">MEDICATION &amp; NURSING CARE (${esc(cfg.label)})</th>
-          <th>LAB / หัตถการ</th>
+          <th rowspan="2">เตียง</th>
+          <th rowspan="2">ชื่อ - สกุล</th>
+          <th rowspan="2">รายการยา / หัตถการ<br><span style="font-size:11px;font-weight:400">(${esc(cfg.label)})</span></th>
+          <th colspan="${cfg.hours.length}">เวลาปฏิบัติการ (${esc(cfg.label)})</th>
+          <th rowspan="2">LAB / X-ray / Consult / นัดหมาย</th>
         </tr>
         <tr class="sub-hdr">
-          ${headerCols}
-          <th>all / ประจำวัน</th>
+          ${slotThs}
         </tr>
       </thead>
-      <tbody>
-        ${bodyRows}
-      </tbody>
+      <tbody>${bodyRows}</tbody>
     </table>
   `;
 }
 
 function printDoListPDF(){
-  document.body.classList.remove("printing-marv3-a4");
   renderDoListPane();
   window.print();
 }
 
-function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
 
 setDefaultDates();
 renderAllDropdownSelects();
 renderDashboard();
 renderAdmitList();
 renderReferList();
-syncFromSheets(true);
+renderMedCardBedsPane();
+updateVipQueueBadge();
+syncFromSheets(false);
 </script>
 </body>
 </html>
