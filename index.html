@@ -515,6 +515,27 @@ textarea.in{border-radius:20px;resize:vertical}
 .modal h3{font-size:18px;margin:10px 0;color:var(--green)}
 .modal .note{font-size:13.5px;line-height:1.7;background:var(--soft);border-radius:18px;padding:16px;margin:14px 0 20px}
 
+/* DO LIST SHIFT BOARD & PRINT SHEET */
+.dolist-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.dolist-table th,.dolist-table td{border:1.5px solid #222;padding:8px 10px;vertical-align:top}
+.dolist-table thead tr.top-hdr th{background:#333;color:#fff;font-size:14px;letter-spacing:.5px;text-align:center}
+.dolist-table thead tr.sub-hdr th{background:#f1f5f5;color:#111;font-size:12.5px;font-weight:700;text-align:center}
+.dolist-bed-cell{font-weight:700;font-size:15px;text-align:center;background:#e9ecec;width:54px}
+.dolist-name-cell{font-weight:700;font-size:13.5px;background:#e9ecec;width:165px;line-height:1.35}
+.dolist-iv-cell{font-weight:600;width:130px;line-height:1.35}
+.dolist-slot-cell{min-width:68px;text-align:center;font-weight:700;line-height:1.45}
+.dolist-lab-cell{color:#b42318;font-weight:700;min-width:140px;line-height:1.45}
+
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff!important;padding:0!important}
+  body::before,.toast-stack,.modal,#mainRegistryApp,.mc-pane-nav,.mc-pane-beds,.no-print,#mobileBnav{display:none!important}
+  .medcard-shell{display:block!important;box-shadow:none!important;border-radius:0!important;max-width:none!important}
+  .mc-pane-work{padding:0!important;max-height:none!important;overflow:visible!important}
+  #mcRightDoListPane{display:block!important}
+  .dolist-table th,.dolist-table td{border:1px solid #000!important;padding:5px 6px!important;font-size:11.5px!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
 .mobile-bnav{display:none}
 @media(max-width:1024px){
   .medcard-shell{grid-template-columns:72px 270px 1fr}
@@ -750,7 +771,8 @@ textarea.in{border-radius:20px;resize:vertical}
           <div><label>ที่อยู่ <i>*</i></label><input class="in req-admit" type="text" name="ที่อยู่" placeholder="บ้านเลขที่ หมู่ ตำบล อำเภอ จังหวัด"></div>
           <div><label>วินิจฉัย <i>*</i></label><input class="in req-admit" type="text" name="วินิจฉัย" placeholder="ผลการวินิจฉัยโรค"></div>
         </div>
-        <div class="grid f2">
+        <div class="grid f3">
+          <div><label>สิทธิการรักษา <i>*</i></label><select id="admitRightsSelect" class="in req-admit" name="สิทธิการรักษา"></select></div>
           <div><label>กลุ่มผู้ป่วย <i>*</i></label><select id="admitGroupSelect" class="in req-admit" name="กลุ่มผู้ป่วย"></select></div>
           <div><label>แพทย์ <i>*</i></label><select id="admitDoctorSelect" class="in req-admit" name="แพทย์"></select></div>
         </div>
@@ -815,7 +837,8 @@ textarea.in{border-radius:20px;resize:vertical}
           <div><label>พยาบาล 1 <i>*</i></label><select id="referNurseSelect" class="in req-refer" name="พยาบาล1"></select></div>
         </div>
 
-        <div class="grid f2">
+        <div class="grid f3">
+          <div><label>สิทธิการรักษา <i>*</i></label><select id="referRightsSelect" class="in req-refer" name="สิทธิการรักษา"></select></div>
           <div><label>พขร. <i>*</i></label><select id="referDriverSelect" class="in req-refer" name="พขร."></select></div>
           <div><label>หมายเหตุ</label><input class="in" type="text" name="หมายเหตุ" placeholder="ระบุหมายเหตุเพิ่มเติม (ถ้ามี)"></div>
         </div>
@@ -896,6 +919,15 @@ textarea.in{border-radius:20px;resize:vertical}
         </div>
 
         <div class="card">
+          <h3 style="color:var(--green)">สิทธิการรักษา</h3>
+          <div class="row" style="justify-content:stretch;margin-top:10px">
+            <input id="newRightInput" class="in" style="flex:1" type="text" placeholder="เพิ่มสิทธิการรักษา...">
+            <button class="btn dark sm" type="button" onclick="addDropdownItem('rights','newRightInput')">+ เพิ่ม</button>
+          </div>
+          <div id="list-rights" class="tag-cloud"></div>
+        </div>
+
+        <div class="card">
           <h3 style="color:var(--green)">ชื่อพนักงานขับรถ (พขร.)</h3>
           <div class="row" style="justify-content:stretch;margin-top:10px">
             <input id="newDriverInput" class="in" style="flex:1" type="text" placeholder="เพิ่มชื่อ พขร....">
@@ -923,6 +955,10 @@ textarea.in{border-radius:20px;resize:vertical}
     <button class="mc-nav-icon" id="mcNavAdd" onclick="openMedCardFormMode(null)">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
       <span>เพิ่มรายการ</span>
+    </button>
+    <button class="mc-nav-icon" id="mcNavDoList" onclick="setMedCardRightMode('doList')">
+      <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+      <span>DO LIST</span>
     </button>
     <button class="mc-nav-icon" id="mcNavSelectPrint" onclick="setMedCardRightMode('selectPrint')">
       <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -1021,24 +1057,12 @@ textarea.in{border-radius:20px;resize:vertical}
         </div>
       </div>
 
-      <!-- รายการยาต่อเนื่อง (เพิ่มได้เรื่อยๆ + ช่องเวลา 6 ช่อง) -->
-      <div class="cont-med-box">
-        <div class="toolbar" style="margin-bottom:6px">
-          <div>
-            <h3 style="font-size:15px;color:#8c640d">💊 รายการยาต่อเนื่อง (Continuous Medications)</h3>
-            <p class="mini">วางชื่อยา (เช่น <code>Fortum 2 g IV q 8 hr.</code>) แล้วกรอกเวลาในช่อง 6 ช่อง (เช่น <code>6</code> <code>14</code> <code>22</code>)</p>
-          </div>
-          <button type="button" class="btn gold sm" onclick="addContMedRow()">+ เพิ่มรายการยา</button>
-        </div>
-        <div id="contMedListContainer"></div>
-      </div>
-
       <!-- รายการหัตถการตามสเปก -->
       <div class="label">
         <span>รายการหัตถการและการพยาบาล (กรอกเวลา 2 ตัวแรกได้ เช่น พิมพ์ 06 &rarr; 06.00 น. ระบบ 24 ชม.)</span>
       </div>
 
-      <div class="mc-order-box">
+      <div class="mc-order-box" style="margin-bottom:16px">
         <div class="mc-order-item" id="box_Record">
           <label class="mc-chk"><input type="checkbox" id="chk_Record" onchange="toggleOrderBox('Record')"><span>Record</span></label>
           <div class="mc-pill-group">
@@ -1053,7 +1077,17 @@ textarea.in{border-radius:20px;resize:vertical}
         <div class="mc-order-item" id="box_DTX">
           <label class="mc-chk"><input type="checkbox" id="chk_DTX" onchange="toggleOrderBox('DTX')"><span>DTX</span></label>
           <div class="mc-order-fields">
-            <input type="text" id="freq_DTX" class="mc-in" style="min-width:170px" list="mcFreqPresets" placeholder="เช่น DTX q 6 ชม." disabled>
+            <select id="freq_DTX" class="mc-in" style="min-width:175px;font-weight:600" onchange="applyPresetTimes('DTX', this.value)" disabled>
+              <option value="">-- เลือกความถี่ DTX --</option>
+              <option value="premeal , hs">premeal , hs (7, 11, 15, 20)</option>
+              <option value="q 6 hr">q 6 hr (6, 12, 18, 24)</option>
+              <option value="q 8 hr.">q 8 hr. (6, 14, 22)</option>
+              <option value="q 4 hr">q 4 hr</option>
+              <option value="q 2 hr">q 2 hr</option>
+              <option value="q 1 hr">q 1 hr</option>
+              <option value="OD">OD</option>
+              <option value="BID">BID</option>
+            </select>
             <input type="text" id="t_DTX_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_DTX_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_DTX_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
@@ -1066,7 +1100,14 @@ textarea.in{border-radius:20px;resize:vertical}
         <div class="mc-order-item" id="box_HCT">
           <label class="mc-chk"><input type="checkbox" id="chk_HCT" onchange="toggleOrderBox('HCT')"><span>HCT</span></label>
           <div class="mc-order-fields">
-            <input type="text" id="freq_HCT" class="mc-in" style="min-width:170px" list="mcFreqPresets" placeholder="เช่น Hct q 6 hr" disabled>
+            <select id="freq_HCT" class="mc-in" style="min-width:175px;font-weight:600" onchange="applyPresetTimes('HCT', this.value)" disabled>
+              <option value="">-- เลือกความถี่ HCT --</option>
+              <option value="q 6 hr">q 6 hr (6, 12, 18, 24)</option>
+              <option value="q 8 hr.">q 8 hr. (6, 14, 22)</option>
+              <option value="q 4 hr">q 4 hr</option>
+              <option value="q 12 hr">q 12 hr</option>
+              <option value="OD">OD</option>
+            </select>
             <input type="text" id="t_HCT_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_HCT_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_HCT_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
@@ -1200,12 +1241,54 @@ textarea.in{border-radius:20px;resize:vertical}
         </div>
       </div>
 
+      <!-- รายการยาต่อเนื่อง (ย้ายมาไว้ล่างสุดตามสเปก + คลิกช่องเวลาแรกเลือกชุดเวลาแยกช่องอัตโนมัติ) -->
+      <div class="cont-med-box" style="margin-top:16px">
+        <div class="toolbar" style="margin-bottom:6px">
+          <div>
+            <h3 style="font-size:15px;color:#8c640d">💊 รายการยาต่อเนื่อง (Continuous Medications)</h3>
+            <p class="mini">กรอกชื่อยา/ขนาดยา แล้ว<b>คลิกที่ช่องเวลาช่องแรก</b> เพื่อเลือกชุดเวลาแนะนำ (เช่น <code>6, 14, 22</code>) ระบบจะแยกเวลาลงแต่ละช่องอัตโนมัติ หรือพิมพ์แก้ไขเองได้</p>
+          </div>
+          <button type="button" class="btn gold sm" onclick="addContMedRow()">+ เพิ่มรายการยา</button>
+        </div>
+        <div id="contMedListContainer"></div>
+      </div>
+
       <div id="mcFormErr" class="alert e hidden" style="margin-top:14px"></div>
       <div class="row" style="margin-top:16px">
         <button class="btn" type="button" onclick="setMedCardRightMode('detail')">ยกเลิก</button>
         <button class="btn gold" type="submit">บันทึก MED CARD ลงฐานข้อมูล</button>
       </div>
     </form>
+
+    <!-- โหมด DO LIST: แยกรายการยาและหัตถการตามเวร (ดึก / เช้า / บ่าย) พร้อมพิมพ์ / บันทึก PDF -->
+    <div id="mcRightDoListPane" class="hidden">
+      <div class="mc-work-topbar no-print">
+        <div>
+          <span class="chip gold">NURSING SHIFT DO LIST</span>
+          <h2 style="font-size:20px;color:var(--green);margin-top:4px">DO LIST — ตารางงานยาและหัตถการแยกตามเวร</h2>
+        </div>
+        <div class="row" style="align-items:center">
+          <div class="seg-group">
+            <button id="doShiftNightBtn" class="seg-btn active" onclick="setDoListShift('night')">เวรดึก (00.30 - 08.00)</button>
+            <button id="doShiftMorningBtn" class="seg-btn" onclick="setDoListShift('morning')">เวรเช้า (09.00 - 16.00)</button>
+            <button id="doShiftAfternoonBtn" class="seg-btn" onclick="setDoListShift('afternoon')">เวรบ่าย (17.00 - 24.00)</button>
+          </div>
+          <button class="btn dark sm" type="button" onclick="printDoListPDF()">🖨️ บันทึก PDF / พิมพ์</button>
+        </div>
+      </div>
+
+      <div id="doListPrintHeader" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding:8px 12px;background:#f4f8f8;border-radius:12px;border:1px solid var(--line)">
+        <div>
+          <b id="doListShiftTitle" style="font-size:15px;color:var(--green)">ตาราง DO LIST เวรดึก (ช่วงเวลา 00.30 - 08.00 น.)</b>
+          <span id="doListDateCaption" class="mini" style="margin-left:10px"></span>
+        </div>
+        <span class="mini">หอผู้ป่วยในชาย (IPD3) รพ.คอนสาร</span>
+      </div>
+
+      <div class="tw">
+        <div id="doListTableContainer"></div>
+      </div>
+    </div>
 
     <!-- โหมด C: เมนู Select พิมพ์ (เชื่อมไฟล์ MARV3) -->
     <div id="mcRightSelectPrintPane" class="hidden">
@@ -1404,6 +1487,16 @@ const DEFAULT_DROPDOWNS = {
     "พญ.วราภรณ์ ศรีพงษ์(ว76173)"
   ],
   groups: ["อายุรกรรม", "ศัลยกรรม", "ออร์โธปิดิกส์", "กุมารเวชกรรม", "EENT", "จิตเวช"],
+  rights: [
+    "บัตรทอง (UC) ในเขต",
+    "บัตรทอง (UC) นอกเขต / ส่งต่อ",
+    "ข้าราชการ / จ่ายตรง",
+    "ประกันสังคม (SSS)",
+    "อปท. (องค์กรปกครองส่วนท้องถิ่น)",
+    "พรบ. ผู้ประสบภัยจากรถ",
+    "ต่างด้าว / ประกันสุขภาพแรงงาน",
+    "ชำระเงินเอง"
+  ],
   nurses: ["วินัยRN", "ลลิตาRN", "ณหทัยRN", "ปิยะนาทRN", "ภูวนัยRN", "สุวนันท์RN", "เปรียทิพย์RN"],
   drivers: ["วิชัย", "ศิรสิทธิ์", "นพพร", "เนติพงษ์", "อานนท์", "ก้องเกียรติ"]
 };
@@ -1421,6 +1514,7 @@ let dropdowns = {
   beds: savedDd.beds?.length ? savedDd.beds : [...DEFAULT_DROPDOWNS.beds],
   doctors: savedDd.doctors?.length ? savedDd.doctors : [...DEFAULT_DROPDOWNS.doctors],
   groups: savedDd.groups?.length ? savedDd.groups : [...DEFAULT_DROPDOWNS.groups],
+  rights: savedDd.rights?.length ? savedDd.rights : [...DEFAULT_DROPDOWNS.rights],
   nurses: savedDd.nurses?.length ? savedDd.nurses : [...DEFAULT_DROPDOWNS.nurses],
   drivers: savedDd.drivers?.length ? savedDd.drivers : [...DEFAULT_DROPDOWNS.drivers]
 };
@@ -1501,15 +1595,18 @@ function openMedCardApp(prefillPatient = null){
 function setMedCardRightMode(mode){
   $("mcRightDetailPane").classList.toggle("hidden", mode !== "detail");
   $("mcStandaloneForm").classList.toggle("hidden", mode !== "form");
+  $("mcRightDoListPane").classList.toggle("hidden", mode !== "doList");
   $("mcRightSelectPrintPane").classList.toggle("hidden", mode !== "selectPrint");
   $("mcRightVipQueuePane").classList.toggle("hidden", mode !== "vipQueue");
 
   $("mcNavTreatment").classList.toggle("active", mode === "detail");
   $("mcNavAdd").classList.toggle("active", mode === "form");
+  $("mcNavDoList").classList.toggle("active", mode === "doList");
   $("mcNavSelectPrint").classList.toggle("active", mode === "selectPrint");
   $("mcNavVipQueue").classList.toggle("active", mode === "vipQueue");
 
   if (mode === "detail") showMedCardDetailPane(mcAppState.selectedId);
+  if (mode === "doList") renderDoListPane();
   if (mode === "selectPrint") renderSelectPrintPane();
   if (mode === "vipQueue") renderVipQueuePane();
 }
@@ -1534,8 +1631,10 @@ function renderAllDropdownSelects(){
   };
   fill("mcFormBed", dropdowns.beds, "-- เลือกเตียง --");
   fill("mcFormDoctor", dropdowns.doctors, "-- เลือกแพทย์ --");
+  fill("admitRightsSelect", dropdowns.rights, "-- เลือกสิทธิการรักษา --");
   fill("admitGroupSelect", dropdowns.groups, "-- เลือกกลุ่มผู้ป่วย --");
   fill("admitDoctorSelect", dropdowns.doctors, "-- เลือกแพทย์ --");
+  fill("referRightsSelect", dropdowns.rights, "-- เลือกสิทธิการรักษา --");
   fill("referDocSelect", dropdowns.doctors, "-- เลือกแพทย์เวร/ผู้ประสาน --");
   fill("referNurseSelect", dropdowns.nurses, "-- เลือกพยาบาล 1 --");
   fill("referDriverSelect", dropdowns.drivers, "-- เลือก พขร. --");
@@ -1546,6 +1645,7 @@ function renderSettingsUI(){
     ["list-beds", "beds"],
     ["list-doctors", "doctors"],
     ["list-groups", "groups"],
+    ["list-rights", "rights"],
     ["list-nurses", "nurses"],
     ["list-drivers", "drivers"]
   ];
@@ -1601,6 +1701,50 @@ async function saveSettingsToSheets(){
 
 let contMedCounter = 0;
 
+function applyPresetTimes(prefix, freqVal){
+  const presets = {
+    "premeal , hs": ["07.00", "11.00", "15.00", "20.00"],
+    "q 6 hr": ["06.00", "12.00", "18.00", "24.00"],
+    "q 8 hr.": ["06.00", "14.00", "22.00"],
+    "q 12 hr": ["06.00", "18.00"],
+    "OD": ["09.00"],
+    "BID": ["09.00", "18.00"]
+  };
+  const times = presets[freqVal];
+  if (!times) return;
+  for (let i = 1; i <= 6; i++){
+    const el = $(`t_${prefix}_${i}`);
+    if (el) el.value = times[i - 1] || "";
+  }
+}
+
+function handleMedTimeInputFocus(firstInput){
+  const row = firstInput.closest(".cont-med-row");
+  if (!row) return;
+  const sel = row.querySelector(".cmed-preset-sel");
+  if (sel){
+    sel.classList.remove("hidden");
+    try { sel.focus(); } catch(_) {}
+  }
+}
+
+function applyMedTimePresetDropdown(selEl){
+  const val = selEl.value;
+  if (!val) return;
+  const row = selEl.closest(".cont-med-row");
+  if (!row) return;
+  const times = val.split(",").map(s => s.trim()).filter(Boolean);
+  const inputs = row.querySelectorAll(".cmed-time");
+  inputs.forEach((inp, idx) => {
+    if (times[idx]){
+      inp.value = times[idx];
+      formatRoundTime24(inp);
+    } else {
+      inp.value = "";
+    }
+  });
+}
+
 function addContMedRow(drugVal = "", timesArr = []){
   contMedCounter++;
   const rowId = "cmed_" + contMedCounter;
@@ -1612,7 +1756,8 @@ function addContMedRow(drugVal = "", timesArr = []){
   let timeInputsHtml = "";
   for (let i = 0; i < 6; i++){
     const tv = timesArr[i] ? String(timesArr[i]).replace(/[^0-9.]/g, "") : "";
-    timeInputsHtml += `<input type="text" class="mc-in time-round cmed-time" value="${esc(tv)}" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)">`;
+    const focusAttr = i === 0 ? ` onfocus="handleMedTimeInputFocus(this)" onclick="handleMedTimeInputFocus(this)"` : "";
+    timeInputsHtml += `<input type="text" class="mc-in time-round cmed-time" value="${esc(tv)}" placeholder="##.##" maxlength="5"${focusAttr} onblur="formatRoundTime24(this)">`;
   }
 
   div.innerHTML = `
@@ -1621,7 +1766,19 @@ function addContMedRow(drugVal = "", timesArr = []){
       <button type="button" class="btn rose sm" onclick="removeContMedRow('${rowId}')" title="ลบรายการยานี้">ลบ</button>
     </div>
     <div class="cont-med-times">
-      <span class="mini" style="font-weight:700;color:var(--green)">เวลาให้ยา (6 ช่อง):</span>
+      <span class="mini" style="font-weight:700;color:var(--green)">เวลาให้ยา (คลิกช่องแรกเพื่อเลือกชุดเวลา):</span>
+      <select class="mc-in cmed-preset-sel hidden" style="background:#fff7e6;border:1.5px solid var(--gold);font-weight:600;color:#8c640d" onchange="applyMedTimePresetDropdown(this)">
+        <option value="">-- แนะนำชุดเวลา --</option>
+        <option value="6,14,22">6, 14, 22 (q 8 hr)</option>
+        <option value="6,12,18,24">6, 12, 18, 24 (q 6 hr)</option>
+        <option value="7,11,15,20">7, 11, 15, 20 (premeal, hs)</option>
+        <option value="6,18">6, 18 (q 12 hr)</option>
+        <option value="9,13,17,20">9, 13, 17, 20 (tid pc + hs)</option>
+        <option value="9,13,17">9, 13, 17 (tid pc)</option>
+        <option value="9,18">9, 18 (bid)</option>
+        <option value="9">9 (OD เช้า)</option>
+        <option value="20">20 (hs ก่อนนอน)</option>
+      </select>
       ${timeInputsHtml}
     </div>
   `;
@@ -1759,7 +1916,8 @@ function autofillMedCardFromAdmit(anVal){
   if (found){
     if (found["HN"]) $("mcFormHn").value = found["HN"];
     if (found["ชื่อ-นามสกุล"]) $("mcFormName").value = found["ชื่อ-นามสกุล"];
-    if (found["อายุ"]) $("mcFormAge").value = found["อายุ"];
+    const foundAge = extractFullAgeText(found);
+    if (foundAge) $("mcFormAge").value = foundAge;
     if (found["วินิจฉัย"]) $("mcFormDiag").value = found["วินิจฉัย"];
     if (found["แพทย์"]){
       const doc = String(found["แพทย์"]).trim();
@@ -1946,7 +2104,12 @@ function populateMedCardFormFromRecord(rec){
   if (rec["DTX"]){
     $("chk_DTX").checked = true; toggleOrderBox("DTX");
     const [f, tPart] = String(rec["DTX"]).split(":");
-    $("freq_DTX").value = (f || "").trim();
+    const fClean = (f || "").trim();
+    const selDtx = $("freq_DTX");
+    if (fClean && !Array.from(selDtx.options).some(o => o.value === fClean)){
+      selDtx.add(new Option(fClean, fClean));
+    }
+    selDtx.value = fClean;
     if (tPart){
       tPart.split(",").map(s => s.trim()).slice(0,6).forEach((t, i) => {
         $(`t_DTX_${i+1}`).value = t.replace(/[^0-9.]/g, "");
@@ -1956,7 +2119,12 @@ function populateMedCardFormFromRecord(rec){
   if (rec["HCT"]){
     $("chk_HCT").checked = true; toggleOrderBox("HCT");
     const [f, tPart] = String(rec["HCT"]).split(":");
-    $("freq_HCT").value = (f || "").trim();
+    const fClean = (f || "").trim();
+    const selHct = $("freq_HCT");
+    if (fClean && !Array.from(selHct.options).some(o => o.value === fClean)){
+      selHct.add(new Option(fClean, fClean));
+    }
+    selHct.value = fClean;
     if (tPart){
       tPart.split(",").map(s => s.trim()).slice(0,6).forEach((t, i) => {
         $(`t_HCT_${i+1}`).value = t.replace(/[^0-9.]/g, "");
@@ -2114,7 +2282,7 @@ function showMedCardDetailPane(id){
   const fields = [
     ["เตียง", `<span style="font-size:20px;color:var(--green)">${esc(rec["เตียง"] || "-")}</span>`, ""],
     ["AN / HN", `${esc(rec["AN"] || "-")} / ${esc(rec["HN"] || "-")}`, ""],
-    ["ชื่อ - นามสกุล", `${esc(rec["ชื่อ-นามสกุล"] || "-")} (${esc(rec["อายุ"] || "-")})`, ""],
+    ["ชื่อ - นามสกุล", `${esc(rec["ชื่อ-นามสกุล"] || "-")} (${esc(extractFullAgeText(rec) || "-")})`, ""],
     ["Diagnosis", esc(rec["วินิจฉัย"] || "-"), "diag"],
     ["ยาต่อเนื่อง", contMedsHtml, ""],
     ["Record", esc(rec["Record"]), ""],
@@ -2172,6 +2340,20 @@ async function deleteSelectedMedCard(){
   }
 }
 
+function extractFullAgeText(rec){
+  if (!rec || typeof rec !== "object") return "";
+  const direct = rec["อายุ"] ?? rec["age"] ?? rec["Age"] ?? rec["AGE"] ?? rec["อายุ (ปี)"];
+  if (direct !== undefined && direct !== null && String(direct).trim() !== ""){
+    return String(direct).trim();
+  }
+  for (const [k, v] of Object.entries(rec)){
+    if (k.replace(/\s+/g, "").includes("อายุ") && v !== undefined && v !== null && String(v).trim() !== ""){
+      return String(v).trim();
+    }
+  }
+  return "";
+}
+
 function buildMarv3RowsForSelected(){
   const selectedRecs = getSortedMedCards().filter(r => mcAppState.selectedPrintIds.has(r.ID));
   return selectedRecs.map(mc => {
@@ -2180,6 +2362,7 @@ function buildMarv3RowsForSelected(){
     const adm = admitRecords.find(a => String(a["AN"] || "").trim() === cleanAN) || {};
     const name = mc["ชื่อ-นามสกุล"] || adm["ชื่อ-นามสกุล"] || "";
     const hnDisplay = cleanHN.replace(/^0+/, "") || cleanHN;
+    const fullAge = extractFullAgeText(mc) || extractFullAgeText(adm) || "";
     return {
       "AN": cleanAN,
       "HN": hnDisplay,
@@ -2189,8 +2372,8 @@ function buildMarv3RowsForSelected(){
       "แพทย์": mc["แพทย์"] || adm["แพทย์"] || "",
       "AN/HN/ชื่อ": `${name}  HN: ${hnDisplay}  AN: ${cleanAN}`,
       "วันที่": mc["วันที่"] || adm["วันที่"] || formatThaiDateShort(getTodayISO()),
-      "ที่อยู่": adm["ที่อยู่"] || "",
-      "อายุ": mc["อายุ"] || adm["อายุ"] || ""
+      "ที่อยู่": adm["ที่อยู่"] || mc["ที่อยู่"] || "",
+      "อายุ": fullAge
     };
   });
 }
@@ -2563,8 +2746,17 @@ function lookupPatientByAN(anValue){
   if (found){
     if (found["HN"]) $("referHnInput").value = found["HN"];
     if (found["ชื่อ-นามสกุล"]) $("referNameInput").value = found["ชื่อ-นามสกุล"];
-    if (found["อายุ"]) $("referAgeInput").value = found["อายุ"];
+    const foundAge = extractFullAgeText(found);
+    if (foundAge) $("referAgeInput").value = foundAge;
     if (found["วินิจฉัย"]) $("referDiagInitInput").value = found["วินิจฉัย"];
+    if (found["สิทธิการรักษา"] && $("referRightsSelect")){
+      const rt = String(found["สิทธิการรักษา"]).trim();
+      if (!dropdowns.rights.includes(rt)){
+        dropdowns.rights.push(rt);
+        renderAllDropdownSelects();
+      }
+      $("referRightsSelect").value = rt;
+    }
     statusBox.className = "alert s";
     statusBox.textContent = `ดึงข้อมูลจากทะเบียนสำเร็จ: AN ${cleanAN} — ${found["ชื่อ-นามสกุล"] || ""} (${found["HN"] || ""})`;
   } else {
@@ -2819,7 +3011,7 @@ function buildRecordsMarkup(rows, kind, mode){
         <div class="head"><span class="chip">${esc(formatThaiDateShort(r["วันที่"]))}</span><span class="mini">AN: <b>${esc(r["AN"] || "-")}</b></span></div>
         <div class="title">${esc(r["ชื่อ-นามสกุล"] || "-")}</div>
         <div class="meta">
-          HN: ${esc(r["HN"] || "-")} • อายุ: ${esc(r["อายุ"] || "-")}<br>
+          HN: ${esc(r["HN"] || "-")} • อายุ: ${esc(extractFullAgeText(r) || "-")} • สิทธิ: <b>${esc(r["สิทธิการรักษา"] || "-")}</b><br>
           ${kind === "REFER"
             ? `ปลายทาง: <b>${esc(r["สถานที่/ปลายทาง"] || "-")}</b><br>วินิจฉัย: ${esc(r["วินิจฉัยล่าสุด(Refer)"] || r["วินิจฉัยแรกรับ"] || "-")}`
             : `กลุ่ม: <b>${esc(r["กลุ่มผู้ป่วย"] || "-")}</b> • แพทย์: ${esc(r["แพทย์"] || "-")}<br>วินิจฉัย: ${esc(r["วินิจฉัย"] || "-")}`}
@@ -2829,22 +3021,24 @@ function buildRecordsMarkup(rows, kind, mode){
   }
   if (kind === "REFER"){
     return `<div class="tw"><table>
-      <thead><tr><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>24 hr</th><th>วินิจฉัยล่าสุด/แรกรับ</th><th>ปลายทาง</th></tr></thead>
+      <thead><tr><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>24 hr</th><th>วินิจฉัยล่าสุด/แรกรับ</th><th>ปลายทาง</th></tr></thead>
       <tbody>` + rows.map(r => `
         <tr>
           <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td><b>${esc(r["AN"] || "-")}</b></td><td>${esc(r["HN"] || "-")}</td>
-          <td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(r["อายุ"] || "-")}</td>
+          <td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(extractFullAgeText(r) || "-")}</td>
+          <td>${esc(r["สิทธิการรักษา"] || "-")}</td>
           <td><span class="chip">${esc(r["Refer 24 hr"] || "-")}</span></td>
           <td>${esc(r["วินิจฉัยล่าสุด(Refer)"] || r["วินิจฉัยแรกรับ"] || "-")}</td><td>${esc(r["สถานที่/ปลายทาง"] || "-")}</td>
         </tr>
       `).join("") + `</tbody></table></div>`;
   }
   return `<div class="tw"><table>
-    <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>วินิจฉัย</th><th>กลุ่มผู้ป่วย</th><th>แพทย์</th></tr></thead>
+    <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>วินิจฉัย</th><th>กลุ่มผู้ป่วย</th><th>แพทย์</th></tr></thead>
     <tbody>` + rows.map(r => `
       <tr>
         <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td>${esc(r["เวร"] || "-")}</td><td><b>${esc(r["AN"] || "-")}</b></td>
-        <td>${esc(r["HN"] || "-")}</td><td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(r["อายุ"] || "-")}</td>
+        <td>${esc(r["HN"] || "-")}</td><td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(extractFullAgeText(r) || "-")}</td>
+        <td>${esc(r["สิทธิการรักษา"] || "-")}</td>
         <td>${esc(r["วินิจฉัย"] || "-")}</td><td><span class="chip">${esc(r["กลุ่มผู้ป่วย"] || "-")}</span></td><td>${esc(r["แพทย์"] || "-")}</td>
       </tr>
     `).join("") + `</tbody></table></div>`;
@@ -2852,7 +3046,14 @@ function buildRecordsMarkup(rows, kind, mode){
 
 function normalizeRowsFromGAS(rawArr){
   if (!Array.isArray(rawArr)) return [];
-  return rawArr.map((r, i) => ({ _order: i + 1, ...r }));
+  return rawArr.map((r, i) => {
+    const ageVal = extractFullAgeText(r);
+    return {
+      _order: i + 1,
+      ...r,
+      ...(ageVal ? { "อายุ": ageVal } : {})
+    };
+  });
 }
 
 async function syncFromSheets(forceRefresh = false){
@@ -2913,6 +3114,198 @@ async function syncFromSheets(forceRefresh = false){
     if (!mcAppState.selectedId && medCardRecords.length) mcAppState.selectedId = getSortedMedCards()[0].ID;
     showMedCardDetailPane(mcAppState.selectedId);
   }
+}
+
+/* =========================================================
+   DO LIST — แยกเวรดึก (00.30-08.00) / เช้า (09.00-16.00) / บ่าย (17.00-24.00)
+   ========================================================= */
+let currentDoListShift = "night";
+
+const SHIFT_CONFIGS = {
+  night: {
+    label: "เวรดึก (00.30 - 08.00 น.)",
+    hours: [1, 2, 3, 4, 5, 6, 7, 8],
+    headers: ["00.30-1", "2", "3", "4", "5", "6", "7", "8"],
+    startMin: 30,
+    endMin: 480
+  },
+  morning: {
+    label: "เวรเช้า (09.00 - 16.00 น.)",
+    hours: [9, 10, 11, 12, 13, 14, 15, 16],
+    headers: ["9", "10", "11", "12", "13", "14", "15", "16"],
+    startMin: 540,
+    endMin: 960
+  },
+  afternoon: {
+    label: "เวรบ่าย (17.00 - 24.00 น.)",
+    hours: [17, 18, 19, 20, 21, 22, 23, 24],
+    headers: ["17", "18", "19", "20", "21", "22", "23", "24"],
+    startMin: 1020,
+    endMin: 1440
+  }
+};
+
+function setDoListShift(shiftKey){
+  currentDoListShift = shiftKey;
+  $("doShiftNightBtn").classList.toggle("active", shiftKey === "night");
+  $("doShiftMorningBtn").classList.toggle("active", shiftKey === "morning");
+  $("doShiftAfternoonBtn").classList.toggle("active", shiftKey === "afternoon");
+  renderDoListPane();
+}
+
+function mapTimeStrToShiftHour(timeStr, shiftKey){
+  const m = String(timeStr || "").match(/^([01]?\d|2[0-4])\.([0-5]\d)$/);
+  if (!m) return null;
+  let hh = parseInt(m[1], 10);
+  const mm = parseInt(m[2], 10);
+  if (hh === 0) hh = 24;
+  const totalMin = (hh === 24 && shiftKey === "night") ? mm : hh * 60 + mm;
+
+  if (shiftKey === "night"){
+    if (totalMin >= 30 && totalMin <= 480){
+      return hh === 24 ? 1 : hh;
+    }
+    return null;
+  }
+  if (shiftKey === "morning"){
+    if (totalMin >= 540 && totalMin <= 960) return hh;
+    return null;
+  }
+  if (shiftKey === "afternoon"){
+    if (totalMin >= 1020 && totalMin <= 1440) return hh;
+    return null;
+  }
+  return null;
+}
+
+function extractTimedItemsForRecord(rec, shiftKey){
+  const slotMap = {};
+  SHIFT_CONFIGS[shiftKey].hours.forEach(h => { slotMap[h] = []; });
+  const allShiftItems = [];
+
+  const pushAtTime = (timeStr, label) => {
+    const h = mapTimeStrToShiftHour(timeStr, shiftKey);
+    if (h && slotMap[h]) slotMap[h].push(label);
+  };
+
+  // 1. ยาต่อเนื่อง (รูปแบบ: ชื่อยา [06.00, 14.00, 22.00])
+  if (rec["ยาต่อเนื่อง"]){
+    String(rec["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(item => {
+      const m = item.match(/^(.*?)\s*\[(.*?)\]$/);
+      if (m){
+        const drug = m[1].trim();
+        m[2].split(",").map(t => t.trim()).filter(Boolean).forEach(t => pushAtTime(t, drug));
+      } else {
+        allShiftItems.push(item);
+      }
+    });
+  }
+
+  // 2. DTX & HCT
+  ["DTX", "HCT"].forEach(key => {
+    if (!rec[key]) return;
+    const raw = String(rec[key]);
+    const times = raw.match(/([01]?\d|2[0-4])\.[0-5]\d/g) || [];
+    if (times.length) times.forEach(t => pushAtTime(t, key));
+    else allShiftItems.push(raw);
+  });
+
+  // 3. ยา Stat / One day 1 & 2
+  ["ยา Stat, one day 1", "ยา stat, one day 2"].forEach(key => {
+    if (!rec[key]) return;
+    const raw = String(rec[key]).trim();
+    const times = raw.match(/([01]?\d|2[0-4])\.[0-5]\d/g) || [];
+    const label = raw.replace(/เวลา\s*([01]?\d|2[0-4])\.[0-5]\d\s*น\.?/g, "").trim() || raw;
+    if (times.length) times.forEach(t => pushAtTime(t, label));
+    else allShiftItems.push(raw);
+  });
+
+  // 4. ทำแผล / พ่นยา / Flushing / อื่นๆ
+  [
+    { key: "ทำแผล", fallback: "ทำแผล" },
+    { key: "พ่นยา 1", fallback: "พ่นยา" },
+    { key: "Flushing", fallback: "Flushing" },
+    { key: "อื่นๆ", fallback: "" }
+  ].forEach(cfg => {
+    if (!rec[cfg.key]) return;
+    const raw = String(rec[cfg.key]).trim();
+    const times = raw.match(/([01]?\d|2[0-4])\.[0-5]\d/g) || [];
+    const cleanLabel = raw.replace(/เวลา\s*([01]?\d|2[0-4])\.[0-5]\d(\s*,\s*([01]?\d|2[0-4])\.[0-5]\d)*\s*น\.?/g, "").trim() || cfg.fallback || raw;
+    if (times.length) times.forEach(t => pushAtTime(t, cleanLabel));
+    else if (cfg.key !== "Flushing") allShiftItems.push(raw);
+  });
+
+  // 5. LAB / Film / NPO / Consult / H/C (แสดงในช่อง LAB / หัตถการประจำเวร)
+  const labItems = [];
+  if (rec["LAB 1"]) labItems.push(rec["LAB 1"]);
+  if (rec["LAB 2"]) labItems.push(rec["LAB 2"]);
+  if (rec["Film X-ray"]) labItems.push("Film: " + rec["Film X-ray"]);
+  if (rec["NPO for LAB"]) labItems.push("NPO: " + rec["NPO for LAB"]);
+  if (rec["consult"]) labItems.push("Consult: " + rec["consult"]);
+  if (rec["H/C day 2"]) labItems.push("H/C D2: " + rec["H/C day 2"]);
+  if (rec["H/C day 5"]) labItems.push("H/C D5: " + rec["H/C day 5"]);
+  if (rec["Record"]) labItems.push("Rec: " + rec["Record"]);
+
+  return { slotMap, allShiftItems, labItems };
+}
+
+function renderDoListPane(){
+  const cfg = SHIFT_CONFIGS[currentDoListShift];
+  $("doListShiftTitle").textContent = `ตาราง DO LIST ${cfg.label}`;
+  $("doListDateCaption").textContent = `วันที่ ${formatThaiDateShort(getTodayISO())}`;
+
+  const beds = getSortedMedCards();
+  const box = $("doListTableContainer");
+  if (!beds.length){
+    box.innerHTML = `<div class="card mini" style="text-align:center;padding:28px">ยังไม่มีข้อมูลผู้ป่วยใน MED CARD</div>`;
+    return;
+  }
+
+  const headerCols = cfg.headers.map(h => `<th>${esc(h)}</th>`).join("");
+  const bodyRows = beds.map(rec => {
+    const { slotMap, allShiftItems, labItems } = extractTimedItemsForRecord(rec, currentDoListShift);
+    const ivNote = allShiftItems.join(" // ");
+    const hourCells = cfg.hours.map(h => {
+      const items = slotMap[h] || [];
+      return `<td class="dolist-slot-cell">${items.map(x => esc(x)).join(" // ")}</td>`;
+    }).join("");
+
+    return `
+      <tr>
+        <td class="dolist-bed-cell">${esc(rec["เตียง"] || "-")}</td>
+        <td class="dolist-name-cell">${esc(rec["ชื่อ-นามสกุล"] || "-")}</td>
+        <td class="dolist-iv-cell">${esc(ivNote)}</td>
+        ${hourCells}
+        <td class="dolist-lab-cell">${labItems.map(x => esc(x)).join(" /// ")}</td>
+      </tr>
+    `;
+  }).join("");
+
+  box.innerHTML = `
+    <table class="dolist-table">
+      <thead>
+        <tr class="top-hdr">
+          <th rowspan="2" style="background:#e9ecec;color:#111">เตียง</th>
+          <th rowspan="2" style="background:#fff;color:#111">NAME</th>
+          <th rowspan="2" style="background:#fff;color:#111">IV / Continuous</th>
+          <th colspan="${cfg.hours.length}">MEDICATION &amp; NURSING CARE (${esc(cfg.label)})</th>
+          <th>LAB / หัตถการ</th>
+        </tr>
+        <tr class="sub-hdr">
+          ${headerCols}
+          <th>all / ประจำวัน</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${bodyRows}
+      </tbody>
+    </table>
+  `;
+}
+
+function printDoListPDF(){
+  renderDoListPane();
+  window.print();
 }
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
