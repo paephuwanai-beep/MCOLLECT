@@ -527,7 +527,7 @@ body::after{
   font-size:12px;font-weight:500;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;
 }
 
-/* 2. BED OVERVIEW MAP CARDS — เพิ่มความเข้ม/เปลี่ยนสีการ์ดในเตียงที่มีผู้ป่วยแล้ว */
+/* BED OVERVIEW MAP CARDS */
 .bedmap-section-title{
   font-size:14px;font-weight:700;color:var(--green);
   margin:16px 0 10px;padding-bottom:6px;border-bottom:2px dashed var(--line);
@@ -564,20 +564,14 @@ body::after{
   color:#ffffff;
   box-shadow:0 12px 24px -12px rgba(25,50,48,.55);
 }
-.bedmap-card.occupied .bedmap-pt{
-  color:#ffffff;
-}
+.bedmap-card.occupied .bedmap-pt{color:#ffffff}
 .bedmap-card.occupied .bedmap-items{
   background:rgba(255,255,255,.13);
   color:#eef6f5;
   border:1px solid rgba(255,255,255,.15);
 }
-.bedmap-card.occupied .bedmap-row b{
-  color:#ffd166;
-}
-.bedmap-card.occupied .bedmap-row.has-val b{
-  color:#ff9e96;
-}
+.bedmap-card.occupied .bedmap-row b{color:#ffd166}
+.bedmap-card.occupied .bedmap-row.has-val b{color:#ff9e96}
 .bedmap-card.vip-card{
   background:#fffdf6;
   border-color:#e3c169;
@@ -587,16 +581,12 @@ body::after{
   border:2px solid #ffd166;
   color:#ffffff;
 }
-.bedmap-top{
-  display:flex;justify-content:space-between;align-items:center;gap:6px;
-}
+.bedmap-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .bedmap-num{
   background:var(--green);color:#fff;font-weight:700;font-size:14px;
   padding:3px 10px;border-radius:10px;
 }
-.bedmap-card.occupied .bedmap-num{
-  background:var(--gold);color:#1d2b29;
-}
+.bedmap-card.occupied .bedmap-num{background:var(--gold);color:#1d2b29}
 .bedmap-num.vip{background:var(--gold);color:#fff}
 .bedmap-num.aux{background:#5c7472;color:#fff}
 .bedmap-pt{
@@ -806,7 +796,7 @@ body::after{
 .modal .note{font-size:13.5px;line-height:1.7;background:var(--soft);border-radius:18px;padding:16px;margin:14px 0 20px}
 
 /* =========================================================
-   DO LIST & WORKLIST RESIZABLE TABLE (ข้อ 4 และ 5)
+   DO LIST & WORKLIST RESIZABLE TABLE (ข้อ 2: ปรับเส้นเลื่อนตรงช่อง 100%)
    ========================================================= */
 .resizable-sheet-wrap{
   width:100%;
@@ -838,7 +828,7 @@ body::after{
 .dolist-slot-cell{text-align:center;font-weight:700;line-height:1.45}
 .dolist-lab-cell{color:#b42318;font-weight:700;line-height:1.45}
 
-/* WORKLIST TABLE (ตามภาพที่แนบ) */
+/* WORKLIST TABLE */
 .worklist-table{
   width:100%;
   table-layout:fixed;
@@ -893,20 +883,20 @@ body::after{
   line-height:1.4;
 }
 
-/* COLUMN RESIZER HANDLE (ขยับเส้นไปมาภายในขอบเขตตาราง) */
+/* COLUMN RESIZER HANDLE */
 .col-resizer{
   position:absolute;
   top:0;
-  right:-4px;
-  width:8px;
+  right:-5px;
+  width:10px;
   height:100%;
   cursor:col-resize;
-  z-index:10;
+  z-index:12;
   user-select:none;
   transition:background .15s;
 }
 .col-resizer:hover, .col-resizer.resizing{
-  background:rgba(212,160,32,.65);
+  background:rgba(212,160,32,.75);
 }
 
 /* A4 PORTRAIT PRINT CARD PREVIEW & SHEET */
@@ -1536,7 +1526,7 @@ body::after{
       </div>
     </div>
 
-    <!-- โหมด ผังเตียงรวม (เมื่อกดที่โลโก้ MC CARD หรือปุ่มผังเตียงรวม) -->
+    <!-- โหมด ผังเตียงรวม -->
     <div id="mcRightBedMapPane" class="hidden">
       <div class="mc-work-topbar">
         <div>
@@ -1567,7 +1557,7 @@ body::after{
         เลือก <b>เตียงว่าง</b> และ <b>รายชื่อผู้ป่วยที่ยังไม่ลงทะเบียน MED CARD</b> (ระบบป้องกันการเลือกเตียงซ้ำและ AN ซ้ำอัตโนมัติ)
       </div>
 
-      <!-- เมนู Select เลือกเตียง และ เลือกชื่อผู้ป่วย (ป้องกันเตียงซ้ำ และ AN ซ้ำ) -->
+      <!-- เมนู Select เลือกเตียง และ เลือกชื่อผู้ป่วย -->
       <div class="card" style="background:#fffdf6;border:2px solid var(--gold);margin-bottom:14px;padding:16px">
         <div class="label" style="margin:0 0 10px"><span>เลือกเตียง &amp; เลือกชื่อผู้ป่วย (ป้องกันเตียงซ้ำ / AN ซ้ำ)</span></div>
         <div class="grid f2">
@@ -1753,14 +1743,16 @@ body::after{
           </div>
         </div>
 
+        <!-- ข้อ 3: H/C day 2 และ H/C day 5 (คำนวณ +3 วัน เวลาเดียวกันอัตโนมัติ และลบ day 2 แล้ว day 5 ไม่หาย) -->
         <div class="mc-order-item" id="box_HC2">
           <label class="mc-chk"><input type="checkbox" id="chk_HC2" onchange="toggleOrderBox('HC2')"><span>H/C day 2</span></label>
           <div class="mc-order-fields">
             <span class="mini">วันที่ครบ Day 2:</span>
-            <input type="date" id="date_HC2" class="mc-in" style="width:155px" disabled>
+            <input type="date" id="date_HC2" class="mc-in" style="width:155px" onchange="syncHcDay5FromDay2()" disabled>
             <span class="mini">เวลา:</span>
-            <input type="text" id="t_HC2_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
+            <input type="text" id="t_HC2_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this); syncHcDay5FromDay2();" disabled>
             <span class="mini">น.</span>
+            <span class="mini" style="color:var(--ok);font-weight:600">(รัน Day 5 +3 วันอัตโนมัติ)</span>
           </div>
         </div>
 
@@ -1791,7 +1783,7 @@ body::after{
       </div>
     </form>
 
-    <!-- โหมด DO LIST & WORKLIST (ข้อ 4 และ ข้อ 5: เพิ่ม WORKLIST ข้างแถบตารางยาเวรดึก + ปรับเส้นเลื่อนคอลัมน์ได้ + ดาวน์โหลดพิมพ์ PDF) -->
+    <!-- โหมด DO LIST & WORKLIST -->
     <div id="mcRightDoListPane" class="hidden">
       <div class="mc-work-topbar no-print">
         <div>
@@ -1814,7 +1806,7 @@ body::after{
         <div>
           <b id="doListShiftTitle" style="font-size:15px;color:var(--green)">ตาราง DO LIST เวรดึก (ช่วงเวลา 00.30 - 08.00 น.)</b>
           <span id="doListDateCaption" class="mini" style="margin-left:10px"></span>
-          <span class="mini no-print" style="margin-left:8px;color:#8c640d">• สามารถลากเส้นขอบหัวตารางเพื่อปรับความกว้างได้</span>
+          <span class="mini no-print" style="margin-left:8px;color:#8c640d">• คลิกลากเส้นแบ่งขอบคอลัมน์ที่หัวตารางเพื่อปรับความกว้างได้</span>
         </div>
         <span class="mini">หอผู้ป่วยในชาย (IPD3) รพ.คอนสาร</span>
       </div>
@@ -1824,7 +1816,7 @@ body::after{
       </div>
     </div>
 
-    <!-- โหมด C: เมนู Select พิมพ์ (ข้อ 6: ทำเป็น Dropdown เพื่อรองรับผู้ป่วยจำนวนมาก เลือกได้ 1 รายชื่อ) -->
+    <!-- โหมด C: เมนู Select พิมพ์ -->
     <div id="mcRightSelectPrintPane" class="hidden">
       <div class="mc-work-topbar no-print">
         <div>
@@ -1843,7 +1835,6 @@ body::after{
 
       <div id="marv3SyncAlert" class="alert s hidden no-print" style="margin-bottom:14px"></div>
 
-      <!-- Dropdown เลือกรายชื่อผู้ป่วย (รองรับผู้ป่วยจำนวนมาก) -->
       <div class="card no-print" style="background:#fffdf6;border:2px solid var(--gold);margin-bottom:18px;padding:16px">
         <label for="selectPrintPatientDropdown" style="font-size:12px;color:var(--green);margin-bottom:8px">
           เลือกรายชื่อผู้ป่วย (เลือกได้ 1 รายชื่อ) <i>*</i>
@@ -1866,7 +1857,7 @@ body::after{
       <div id="marv3A4CardContainer"></div>
     </div>
 
-    <!-- โหมด D: เมนูคิวห้องพิเศษ (Auto-Remove เมื่อย้ายไปเตียง พ.) -->
+    <!-- โหมด D: เมนูคิวห้องพิเศษ -->
     <div id="mcRightVipQueuePane" class="hidden">
       <div class="mc-work-topbar">
         <div>
@@ -1957,6 +1948,14 @@ function getTodayISO(){
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
+function addDaysToISO(isoDateStr, daysToAdd){
+  if (!isoDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoDateStr)) return "";
+  const [y, m, d] = isoDateStr.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  dt.setDate(dt.getDate() + daysToAdd);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+}
+
 function formatThaiDateShort(raw){
   if (!raw) return "-";
   const str = String(raw).trim();
@@ -1982,16 +1981,22 @@ function formatThaiDateShort(raw){
   return `${String(dObj.getDate()).padStart(2, "0")} ${THAI_MONTHS_SHORT[dObj.getMonth()] || ""} ${dObj.getFullYear() + 543}`;
 }
 
-function toInputDateValue(raw){
-  if (!raw) return getTodayISO();
+function toInputDateValue(raw, fallbackToday = true){
+  if (!raw) return fallbackToday ? getTodayISO() : "";
   const str = String(raw).trim();
-  if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
-  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(str)){
-    const [d, m, yRaw] = str.split("/").map(Number);
-    const y = yRaw > 2400 ? yRaw - 543 : yRaw;
+  const isoMatch = str.match(/(\d{4}-\d{2}-\d{2})/);
+  if (isoMatch) return isoMatch[1];
+
+  const slashMatch = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (slashMatch){
+    const d = Number(slashMatch[1]);
+    const m = Number(slashMatch[2]);
+    let y = Number(slashMatch[3]);
+    if (y > 2400) y -= 543;
     return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
-  const mThai = str.match(/^(\d{1,2})\s([ก-ฮ]{1,3}\.)\s(\d{4})$/);
+
+  const mThai = str.match(/(\d{1,2})\s+([ก-ฮ]{1,3}\.)\s+(\d{4})/);
   if (mThai){
     const d = Number(mThai[1]);
     const idx = THAI_MONTHS_SHORT.indexOf(mThai[2]);
@@ -1999,7 +2004,16 @@ function toInputDateValue(raw){
     if (y > 2400) y -= 543;
     if (idx >= 0) return `${y}-${String(idx+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
-  return getTodayISO();
+  return fallbackToday ? getTodayISO() : "";
+}
+
+function parseSavedDateAndTime(rawStr){
+  const str = String(rawStr || "").trim();
+  if (!str) return { dateISO: "", timeStr: "" };
+  const dateISO = toInputDateValue(str, false);
+  const timeMatch = str.match(/([01]?\d|2[0-4])\.([0-5]\d)/);
+  const timeStr = timeMatch ? `${String(parseInt(timeMatch[1], 10)).padStart(2, "0")}.${timeMatch[2]}` : "";
+  return { dateISO, timeStr };
 }
 
 function setDefaultDates(){
@@ -2033,6 +2047,28 @@ function formatRoundTime24(inputEl){
   if (mm > 59) mm = 59;
 
   inputEl.value = `${String(hh).padStart(2, "0")}.${String(mm).padStart(2, "0")}`;
+}
+
+/* =========================================================
+   ข้อ 3: H/C day 2 รันวันที่ (+3 วัน) และเวลาไปยัง H/C day 5 อัตโนมัติ
+   ========================================================= */
+function syncHcDay5FromDay2(){
+  if (!$("chk_HC2")?.checked) return;
+  const d2 = ($("date_HC2")?.value || "").trim();
+  const t2 = ($("t_HC2_1")?.value || "").trim();
+
+  if (!d2 && !t2) return;
+
+  if (!$("chk_HC5").checked){
+    $("chk_HC5").checked = true;
+    toggleOrderBox("HC5");
+  }
+  if (d2){
+    $("date_HC5").value = addDaysToISO(d2, 3);
+  }
+  if (t2){
+    $("t_HC5_1").value = t2;
+  }
 }
 
 const DEFAULT_DROPDOWNS = {
@@ -2095,9 +2131,6 @@ let mcAppState = {
   selectedPrintId: null
 };
 
-/* =========================================================
-   ข้อ 1: ส่งข้อมูลไป Google Sheets แบบรวดเร็ว 100% Online (ไม่ใช้ Local Storage)
-   ========================================================= */
 function postToGoogleSheetsFast(payloadObj){
   if (!GAS_WEBAPP_URL.trim()) return Promise.resolve();
   return fetch(GAS_WEBAPP_URL, {
@@ -2203,9 +2236,6 @@ function normalizeBedKey(b){
   return s;
 }
 
-/* =========================================================
-   ข้อ 2: ผังเตียงรวม เพิ่มความเข้ม/เปลี่ยนสีการ์ดในเตียงที่มีผู้ป่วยแล้ว
-   ========================================================= */
 function renderBedOverviewMap(){
   const box = $("bedOverviewMapContainer");
   if (!box) return;
@@ -2277,9 +2307,6 @@ function openMedCardFormWithBed(bedCode){
   syncQuickBedDropdown(matchingBedOption);
 }
 
-/* =========================================================
-   ข้อ 3: ป้องกันเลือกเตียงซ้ำ และ AN ซ้ำใน MED CARD
-   ========================================================= */
 function isBedOccupiedByOther(bedVal, excludeRecordId = null){
   const targetKey = normalizeBedKey(bedVal);
   if (!targetKey) return false;
@@ -2626,6 +2653,9 @@ function toggleOrderBox(key){
   if (enabled && key === "Record"){
     box.querySelectorAll("input[name='recOpt']").forEach(cb => cb.disabled = false);
   }
+  if (enabled && key === "HC2"){
+    syncHcDay5FromDay2();
+  }
 }
 
 function autoCheckParent(key){
@@ -2760,7 +2790,6 @@ function buildMedCardPayloadFromForm(){
   });
   if (missing.length) return { error: `กรุณากรอกข้อมูลให้ครบ: ${missing.join(", ")}` };
 
-  // ข้อ 3: ตรวจสอบเตียงซ้ำ และ AN ซ้ำ ก่อนบันทึก
   if (isBedOccupiedByOther(base["เตียง"], mcAppState.editingId)){
     $("mcFormBed").classList.add("err");
     return { error: `เตียง ${base["เตียง"]} มีผู้ป่วยอยู่แล้ว ไม่สามารถเลือกเตียงซ้ำได้` };
@@ -2888,6 +2917,9 @@ function buildMedCardPayloadFromForm(){
   };
 }
 
+/* =========================================================
+   ข้อ 3: กดแก้ไขแล้วคืนค่าวันที่ + เวลา ของ H/C day 2 และ H/C day 5 ครบถ้วนไม่หาย
+   ========================================================= */
 function populateMedCardFormFromRecord(rec){
   if (rec["เตียง"] && !dropdowns.beds.includes(rec["เตียง"])){
     dropdowns.beds.push(rec["เตียง"]);
@@ -2955,22 +2987,28 @@ function populateMedCardFormFromRecord(rec){
   if (rec["พ่นยา 1"]){ $("chk_NEB").checked = true; toggleOrderBox("NEB"); $("text_NEB").value = rec["พ่นยา 1"]; }
   if (rec["consult"]){ $("chk_CONSULT").checked = true; toggleOrderBox("CONSULT"); $("text_CONSULT").value = rec["consult"]; }
   if (rec["Flushing"]){ $("chk_FLUSH").checked = true; toggleOrderBox("FLUSH"); $("sel_FLUSH").value = rec["Flushing"]; }
-  if (rec["H/C day 2"]){
-    $("chk_HC2").checked = true; toggleOrderBox("HC2");
-    const m = String(rec["H/C day 2"]).match(/(\d{2}\.\d{2})/);
-    if (m) $("t_HC2_1").value = m[1];
-  }
+
+  // ดึง H/C day 5 ก่อน แล้วค่อยดึง H/C day 2 เพื่อไม่ให้ทับค่าที่ผู้ใช้แก้ไขไว้แยกกัน
   if (rec["H/C day 5"]){
-    $("chk_HC5").checked = true; toggleOrderBox("HC5");
-    const m = String(rec["H/C day 5"]).match(/(\d{2}\.\d{2})/);
-    if (m) $("t_HC5_1").value = m[1];
+    $("chk_HC5").checked = true;
+    toggleOrderBox("HC5");
+    const parsed5 = parseSavedDateAndTime(rec["H/C day 5"]);
+    if (parsed5.dateISO) $("date_HC5").value = parsed5.dateISO;
+    if (parsed5.timeStr) $("t_HC5_1").value = parsed5.timeStr;
   }
+  if (rec["H/C day 2"]){
+    const parsed2 = parseSavedDateAndTime(rec["H/C day 2"]);
+    $("chk_HC2").checked = true;
+    $("box_HC2").classList.add("active-item");
+    $("date_HC2").disabled = false;
+    $("t_HC2_1").disabled = false;
+    if (parsed2.dateISO) $("date_HC2").value = parsed2.dateISO;
+    if (parsed2.timeStr) $("t_HC2_1").value = parsed2.timeStr;
+  }
+
   if (rec["อื่นๆ"]){ $("chk_OTHER").checked = true; toggleOrderBox("OTHER"); $("text_OTHER").value = rec["อื่นๆ"]; }
 }
 
-/* =========================================================
-   ข้อ 1: บันทึก MED CARD แบบทันที (Instant UI + Online Sync)
-   ========================================================= */
 function handleMedCardSave(ev){
   ev.preventDefault();
   const errBox = $("mcFormErr");
@@ -3242,9 +3280,6 @@ function buildMarv3RowsForSelected(){
   }];
 }
 
-/* =========================================================
-   ข้อ 6: เมนู Select พิมพ์ ตรงรายชื่อทำเป็น Dropdown รองรับผู้ป่วยจำนวนมาก เลือกได้ 1 รายชื่อ
-   ========================================================= */
 function renderSelectPrintPane(){
   const beds = getSortedMedCards();
   const sel = $("selectPrintPatientDropdown");
@@ -4150,15 +4185,15 @@ async function syncFromSheets(forceRefresh = false){
 }
 
 /* =========================================================
-   ข้อ 4 และ ข้อ 5: DO LIST & WORKLIST (ตารางปรับเส้นเลื่อนได้ + ดาวน์โหลด PDF)
+   ข้อ 1 และ ข้อ 2: WORKLIST เฉพาะช่องที่มีรายชื่อผู้ป่วย + เส้นตารางเลื่อนตรงช่อง 100%
    ========================================================= */
 let currentDoListShift = "night";
 let savedColWidthsByTab = {};
 
 const SHIFT_CONFIGS = {
   worklist: {
-    label: "WORKLIST สรุปการรักษาประจำตึก (เตียง / DIAGNOSIS / REC / Film / D/S / Consult / H/C / LAB)",
-    defaultWidths: [52, 130, 280, 68, 75, 68, 85, 85, 85, 135]
+    label: "WORKLIST สรุปการรักษาประจำตึก (เฉพาะเตียงที่มีรายชื่อผู้ป่วย)",
+    defaultWidths: [52, 135, 275, 68, 75, 68, 85, 85, 85, 135]
   },
   night: {
     label: "เวรดึก (00.30 - 08.00 น.)",
@@ -4200,279 +4235,306 @@ function mapTimeStrToShiftHour(timeStr, shiftKey){
   let hh = parseInt(m[1], 10);
   const mm = parseInt(m[2], 10);
   if (hh === 0) hh = 24;
-  const totalMin = (hh === 24 && shiftKey === "night") ? mm : hh * 60 + mm;
 
   if (shiftKey === "night"){
-    if (totalMin >= 30 && totalMin <= 480){
-      return hh === 24 ? 1 : hh;
-    }
+    if (hh === 24 && mm >= 30) return 1;
+    if (hh >= 1 && hh <= 8) return hh;
     return null;
   }
   if (shiftKey === "morning"){
-    if (totalMin >= 540 && totalMin <= 960) return hh;
+    if (hh >= 9 && hh <= 16) return hh;
     return null;
   }
   if (shiftKey === "afternoon"){
-    if (totalMin >= 1020 && totalMin <= 1440) return hh;
+    if (hh >= 17 && hh <= 23) return hh;
+    if (hh === 24 && mm === 0) return 24;
     return null;
   }
   return null;
 }
 
-function extractTimedItemsForRecord(rec, shiftKey){
-  const slotMap = {};
-  SHIFT_CONFIGS[shiftKey].hours.forEach(h => { slotMap[h] = []; });
-  const allShiftItems = [];
+function shortenMedTitle(fullName){
+  let s = String(fullName || "").trim();
+  s = s.replace(/\s+(IV|PO|IM|SC|NB|drip|push|q\s*\d+\s*hr\.?|OD|BID|TID|hs).*$/i, "").trim();
+  return s || fullName;
+}
 
-  const pushAtTime = (timeStr, label) => {
-    const h = mapTimeStrToShiftHour(timeStr, shiftKey);
-    if (h && slotMap[h]) slotMap[h].push(label);
-  };
+function buildWorklistRowsMarkup(){
+  // ข้อ 1: เอาเฉพาะช่องที่มีรายชื่อผู้ป่วยอยู่จริง เหมือนใบยา
+  const occupiedPatients = getSortedMedCards().filter(r => String(r["ชื่อ-นามสกุล"] || "").trim() !== "");
 
-  if (rec["ยาต่อเนื่อง"]){
-    String(rec["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(item => {
-      const m = item.match(/^(.*?)\s*\[(.*?)\]$/);
-      const drugName = m ? m[1].trim() : item;
-      const times = m ? m[2].split(",").map(t => t.trim()).filter(Boolean) : [];
-      let matchedThisShift = false;
-      times.forEach(t => {
-        const h = mapTimeStrToShiftHour(t, shiftKey);
-        if (h && slotMap[h]){
-          slotMap[h].push(`💊 ${drugName}`);
-          matchedThisShift = true;
-        }
-      });
-      if (matchedThisShift) allShiftItems.push(drugName);
-    });
+  if (!occupiedPatients.length){
+    return `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--mute)">ยังไม่มีรายชื่อผู้ป่วยในระบบ MED CARD</td></tr>`;
   }
 
-  const timedTasks = [
-    { key: "DTX", tag: "DTX" },
-    { key: "HCT", tag: "HCT" },
-    { key: "ทำแผล", tag: "ทำแผล" },
-    { key: "พ่นยา 1", tag: "พ่นยา" },
-    { key: "Flushing", tag: "Flush" },
-    { key: "ยา Stat, one day 1", tag: "Stat1" },
-    { key: "ยา stat, one day 2", tag: "Stat2" },
-    { key: "NPO for LAB", tag: "NPO" },
-    { key: "อื่นๆ", tag: "อื่นๆ" }
-  ];
+  return occupiedPatients.map(rec => {
+    const bedLabel = String(rec["เตียง"] || "-").trim();
+    const adm = findMatchingAdmitRecord(rec);
+    const fullName = rec["ชื่อ-นามสกุล"] || "-";
+    const ageText = resolvePatientFullAge(rec, adm);
+    const nameWithAge = ageText && ageText !== "-" ? `${fullName} (${ageText})` : fullName;
 
-  timedTasks.forEach(task => {
-    const val = rec[task.key];
-    if (!val) return;
-    const matches = String(val).match(/([01]?\d|2[0-4])\.([0-5]\d)/g) || [];
-    matches.forEach(t => {
-      pushAtTime(t, `${task.tag} (${t})`);
-    });
-  });
+    const diagParts = [];
+    if (rec["วินิจฉัย"]) diagParts.push(rec["วินิจฉัย"]);
+    if (rec["ยาต่อเนื่อง"]) diagParts.push(`💊 ${rec["ยาต่อเนื่อง"]}`);
+    if (rec["ยา Stat, one day 1"]) diagParts.push(`Stat: ${rec["ยา Stat, one day 1"]}`);
+    if (rec["ยา stat, one day 2"]) diagParts.push(`Stat2: ${rec["ยา stat, one day 2"]}`);
+    if (rec["ทำแผล"]) diagParts.push(`ทำแผล: ${rec["ทำแผล"]}`);
+    if (rec["พ่นยา 1"]) diagParts.push(`พ่นยา: ${rec["พ่นยา 1"]}`);
+    if (rec["Flushing"]) diagParts.push(`Flush: ${rec["Flushing"]}`);
+    if (rec["อื่นๆ"]) diagParts.push(rec["อื่นๆ"]);
+    const diagColHtml = diagParts.map(p => esc(p)).join("<br>");
 
-  const labNotes = [];
-  if (rec["LAB 1"]) labNotes.push(`LAB1: ${rec["LAB 1"]}`);
-  if (rec["LAB 2"]) labNotes.push(`LAB2: ${rec["LAB 2"]}`);
-  if (rec["Film X-ray"]) labNotes.push(`X-ray: ${rec["Film X-ray"]}`);
-  if (rec["H/C day 2"]) labNotes.push(`H/C2: ${rec["H/C day 2"]}`);
-  if (rec["H/C day 5"]) labNotes.push(`H/C5: ${rec["H/C day 5"]}`);
-  if (rec["Record"]) labNotes.push(`Rec: ${rec["Record"]}`);
-  if (rec["consult"]) labNotes.push(`Consult: ${rec["consult"]}`);
+    const dtxHct = [
+      rec["DTX"] ? `DTX: ${rec["DTX"]}` : "",
+      rec["HCT"] ? `HCT: ${rec["HCT"]}` : ""
+    ].filter(Boolean).join("\n");
 
-  return { slotMap, allShiftItems, labNotes };
-}
-
-function buildColgroupHtml(colWidths){
-  return `<colgroup>` + colWidths.map(w => `<col style="width:${w}px">`).join("") + `</colgroup>`;
-}
-
-function attachTableColumnResizers(tableEl, tabKey){
-  if (!tableEl) return;
-  const cols = tableEl.querySelectorAll("colgroup col");
-  const headerRows = tableEl.querySelectorAll("thead tr");
-  const targetHeaders = headerRows[headerRows.length - 1]?.querySelectorAll("th") || [];
-  const wrap = $("resizableTableContainer");
-
-  targetHeaders.forEach((th, idx) => {
-    if (idx >= cols.length - 1) return;
-    const resizer = document.createElement("div");
-    resizer.className = "col-resizer no-print";
-    resizer.title = "คลิกลากเพื่อขยับเส้นปรับความกว้างคอลัมน์";
-    th.appendChild(resizer);
-
-    resizer.addEventListener("mousedown", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      resizer.classList.add("resizing");
-
-      const startX = e.pageX;
-      const startW = cols[idx].offsetWidth || parseInt(cols[idx].style.width, 10) || 80;
-      const nextW = cols[idx + 1].offsetWidth || parseInt(cols[idx + 1].style.width, 10) || 80;
-      const maxTotalPair = startW + nextW;
-
-      const onMouseMove = (moveEv) => {
-        const dx = moveEv.pageX - startX;
-        const newCurr = Math.max(42, Math.min(maxTotalPair - 42, startW + dx));
-        const newNext = Math.max(42, maxTotalPair - newCurr);
-        cols[idx].style.width = newCurr + "px";
-        cols[idx + 1].style.width = newNext + "px";
-      };
-
-      const onMouseUp = () => {
-        resizer.classList.remove("resizing");
-        document.removeEventListener("mousemove", onMouseMove);
-        document.removeEventListener("mouseup", onMouseUp);
-        savedColWidthsByTab[tabKey] = Array.from(cols).map(c => parseInt(c.style.width, 10) || c.offsetWidth);
-      };
-
-      document.addEventListener("mousemove", onMouseMove);
-      document.addEventListener("mouseup", onMouseUp);
-    });
-  });
-}
-
-function renderWorklistTable(beds){
-  const cfg = SHIFT_CONFIGS.worklist;
-  const widths = savedColWidthsByTab.worklist || [...cfg.defaultWidths];
-  const byBed = new Map();
-  beds.forEach(r => {
-    const k = normalizeBedKey(r["เตียง"]);
-    if (k) byBed.set(k, r);
-  });
-
-  const displayBeds = Array.from(new Set([...WARD_ALL_BEDS, ...beds.map(b => String(b["เตียง"] || "").trim())])).filter(Boolean);
-
-  const rowsHtml = displayBeds.map(bedCode => {
-    const r = byBed.get(normalizeBedKey(bedCode));
-    if (!r){
-      return `
-        <tr>
-          <td class="wl-bed-cell">${esc(bedCode)}</td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-      `;
-    }
-    const diagText = r["วินิจฉัย"] || "";
-    const recText = r["Record"] || "";
-    const filmText = r["Film X-ray"] || "";
-    const dsText = r["ทำแผล"] || "";
-    const consultText = r["consult"] || "";
-    const hc2Text = r["H/C day 2"] || "";
-    const hc5Text = r["H/C day 5"] || "";
-    const labText = [r["LAB 1"], r["LAB 2"], r["NPO for LAB"] ? `NPO ${r["NPO for LAB"]}` : ""].filter(Boolean).join(" / ");
+    const recordVal = rec["Record"] || "";
+    const npoVal = rec["NPO for LAB"] || "";
+    const labVal = [rec["LAB 1"], rec["LAB 2"]].filter(Boolean).join("\n");
+    const xrayVal = rec["Film X-ray"] || "";
+    const consultVal = rec["consult"] || "";
+    const hcVal = [
+      rec["H/C day 2"] ? `D2: ${rec["H/C day 2"]}` : "",
+      rec["H/C day 5"] ? `D5: ${rec["H/C day 5"]}` : ""
+    ].filter(Boolean).join("\n");
 
     return `
       <tr>
-        <td class="wl-bed-cell">${esc(bedCode)}</td>
-        <td class="wl-name-cell">${esc(r["ชื่อ-นามสกุล"] || "")}</td>
-        <td class="wl-diag-cell">${esc(diagText)}</td>
-        <td class="wl-center-cell">${esc(recText)}</td>
-        <td class="wl-center-cell">${esc(filmText)}</td>
-        <td class="wl-center-cell">${esc(dsText)}</td>
-        <td class="wl-center-cell">${esc(consultText)}</td>
-        <td class="wl-center-cell">${esc(hc2Text)}</td>
-        <td class="wl-center-cell">${esc(hc5Text)}</td>
-        <td class="wl-center-cell" style="color:#b42318">${esc(labText)}</td>
+        <td class="wl-bed-cell">${esc(bedLabel)}</td>
+        <td class="wl-name-cell">${esc(nameWithAge)}</td>
+        <td class="wl-diag-cell">${diagColHtml || "-"}</td>
+        <td class="wl-center-cell">${esc(dtxHct).replace(/\n/g, "<br>")}</td>
+        <td class="wl-center-cell">${esc(recordVal)}</td>
+        <td class="wl-center-cell" style="color:#b42318">${esc(npoVal)}</td>
+        <td class="wl-center-cell" style="color:#b42318">${esc(labVal).replace(/\n/g, "<br>")}</td>
+        <td class="wl-center-cell">${esc(xrayVal)}</td>
+        <td class="wl-center-cell">${esc(consultVal)}</td>
+        <td class="wl-center-cell" style="color:#1e64b4">${esc(hcVal).replace(/\n/g, "<br>")}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function renderDoListPane(){
+  const cfg = SHIFT_CONFIGS[currentDoListShift] || SHIFT_CONFIGS.night;
+  $("doListShiftTitle").textContent = currentDoListShift === "worklist"
+    ? cfg.label
+    : `ตาราง DO LIST ${cfg.label}`;
+  $("doListDateCaption").textContent = `ประจำวันที่ ${formatThaiDateShort(getTodayISO())}`;
+
+  const container = $("doListTableContainer");
+  const savedWidths = savedColWidthsByTab[currentDoListShift] || cfg.defaultWidths;
+
+  if (currentDoListShift === "worklist"){
+    const colgroupHtml = `<colgroup>${savedWidths.map(w => `<col style="width:${w}px">`).join("")}</colgroup>`;
+    container.innerHTML = `
+      <table id="activeResizableTable" class="worklist-table">
+        ${colgroupHtml}
+        <thead>
+          <tr>
+            <th>เตียง</th>
+            <th>ชื่อ - สกุล</th>
+            <th class="wl-diag-hdr">D I A G N O S I S</th>
+            <th>DTX/HCT</th>
+            <th>Record</th>
+            <th>NPO</th>
+            <th>LAB</th>
+            <th>X-ray</th>
+            <th>Consult</th>
+            <th>ตามผล H/C</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${buildWorklistRowsMarkup()}
+        </tbody>
+      </table>
+    `;
+    attachColumnResizers("activeResizableTable", currentDoListShift);
+    return;
+  }
+
+  const beds = getSortedMedCards();
+  if (!beds.length){
+    container.innerHTML = `<div class="mini" style="text-align:center;padding:28px">ยังไม่มีรายการผู้ป่วยใน MED CARD</div>`;
+    return;
+  }
+
+  const colgroupHtml = `<colgroup>${savedWidths.map(w => `<col style="width:${w}px">`).join("")}</colgroup>`;
+
+  const rowsHtml = beds.map(rec => {
+    const slotMap = {};
+    cfg.hours.forEach(h => { slotMap[h] = []; });
+
+    const ivDrugsList = [];
+    if (rec["ยาต่อเนื่อง"]){
+      String(rec["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(item => {
+        const m = item.match(/^(.*?)\s*\[(.*?)\]$/);
+        const fullDrug = m ? m[1].trim() : item;
+        const shortDrug = shortenMedTitle(fullDrug);
+        ivDrugsList.push(fullDrug);
+        if (m){
+          m[2].split(",").map(t => t.trim()).forEach(tStr => {
+            const hKey = mapTimeStrToShiftHour(tStr, currentDoListShift);
+            if (hKey !== null) slotMap[hKey].push(shortDrug);
+          });
+        }
+      });
+    }
+
+    const pushProc = (rawVal, label) => {
+      if (!rawVal) return;
+      const matches = String(rawVal).match(/([01]?\d|2[0-4])\.([0-5]\d)/g) || [];
+      matches.forEach(tStr => {
+        const hKey = mapTimeStrToShiftHour(tStr, currentDoListShift);
+        if (hKey !== null) slotMap[hKey].push(label);
+      });
+    };
+
+    pushProc(rec["DTX"], "DTX");
+    pushProc(rec["HCT"], "HCT");
+    pushProc(rec["Flushing"], "Flush");
+    pushProc(rec["ทำแผล"], "ทำแผล");
+    pushProc(rec["พ่นยา 1"], "พ่นยา");
+    pushProc(rec["NPO for LAB"], "NPO");
+    pushProc(rec["ยา Stat, one day 1"], shortenMedTitle(rec["ยา Stat, one day 1"].replace(/เวลา.*$/, "").trim() || "Stat"));
+    pushProc(rec["ยา stat, one day 2"], shortenMedTitle(rec["ยา stat, one day 2"].replace(/เวลา.*$/, "").trim() || "Stat"));
+
+    const labNotes = [];
+    if (rec["LAB 1"]) labNotes.push(`LAB: ${rec["LAB 1"]}`);
+    if (rec["LAB 2"]) labNotes.push(`LAB2: ${rec["LAB 2"]}`);
+    if (rec["Film X-ray"]) labNotes.push(`Film: ${rec["Film X-ray"]}`);
+    if (rec["consult"]) labNotes.push(`Consult: ${rec["consult"]}`);
+    if (rec["H/C day 2"]) labNotes.push(`H/C D2: ${rec["H/C day 2"]}`);
+    if (rec["H/C day 5"]) labNotes.push(`H/C D5: ${rec["H/C day 5"]}`);
+    if (rec["Record"]) labNotes.push(`Rec: ${rec["Record"]}`);
+    if (rec["อื่นๆ"]) labNotes.push(rec["อื่นๆ"]);
+
+    const hourCellsHtml = cfg.hours.map(h => {
+      const items = slotMap[h];
+      return `<td class="dolist-slot-cell">${items.map(it => esc(it)).join("<br>")}</td>`;
+    }).join("");
+
+    return `
+      <tr>
+        <td class="dolist-bed-cell">${esc(rec["เตียง"] || "-")}</td>
+        <td class="dolist-name-cell">${esc(rec["ชื่อ-นามสกุล"] || "-")}<br><span style="font-size:11px;font-weight:500;color:#444">AN: ${esc(rec["AN"] || "-")}</span></td>
+        <td class="dolist-iv-cell">${ivDrugsList.map(d => esc(d)).join("<br>")}</td>
+        ${hourCellsHtml}
+        <td class="dolist-lab-cell">${labNotes.map(n => esc(n)).join("<br>")}</td>
       </tr>
     `;
   }).join("");
 
-  return `
-    <table id="activeShiftWorkTable" class="worklist-table">
-      ${buildColgroupHtml(widths)}
+  container.innerHTML = `
+    <table id="activeResizableTable" class="dolist-table">
+      ${colgroupHtml}
       <thead>
-        <tr>
-          <th>เตียง</th>
-          <th>ชื่อ-สกุล</th>
-          <th class="wl-diag-hdr">D I A G N O S I S</th>
-          <th>REC</th>
-          <th>Film</th>
-          <th>D/S</th>
-          <th>Consult</th>
-          <th>H/C2</th>
-          <th>H/C5</th>
-          <th>LAB</th>
+        <tr class="top-hdr">
+          <th rowspan="2">เตียง</th>
+          <th rowspan="2">ชื่อ-สกุล</th>
+          <th rowspan="2">IV / ยาต่อเนื่อง</th>
+          <th colspan="8">เวลาให้ยา / หัตถการ (${esc(cfg.label)})</th>
+          <th rowspan="2">LAB / หัตถการ / ตามผล</th>
+        </tr>
+        <tr class="sub-hdr">
+          ${cfg.headers.map(h => `<th>${esc(h)}</th>`).join("")}
         </tr>
       </thead>
       <tbody>${rowsHtml}</tbody>
     </table>
   `;
+
+  attachColumnResizers("activeResizableTable", currentDoListShift);
 }
 
-function renderDoListPane(){
-  const cfg = SHIFT_CONFIGS[currentDoListShift];
-  $("doListShiftTitle").textContent = currentDoListShift === "worklist"
-    ? `ตาราง ${cfg.label}`
-    : `ตาราง DO LIST ${cfg.label}`;
-  $("doListDateCaption").textContent = `วันที่ ${formatThaiDateShort(getTodayISO())}`;
+/* =========================================================
+   ข้อ 2: แก้บั๊กคลิกลากเส้นตารางแล้วไปเลื่อนอีกช่องให้ตรง 100%
+   จับคู่ตำแหน่งขอบขวาจริงของ th กับ index ของ <col> ใน colgroup
+   ========================================================= */
+function attachColumnResizers(tableId, tabKey){
+  const table = $(tableId);
+  if (!table) return;
+  const cols = Array.from(table.querySelectorAll("colgroup col"));
+  const headerCells = Array.from(table.querySelectorAll("thead th"));
+  if (!cols.length || !headerCells.length) return;
 
-  const beds = getSortedMedCards();
-  const box = $("doListTableContainer");
+  // คำนวณขอบขวาของแต่ละ col สะสมจากความกว้างเริ่มต้น
+  const colWidths = cols.map(c => parseFloat(c.style.width) || c.getBoundingClientRect().width || 60);
+  const cumulativeRights = [];
+  let acc = 0;
+  colWidths.forEach(w => {
+    acc += w;
+    cumulativeRights.push(acc);
+  });
 
-  if (currentDoListShift === "worklist"){
-    box.innerHTML = renderWorklistTable(beds);
-    attachTableColumnResizers($("activeShiftWorkTable"), "worklist");
-    return;
-  }
+  const tableRect = table.getBoundingClientRect();
 
-  if (!beds.length){
-    box.innerHTML = `<div class="mini" style="padding:24px;text-align:center">ยังไม่มีข้อมูลผู้ป่วยใน MED CARD</div>`;
-    return;
-  }
+  headerCells.forEach(th => {
+    const colspan = parseInt(th.getAttribute("colspan") || "1", 10);
+    // หัวกลุ่มที่รวมหลายคอลัมน์ (colspan > 1) ไม่ต้องติดตัวลากทับคอลัมน์ย่อย
+    if (colspan > 1) return;
 
-  const widths = savedColWidthsByTab[currentDoListShift] || [...cfg.defaultWidths];
-  const hourHeadersHtml = cfg.headers.map(h => `<th>${esc(h)}</th>`).join("");
+    const thRect = th.getBoundingClientRect();
+    const relRight = thRect.right - tableRect.left;
 
-  const bodyRowsHtml = beds.map(r => {
-    const { slotMap, allShiftItems, labNotes } = extractTimedItemsForRecord(r, currentDoListShift);
-    const ivSummary = allShiftItems.length ? allShiftItems.join("<br>") : "-";
-    const slotCellsHtml = cfg.hours.map(h => {
-      const items = slotMap[h] || [];
-      return `<td class="dolist-slot-cell">${items.length ? items.map(x => esc(x)).join("<br>") : ""}</td>`;
-    }).join("");
+    // หา index ของ <col> ที่มีขอบขวาใกล้เคียงขอบขวาของ th นี้ที่สุด
+    let matchedColIdx = 0;
+    let minDiff = Infinity;
+    cumulativeRights.forEach((cRight, idx) => {
+      const diff = Math.abs(cRight - relRight);
+      if (diff < minDiff){
+        minDiff = diff;
+        matchedColIdx = idx;
+      }
+    });
 
-    return `
-      <tr>
-        <td class="dolist-bed-cell">${esc(r["เตียง"] || "-")}</td>
-        <td class="dolist-name-cell">${esc(r["ชื่อ-นามสกุล"] || "-")}</td>
-        <td class="dolist-iv-cell">${ivSummary}</td>
-        ${slotCellsHtml}
-        <td class="dolist-lab-cell">${labNotes.length ? labNotes.map(l => esc(l)).join("<br>") : ""}</td>
-      </tr>
-    `;
-  }).join("");
+    const targetCol = cols[matchedColIdx];
+    if (!targetCol) return;
 
-  box.innerHTML = `
-    <table id="activeShiftWorkTable" class="dolist-table">
-      ${buildColgroupHtml(widths)}
-      <thead>
-        <tr class="top-hdr">
-          <th rowspan="2">เตียง</th>
-          <th rowspan="2">ชื่อ-สกุล</th>
-          <th rowspan="2">IV / ยาในเวร</th>
-          <th colspan="${cfg.hours.length}">เวลาให้ยา / หัตถการ (${esc(cfg.label)})</th>
-          <th rowspan="2">LAB / หัตถการ</th>
-        </tr>
-        <tr class="sub-hdr">
-          ${hourHeadersHtml}
-        </tr>
-      </thead>
-      <tbody>
-        ${bodyRowsHtml}
-      </tbody>
-    </table>
-  `;
-  attachTableColumnResizers($("activeShiftWorkTable"), currentDoListShift);
+    const resizer = document.createElement("div");
+    resizer.className = "col-resizer";
+    resizer.title = "คลิกลากซ้าย-ขวาเพื่อปรับความกว้างช่องนี้";
+    th.appendChild(resizer);
+
+    let startX = 0;
+    let startWidth = 0;
+
+    const onMouseMove = (e) => {
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const newWidth = Math.max(36, Math.round(startWidth + (clientX - startX)));
+      targetCol.style.width = newWidth + "px";
+      savedColWidthsByTab[tabKey] = cols.map(c => parseInt(c.style.width, 10) || Math.round(c.getBoundingClientRect().width));
+    };
+
+    const onMouseUp = () => {
+      resizer.classList.remove("resizing");
+      document.removeEventListener("mousemove", onMouseMove);
+      document.removeEventListener("mouseup", onMouseUp);
+      document.removeEventListener("touchmove", onMouseMove);
+      document.removeEventListener("touchend", onMouseUp);
+    };
+
+    const onMouseDown = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      startX = e.touches ? e.touches[0].clientX : e.clientX;
+      startWidth = parseFloat(targetCol.style.width) || th.getBoundingClientRect().width;
+      resizer.classList.add("resizing");
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+      document.addEventListener("touchmove", onMouseMove, { passive: false });
+      document.addEventListener("touchend", onMouseUp);
+    };
+
+    resizer.addEventListener("mousedown", onMouseDown);
+    resizer.addEventListener("touchstart", onMouseDown, { passive: false });
+  });
 }
 
 function printDoListPDF(){
-  renderDoListPane();
-  setTimeout(() => window.print(), 80);
+  window.print();
 }
 
 function esc(s){
@@ -4482,8 +4544,9 @@ function esc(s){
 document.addEventListener("DOMContentLoaded", () => {
   setDefaultDates();
   renderAllDropdownSelects();
+  renderSettingsUI();
   renderDashboard();
-  syncFromSheets(true);
+  syncFromSheets();
 });
 </script>
 </body>
