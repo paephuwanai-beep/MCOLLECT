@@ -3955,9 +3955,7 @@ function lookupPatientByAN(anValue){
 function clearSmartPaste(){ $("smartPasteInput").value = ""; $("parseStatusMsg").textContent = ""; }
 
 function extractPatientKeyValueString(rawText){
-  const text = String(rawText || "").replace(/
-?
-/g, " | ").trim();
+  const text = String(rawText || "").replace(/\r?\n/g, " | ").trim();
   if (!text) return null;
   // Detect HOSxP style: HN : 0072371 | AN : 690004335 | ชื่อ - สกุล : นายปัญญา หล้าทุม | อายุ : 18 ปี ...
   const hasKv = /(?:HN|AN|ชื่อ\s*-?\s*สกุล|อายุ)\s*:/i.test(text);
