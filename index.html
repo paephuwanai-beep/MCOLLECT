@@ -320,6 +320,23 @@ textarea.in{border-radius:20px;resize:vertical}
 .tag-item{display:inline-flex;align-items:center;gap:8px;background:var(--soft);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:500}
 .tag-item button{all:unset;cursor:pointer;color:var(--rose);font-weight:700;line-height:1}
 
+
+/* HIGHLIGHT FILLED INPUTS VS EMPTY INPUTS */
+.in.has-val, select.in.has-val, textarea.in.has-val,
+.mc-in.has-val, select.mc-in.has-val{
+  background:#ffffff !important;
+  border:2px solid var(--green) !important;
+  color:#132624 !important;
+  font-weight:700 !important;
+  box-shadow:0 4px 12px -6px rgba(42,65,63,.35), inset 0 0 0 1px rgba(212,160,32,.35);
+}
+.in:not(.has-val), select.in:not(.has-val), textarea.in:not(.has-val){
+  background:#eef4f4;
+  border:1.5px dashed #b9cccc;
+  color:#5b706e;
+  font-weight:400;
+}
+
 /* =========================================================
    SPARKLE & SMOOTH MOVEMENT ANIMATIONS
    ========================================================= */
@@ -1811,7 +1828,7 @@ body::after{
             <span class="mini">วันที่ครบ Day 2:</span>
             <input type="date" id="date_HC2" class="mc-in" style="width:155px" onchange="syncHcDay5FromDay2()" disabled>
             <span class="mini">เวลา:</span>
-            <input type="text" id="t_HC2_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this); syncHcDay5FromDay2();" disabled>
+            <input type="text" id="t_HC2_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this); syncHcDay5FromDay2(); refreshInputFilledStates();" disabled>
             <span class="mini">น.</span>
           </div>
         </div>
@@ -2045,6 +2062,17 @@ function formatThaiDateShort(raw){
 function toInputDateValue(raw, fallbackToday = true){
   if (!raw) return fallbackToday ? getTodayISO() : "";
   const str = String(raw).trim();
+
+  // Handle full ISO timestamp from Google Sheets (e.g. 2026-12-04T17:00:00.000Z) using local timezone
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str)){
+    const dtObj = new Date(str);
+    if (!isNaN(dtObj.getTime())){
+      let y = dtObj.getFullYear();
+      if (y > 2400) y -= 543;
+      return `${y}-${String(dtObj.getMonth() + 1).padStart(2, "0")}-${String(dtObj.getDate()).padStart(2, "0")}`;
+    }
+  }
+
   const isoMatch = str.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
   if (isoMatch){
     let y = Number(isoMatch[1]);
@@ -2052,23 +2080,25 @@ function toInputDateValue(raw, fallbackToday = true){
     return `${y}-${String(Number(isoMatch[2])).padStart(2,"0")}-${String(Number(isoMatch[3])).padStart(2,"0")}`;
   }
 
-  const slashMatch = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const slashMatch = str.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
   if (slashMatch){
     const a = Number(slashMatch[1]);
     const b = Number(slashMatch[2]);
     let y = Number(slashMatch[3]);
+    if (y < 100) y += 2500;
     if (y > 2400) y -= 543;
     const d = b > 12 ? b : a;
     const m = b > 12 ? a : b;
     return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
 
-  const mThai = str.match(/(\d{1,2})\s*([ก-ฮ]{1,4}\.?)\s*(\d{4})/);
+  const mThai = str.match(/(\d{1,2})\s*([ก-ฮ]{1,4}\.?)\s*(\d{2,4})/);
   if (mThai){
     const d = Number(mThai[1]);
-    const monRaw = mThai[2].endsWith(".") ? mThai[2] : (mThai[2] + ".");
-    const idx = THAI_MONTHS_SHORT.indexOf(monRaw);
+    const monClean = mThai[2].replace(/\.$/, "");
+    const idx = THAI_MONTHS_SHORT.findIndex(m => m.replace(/\.$/, "") === monClean);
     let y = Number(mThai[3]);
+    if (y < 100) y += 2500;
     if (y > 2400) y -= 543;
     if (idx >= 0) return `${y}-${String(idx+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
@@ -2079,11 +2109,22 @@ function parseSavedDateAndTime(rawStr){
   const str = String(rawStr || "").trim();
   if (!str) return { dateISO: "", timeStr: "" };
   const dateISO = toInputDateValue(str, false);
-  // Remove date substring before extracting time so numbers in date (e.g. 05.12.2569 or 05 ธ.ค. 2569) don't collide
+
+  // If Google Sheets returned an ISO timestamp string, extract local HH.MM if not 00.00
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(str)){
+    const dtObj = new Date(str);
+    if (!isNaN(dtObj.getTime())){
+      const hh = dtObj.getHours();
+      const mm = dtObj.getMinutes();
+      const timeStr = (hh === 0 && mm === 0) ? "" : `${String(hh).padStart(2, "0")}.${String(mm).padStart(2, "0")}`;
+      return { dateISO, timeStr };
+    }
+  }
+
   const withoutDate = str
     .replace(/\d{4}-\d{1,2}-\d{1,2}/g, " ")
-    .replace(/\d{1,2}\/\d{1,2}\/\d{4}/g, " ")
-    .replace(/\d{1,2}\s*[ก-ฮ]{1,4}\.?\s*\d{4}/g, " ");
+    .replace(/\d{1,2}\/\d{1,2}\/\d{2,4}/g, " ")
+    .replace(/\d{1,2}\s*[ก-ฮ]{1,4}\.?\s*\d{2,4}/g, " ");
   const timeMatch = withoutDate.match(/([01]?\d|2[0-4])[.:]([0-5]\d)/);
   const timeStr = timeMatch ? `${String(parseInt(timeMatch[1], 10)).padStart(2, "0")}.${timeMatch[2]}` : "";
   return { dateISO, timeStr };
@@ -2725,7 +2766,7 @@ function toggleOrderBox(key){
     box.querySelectorAll("input[name='recOpt']").forEach(cb => cb.disabled = false);
   }
   if (enabled && key === "HC2"){
-    syncHcDay5FromDay2();
+    syncHcDay5FromDay2(); refreshInputFilledStates();
   }
 }
 
@@ -2756,7 +2797,7 @@ function resetMedCardStandaloneForm(){
 }
 
 function openMedCardFormMode(prefillPatient = null, editRecord = null){
-  resetMedCardStandaloneForm();
+  resetMedCardStandaloneForm(); refreshInputFilledStates();
   mcAppState.editingId = editRecord ? editRecord.ID : null;
   renderAllDropdownSelects();
   setMedCardRightMode("form");
@@ -2766,7 +2807,7 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
     $("mcFormTitle").textContent = `แก้ไขรายการ: ${editRecord["ชื่อ-นามสกุล"]}`;
     $("mcStepBanner").className = "alert i";
     $("mcStepBanner").textContent = "แก้ไขรายการยาต่อเนื่อง หัตถการ หรือเวลา แล้วกดบันทึก MED CARD ในระบบ";
-    populateMedCardFormFromRecord(editRecord);
+    populateMedCardFormFromRecord(editRecord); refreshInputFilledStates();
     syncQuickBedDropdown(editRecord["เตียง"] || "");
   } else if (prefillPatient){
     const cleanAN = String(prefillPatient["AN"] || "").trim();
@@ -3996,7 +4037,7 @@ function autoParseOnPasteInput(){
   autoParseTimer = setTimeout(() => {
     const raw = ($("smartPasteInput")?.value || "").trim();
     if (raw && (/(?:HN|AN|ชื่อ\s*-?\s*สกุล|อายุ)\s*:/i.test(raw) || raw.includes("\t"))){
-      parseTableRowToAdmit();
+      parseTableRowToAdmit(); refreshInputFilledStates();
     }
   }, 150);
 }
@@ -4334,6 +4375,8 @@ function normalizeRowsFromGAS(rawArr){
     const stat1Val = pickFieldByPrefix(r, ["ยา Stat, one day 1"], ["ยา Stat, one day 1"]);
     const stat2Val = pickFieldByPrefix(r, ["ยา stat, one day 2"], ["ยา stat, one day 2"]);
     const contMedVal = pickFieldByPrefix(r, ["ยาต่อเนื่อง"], ["ยาต่อเนื่อง"]);
+    const hc2Val = pickFieldByPrefix(r, ["H/C day 2", "H/C2"], ["H/C day 2", "H/C2"]);
+    const hc5Val = pickFieldByPrefix(r, ["H/C day 5", "H/C5"], ["H/C day 5", "H/C5"]);
 
     return {
       _order: i + 1,
@@ -4353,7 +4396,9 @@ function normalizeRowsFromGAS(rawArr){
       ...(referToVal ? { "สถานที่/ปลายทาง": referToVal } : {}),
       ...(stat1Val ? { "ยา Stat, one day 1": stat1Val } : {}),
       ...(stat2Val ? { "ยา stat, one day 2": stat2Val } : {}),
-      ...(contMedVal ? { "ยาต่อเนื่อง": contMedVal } : {})
+      ...(contMedVal ? { "ยาต่อเนื่อง": contMedVal } : {}),
+      ...(hc2Val ? { "H/C day 2": hc2Val } : {}),
+      ...(hc5Val ? { "H/C day 5": hc5Val } : {})
     };
   });
 }
@@ -4472,7 +4517,7 @@ let savedColWidthsByTab = {};
 const SHIFT_CONFIGS = {
   worklist: {
     label: "WORKLIST สรุปการรักษาประจำตึก (เฉพาะเตียงที่มีรายชื่อผู้ป่วย)",
-    defaultWidths: [52, 135, 275, 68, 75, 68, 85, 85, 85, 135]
+    defaultWidths: [54, 155, 290, 72, 85, 85, 95, 95, 95, 135]
   },
   night: {
     label: "เวรดึก (00.30 - 08.00 น.)",
@@ -4547,38 +4592,37 @@ function buildWorklistRowsMarkup(){
 
   return occupiedPatients.map(rec => {
     const bedLabel = String(rec["เตียง"] || "-").trim();
-    const adm = findMatchingAdmitRecord(rec);
     const fullName = rec["ชื่อ-นามสกุล"] || "-";
-    const ageText = resolvePatientFullAge(rec, adm);
-    const nameWithAge = ageText && ageText !== "-" ? `${fullName} (${ageText})` : fullName;
 
     const diagParts = [];
     if (rec["วินิจฉัย"]) diagParts.push(rec["วินิจฉัย"]);
     if (rec["ยาต่อเนื่อง"]) diagParts.push(`💊 ${rec["ยาต่อเนื่อง"]}`);
     if (rec["ยา Stat, one day 1"]) diagParts.push(`Stat: ${rec["ยา Stat, one day 1"]}`);
     if (rec["ยา stat, one day 2"]) diagParts.push(`Stat: ${rec["ยา stat, one day 2"]}`);
-    if (rec["ทำแผล"]) diagParts.push(`ทำแผล: ${rec["ทำแผล"]}`);
     if (rec["พ่นยา 1"]) diagParts.push(`พ่นยา: ${rec["พ่นยา 1"]}`);
     if (rec["อื่นๆ"]) diagParts.push(rec["อื่นๆ"]);
     const diagColHtml = diagParts.map(p => `<div>${esc(p)}</div>`).join("") || "-";
 
-    const dtxHct = [rec["DTX"] ? `DTX: ${rec["DTX"]}` : "", rec["HCT"] ? `HCT: ${rec["HCT"]}` : ""].filter(Boolean).join(" / ");
-    const labAll = [rec["LAB 1"], rec["LAB 2"], rec["Film X-ray"], rec["NPO for LAB"] ? `NPO ${rec["NPO for LAB"]}` : ""].filter(Boolean).join(" | ");
-    const hcAll = [rec["H/C day 2"] ? `D2: ${rec["H/C day 2"]}` : "", rec["H/C day 5"] ? `D5: ${rec["H/C day 5"]}` : ""].filter(Boolean).join(" / ");
-    const rightText = rec["สิทธิการรักษา"] || adm["สิทธิการรักษา"] || "";
+    const recVal = rec["Record"] || "";
+    const filmVal = rec["Film X-ray"] || "";
+    const dsVal = rec["ทำแผล"] || "";
+    const consultVal = rec["consult"] || "";
+    const hc2Val = rec["H/C day 2"] || "";
+    const hc5Val = rec["H/C day 5"] || "";
+    const labVal = [rec["LAB 1"], rec["LAB 2"], rec["NPO for LAB"] ? `NPO ${rec["NPO for LAB"]}` : ""].filter(Boolean).join(" / ");
 
     return `
       <tr>
         <td class="wl-bed-cell">${esc(bedLabel)}</td>
-        <td class="wl-name-cell">${esc(nameWithAge)}</td>
+        <td class="wl-name-cell">${esc(fullName)}</td>
         <td class="wl-diag-cell">${diagColHtml}</td>
-        <td class="wl-center-cell">${esc(rec["Record"] || "")}</td>
-        <td class="wl-center-cell">${esc(dtxHct)}</td>
-        <td class="wl-center-cell">${esc(rec["Flushing"] || "")}</td>
-        <td class="wl-center-cell" style="color:#b42318">${esc(labAll)}</td>
-        <td class="wl-center-cell">${esc(hcAll)}</td>
-        <td class="wl-center-cell">${esc(rec["consult"] || "")}</td>
-        <td class="wl-center-cell" style="font-size:12px">${esc(rightText)}</td>
+        <td class="wl-center-cell">${esc(recVal)}</td>
+        <td class="wl-center-cell">${esc(filmVal)}</td>
+        <td class="wl-center-cell">${esc(dsVal)}</td>
+        <td class="wl-center-cell">${esc(consultVal)}</td>
+        <td class="wl-center-cell" style="color:#b42318">${esc(hc2Val)}</td>
+        <td class="wl-center-cell" style="color:#b42318">${esc(hc5Val)}</td>
+        <td class="wl-center-cell" style="color:#b42318">${esc(labVal)}</td>
       </tr>
     `;
   }).join("");
@@ -4637,17 +4681,18 @@ function renderDoListPane(){
 
   if (currentDoListShift === "worklist"){
     const colgroupHtml = widths.map(w => `<col style="width:${w}px">`).join("");
+    const occupiedCount = getSortedMedCards().filter(r => String(r["ชื่อ-นามสกุล"] || "").trim() !== "").length;
     const headers = [
-      { label: "เตียง" },
-      { label: "ชื่อ" },
+      { label: String(occupiedCount) },
+      { label: "ชื่อ - สกุล" },
       { label: "D I A G N O S I S", cls: "wl-diag-hdr" },
-      { label: "Record" },
-      { label: "DTX / Hct" },
-      { label: "Flushing" },
-      { label: "LAB / X-ray" },
-      { label: "ตามผล H/C" },
-      { label: "consult" },
-      { label: "สิทธิ" }
+      { label: "REC" },
+      { label: "Film" },
+      { label: "D/S" },
+      { label: "Consult" },
+      { label: "H/C2" },
+      { label: "H/C5" },
+      { label: "LAB" }
     ];
     const thHtml = headers.map((h, idx) => `
       <th class="${h.cls || ""}">
@@ -4673,8 +4718,11 @@ function renderDoListPane(){
     if (k) byBed.set(k, r);
   });
 
-  const rowsHtml = WARD_ALL_BEDS.map(bedCode => {
-    const rec = byBed.get(normalizeBedKey(bedCode));
+  const occupiedShiftPatients = getSortedMedCards().filter(r => String(r["ชื่อ-นามสกุล"] || "").trim() !== "");
+  const rowsHtml = occupiedShiftPatients.length === 0
+    ? `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--mute)">ยังไม่มีรายชื่อผู้ป่วยในระบบ MED CARD</td></tr>`
+    : occupiedShiftPatients.map(rec => {
+    const bedCode = String(rec["เตียง"] || "-").trim();
     const slotMap = {};
     cfg.hours.forEach(h => slotMap[h] = []);
 
@@ -4819,6 +4867,29 @@ function esc(s){
 
 setDefaultDates();
 renderAllDropdownSelects();
+
+function refreshInputFilledStates(rootEl = document){
+  rootEl.querySelectorAll("input.in, select.in, textarea.in, input.mc-in, select.mc-in").forEach(el => {
+    if (el.type === "checkbox" || el.type === "radio" || el.type === "search") return;
+    const val = String(el.value || "").trim();
+    el.classList.toggle("has-val", val !== "");
+  });
+}
+
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (el && el.matches("input.in, select.in, textarea.in, input.mc-in, select.mc-in")){
+    refreshInputFilledStates(el.parentElement || document);
+  }
+});
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el && el.matches("input.in, select.in, textarea.in, input.mc-in, select.mc-in")){
+    refreshInputFilledStates(el.parentElement || document);
+  }
+});
+
+refreshInputFilledStates();
 renderSettingsUI();
 syncFromSheets(false);
 </script>
