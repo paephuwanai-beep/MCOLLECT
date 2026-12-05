@@ -2110,12 +2110,12 @@ function toInputDateValue(raw, fallbackToday = true){
     return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   }
 
-  const mThai = str.match(/(\d{1,2})\s*([ก-ฮ]{2,12}\.?)\s*(\d{2,4})/);
+  const mThai = str.match(/(\d{1,2})\s*([\u0E01-\u0E4E.]{2,15})\s*(\d{2,4})/);
   if (mThai){
     const d = Number(mThai[1]);
-    const monClean = mThai[2].replace(/\.$/, "").trim();
-    let idx = THAI_MONTHS_SHORT.findIndex(m => m.replace(/\.$/, "") === monClean);
-    if (idx < 0) idx = THAI_MONTHS_FULL.findIndex(m => m === monClean || m.startsWith(monClean));
+    const monClean = mThai[2].replace(/\.$/g, "").replace(/\s+/g, "").trim();
+    let idx = THAI_MONTHS_SHORT.findIndex(m => m.replace(/\.$/g, "") === monClean);
+    if (idx < 0) idx = THAI_MONTHS_FULL.findIndex(m => m === monClean || m.startsWith(monClean.replace(/\./g, "")));
     let y = Number(mThai[3]);
     if (y < 100) y += 2500;
     if (y > 2400) y -= 543;
@@ -2143,7 +2143,7 @@ function parseSavedDateAndTime(rawStr){
   const withoutDate = str
     .replace(/\d{4}-\d{1,2}-\d{1,2}/g, " ")
     .replace(/\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}/g, " ")
-    .replace(/\d{1,2}\s*[ก-ฮ]{2,12}\.?\s*\d{2,4}/g, " ");
+    .replace(/\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, " ");
   const timeMatch = withoutDate.match(/([01]?\d|2[0-4])[.:]([0-5]\d)/);
   const timeStr = timeMatch ? `${String(parseInt(timeMatch[1], 10)).padStart(2, "0")}.${timeMatch[2]}` : "";
   return { dateISO, timeStr };
@@ -3117,21 +3117,21 @@ function populateMedCardFormFromRecord(rec){
   if (rec["LAB 1"]){
     $("chk_LAB1").checked = true; toggleOrderBox("LAB1");
     const pL1 = parseSavedDateAndTime(rec["LAB 1"]);
-    $("text_LAB1").value = rec["LAB 1"].replace(/,\s*\d{1,2}\s*[ก-ฮ]{1,4}\.?\s*\d{4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
+    $("text_LAB1").value = rec["LAB 1"].replace(/,\s*\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
     if (pL1.dateISO) $("date_LAB1").value = pL1.dateISO;
     if (pL1.timeStr) $("t_LAB1_1").value = pL1.timeStr;
   }
   if (rec["LAB 2"]){
     $("chk_LAB2").checked = true; toggleOrderBox("LAB2");
     const pL2 = parseSavedDateAndTime(rec["LAB 2"]);
-    $("text_LAB2").value = rec["LAB 2"].replace(/,\s*\d{1,2}\s*[ก-ฮ]{1,4}\.?\s*\d{4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
+    $("text_LAB2").value = rec["LAB 2"].replace(/,\s*\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
     if (pL2.dateISO) $("date_LAB2").value = pL2.dateISO;
     if (pL2.timeStr) $("t_LAB2_1").value = pL2.timeStr;
   }
   if (rec["Film X-ray"]){
     $("chk_FILM").checked = true; toggleOrderBox("FILM");
     const pFm = parseSavedDateAndTime(rec["Film X-ray"]);
-    $("text_FILM").value = rec["Film X-ray"].replace(/,\s*\d{1,2}\s*[ก-ฮ]{1,4}\.?\s*\d{4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
+    $("text_FILM").value = rec["Film X-ray"].replace(/,\s*\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
     if (pFm.dateISO) $("date_FILM").value = pFm.dateISO;
     if (pFm.timeStr) $("t_FILM_1").value = pFm.timeStr;
   }
@@ -3144,15 +3144,21 @@ function populateMedCardFormFromRecord(rec){
   if (rec["Flushing"]){ $("chk_FLUSH").checked = true; toggleOrderBox("FLUSH"); $("sel_FLUSH").value = rec["Flushing"]; }
 
   const baseRecISO = toInputDateValue(rec["วันที่"], false);
-  if (rec["H/C day 5"]){
+  const rawHc2 = pickFieldByPrefix(rec, ["H/C day 2", "H/C2", "H/C day2", "HC day 2"], ["H/C day 2", "H/C2", "HC2"]);
+  const rawHc5 = pickFieldByPrefix(rec, ["H/C day 5", "H/C5", "H/C day5", "HC day 5"], ["H/C day 5", "H/C5", "HC5"]);
+
+  if (rawHc5){
     $("chk_HC5").checked = true;
-    toggleOrderBox("HC5");
-    const parsed5 = parseSavedDateAndTime(rec["H/C day 5"]);
-    $("date_HC5").value = parsed5.dateISO || (baseRecISO ? addDaysToISO(baseRecISO, 5) : "");
+    $("box_HC5").classList.add("active-item");
+    $("date_HC5").disabled = false;
+    $("t_HC5_1").disabled = false;
+    const parsed5 = parseSavedDateAndTime(rawHc5);
+    const resolvedHc5Date = parsed5.dateISO || (baseRecISO ? addDaysToISO(baseRecISO, 5) : "");
+    if (resolvedHc5Date) $("date_HC5").value = resolvedHc5Date;
     if (parsed5.timeStr) $("t_HC5_1").value = parsed5.timeStr;
   }
-  if (rec["H/C day 2"]){
-    const parsed2 = parseSavedDateAndTime(rec["H/C day 2"]);
+  if (rawHc2){
+    const parsed2 = parseSavedDateAndTime(rawHc2);
     $("chk_HC2").checked = true;
     $("box_HC2").classList.add("active-item");
     $("date_HC2").disabled = false;
@@ -3163,9 +3169,11 @@ function populateMedCardFormFromRecord(rec){
     // Fallback: if HC5 wasn't saved separately yet, compute +3 days from HC2
     if (!$("date_HC5").value && resolvedHc2Date){
       $("chk_HC5").checked = true;
-      toggleOrderBox("HC5");
+      $("box_HC5").classList.add("active-item");
+      $("date_HC5").disabled = false;
+      $("t_HC5_1").disabled = false;
       $("date_HC5").value = addDaysToISO(resolvedHc2Date, 3);
-      if (parsed2.timeStr) $("t_HC5_1").value = parsed2.timeStr;
+      if (parsed2.timeStr && !$("t_HC5_1").value) $("t_HC5_1").value = parsed2.timeStr;
     }
   }
 
@@ -4381,9 +4389,16 @@ function pickFieldByPrefix(obj, exactKeys, prefixKeys = []){
   for (const k of exactKeys){
     if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== "") return String(obj[k]).trim();
   }
+  const norm = (s) => String(s || "").toLowerCase().replace(/[\s\/._-]+/g, "");
   const keys = Object.keys(obj);
+  for (const k of exactKeys){
+    const nk = norm(k);
+    const foundKey = keys.find(ok => norm(ok) === nk && String(obj[ok] || "").trim() !== "");
+    if (foundKey) return String(obj[foundKey]).trim();
+  }
   for (const p of prefixKeys){
-    const foundKey = keys.find(k => k.replace(/\s+/g, " ").trim().startsWith(p) && String(obj[k] || "").trim() !== "");
+    const np = norm(p);
+    const foundKey = keys.find(ok => norm(ok).startsWith(np) && String(obj[ok] || "").trim() !== "");
     if (foundKey) return String(obj[foundKey]).trim();
   }
   return "";
