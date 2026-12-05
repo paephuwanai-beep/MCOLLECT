@@ -1125,7 +1125,7 @@ body::after{
     <span class="chip gold">PDPA NOTICE</span>
     <h3>ข้อควรระวังด้านการคุ้มครองข้อมูลส่วนบุคคล</h3>
     <p class="note">การนำชุดข้อมูล ชื่อ นามสกุล อายุ ที่อยู่ และผลการวินิจฉัยโรค ของผู้อื่นไปเผยแพร่โดยไม่ได้รับอนุญาต ถือเป็นการละเมิดกฎหมายอย่างร้ายแรง เนื่องจากเป็นการนำข้อมูลส่วนบุคคลทั่วไปมารวมกับ "ข้อมูลสุขภาพ" ซึ่งเป็นข้อมูลส่วนบุคคลอ่อนไหว (Sensitive Data) ตาม มาตรา 26 แห่ง พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และยังอาจผิดกฎหมายเฉพาะด้านสาธารณสุขร่วมด้วย</p>
-    <div class="row"><button id="acceptPdpaBtn" class="btn gold" type="button">รับทราบและเข้าสู่ระบบ</button></div>
+    <div class="row"><button id="acceptPdpaBtn" class="btn gold" type="button" onclick="closePdpaModal()">รับทราบและเข้าสู่ระบบ</button></div>
   </div>
 </div>
 
@@ -3997,7 +3997,7 @@ function autoParseOnPasteInput(){
   clearTimeout(autoParseTimer);
   autoParseTimer = setTimeout(() => {
     const raw = ($("smartPasteInput")?.value || "").trim();
-    if (raw && (/(?:HN|AN|ชื่อ\s*-?\s*สกุล|อายุ)\s*:/i.test(raw) || raw.includes("	"))){
+    if (raw && (/(?:HN|AN|ชื่อ\s*-?\s*สกุล|อายุ)\s*:/i.test(raw) || raw.includes("\t"))){
       parseTableRowToAdmit();
     }
   }, 150);
@@ -4045,7 +4045,7 @@ function parseTableRowToAdmit(){
     return;
   }
 
-  const d = raw.includes("	") ? "	" : (raw.includes("|") ? "|" : null);
+  const d = raw.includes("\t") ? "\t" : (raw.includes("|") ? "|" : null);
   if (!d){ st.style.color = "#8c640d"; st.textContent = "ไม่พบตัวคั่นข้อมูลแบบ Key : Value, Tab หรือ |"; return; }
   const parts = raw.split(d).map(s => s.trim()).filter((v, i, a) => !(i === 0 && a.length >= 12 && /^\d+$/.test(v)));
   const order = ["วันที่","เวร","ลำดับที่","AN","HN","ชื่อ-นามสกุล","อายุ","ที่อยู่","วินิจฉัย","กลุ่มผู้ป่วย","แพทย์"];
