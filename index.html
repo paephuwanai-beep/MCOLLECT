@@ -50,6 +50,101 @@ body::before{
   z-index:0;
   pointer-events:none;
 }
+body:not(.medcard-app-mode){
+  background:linear-gradient(135deg, #0b1918 0%, #132826 50%, #0e201e 100%);
+  color:#1f3331;
+}
+body:not(.medcard-app-mode)::before{
+  background:radial-gradient(circle, rgba(212,160,32,.42) 0%, rgba(212,160,32,0) 70%);
+  width:460px;height:460px;
+}
+body:not(.medcard-app-mode) .app{
+  background:#182e2c;
+  border:1.5px solid rgba(212,160,32,.35);
+  box-shadow:0 34px 70px -18px rgba(0,0,0,.65), 0 0 32px -12px rgba(212,160,32,.22);
+}
+body:not(.medcard-app-mode) .side{
+  background:linear-gradient(180deg, #0c1a19 0%, #132624 100%);
+  border-right:1px solid rgba(212,160,32,.22);
+}
+body:not(.medcard-app-mode) .brand{
+  background:rgba(7,16,15,.85);
+  border-bottom:1px solid rgba(212,160,32,.18);
+}
+body:not(.medcard-app-mode) .nav-btn.active{
+  background:#182e2c;
+  color:#ffd166;
+  box-shadow:inset 4px 0 0 var(--gold);
+}
+body:not(.medcard-app-mode) .bar{
+  background:linear-gradient(135deg, #102220 0%, #17302d 100%);
+  border:1px solid rgba(212,160,32,.28);
+  color:#eef6f5;
+  box-shadow:0 12px 30px -16px rgba(0,0,0,.55);
+}
+body:not(.medcard-app-mode) .bar h2{color:#ffd166}
+body:not(.medcard-app-mode) .bar p{color:#a8c2bf}
+body:not(.medcard-app-mode) .search-box{
+  background:rgba(255,255,255,.09);
+  border-color:rgba(212,160,32,.25);
+}
+body:not(.medcard-app-mode) .search-box:focus-within{
+  background:rgba(255,255,255,.16);
+  border-color:var(--gold);
+}
+body:not(.medcard-app-mode) .search-box input{color:#fff}
+body:not(.medcard-app-mode) .search-box input::placeholder{color:#9ab6b3}
+body:not(.medcard-app-mode) .label{color:#ffd166}
+body:not(.medcard-app-mode) .card{
+  background:#f4f8f8;
+  border:1px solid rgba(212,160,32,.25);
+  box-shadow:0 16px 36px -18px rgba(0,0,0,.5);
+}
+body:not(.medcard-app-mode) .ticket{
+  background:linear-gradient(160deg, #102321 0%, #193431 100%);
+  color:#eef6f5;
+  border:1.5px solid rgba(212,160,32,.3);
+  box-shadow:0 14px 28px -14px rgba(0,0,0,.55);
+  animation:mcTicketFloat 5.5s ease-in-out infinite;
+}
+body:not(.medcard-app-mode) .ticket:nth-child(2){animation-delay:.6s}
+body:not(.medcard-app-mode) .ticket:nth-child(3){animation-delay:1.2s}
+body:not(.medcard-app-mode) .ticket:nth-child(4){animation-delay:1.8s}
+body:not(.medcard-app-mode) .ticket:nth-child(5){animation-delay:2.4s}
+body:not(.medcard-app-mode) .ticket h3{color:#ffffff}
+body:not(.medcard-app-mode) .ticket p{color:#b6cecb}
+body:not(.medcard-app-mode) .ticket .ic{background:rgba(212,160,32,.18);color:#ffd166;border:1px solid rgba(212,160,32,.35)}
+body:not(.medcard-app-mode) .ticket.featured{
+  background:linear-gradient(145deg, #1c3d3a 0%, #27524e 100%);
+  border:2px solid var(--gold);
+}
+body:not(.medcard-app-mode) .ticket.med-ticket{
+  background:linear-gradient(145deg, #2d2410 0%, #493916 100%);
+  border:2px solid #ffd166;
+}
+body:not(.medcard-app-mode) .ticket.dashed{
+  background:rgba(16,35,33,.65);
+  border:2px dashed rgba(212,160,32,.48);
+}
+body:not(.medcard-app-mode) .panel-dark{
+  background:linear-gradient(155deg, #0f211f 0%, #1a3633 100%);
+  border:1.5px solid rgba(212,160,32,.32);
+  animation:mcTicketFloat 6s ease-in-out infinite;
+}
+body:not(.medcard-app-mode) .panel-dark:nth-child(2){animation-delay:.5s}
+body:not(.medcard-app-mode) .panel-dark:nth-child(3){animation-delay:1s}
+body:not(.medcard-app-mode) .panel-dark:nth-child(4){animation-delay:1.5s}
+body:not(.medcard-app-mode) .panel-dark:nth-child(5){animation-delay:2s}
+body:not(.medcard-app-mode) .panel-dark.gold-card{
+  background:linear-gradient(155deg, #29210f 0%, #3d3115 100%);
+  color:#fff;
+  border:2px solid var(--gold);
+}
+body:not(.medcard-app-mode) .panel-dark.gold-card .stat{color:#ffd166}
+@keyframes mcTicketFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
 body.medcard-app-mode{
   background:#dce9e7;
 }
@@ -1149,6 +1244,24 @@ body::after{
   </div>
 </div>
 
+<!-- EDIT HISTORY RECORD MODAL (ADMIT / REFER) -->
+<div id="editHistoryModal" class="modal hidden">
+  <div class="box" style="max-width:680px;max-height:90vh;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="chip gold" id="editHistBadge">แก้ไขรายการ</span>
+      <button type="button" class="btn sm" onclick="closeEditHistoryModal()">✕ ปิด</button>
+    </div>
+    <h3 id="editHistTitle" style="margin:8px 0 12px">แก้ไขข้อมูลประวัติ</h3>
+    <form id="editHistoryForm" onsubmit="saveEditedHistoryRecord(event)" class="grid" style="gap:10px">
+      <div id="editHistFieldsContainer" class="grid f2" style="gap:10px"></div>
+      <div class="row" style="margin-top:12px">
+        <button type="button" class="btn" onclick="closeEditHistoryModal()">ยกเลิก</button>
+        <button type="submit" class="btn gold">บันทึกการแก้ไข</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- DEAD MODAL -->
 <div id="deadModal" class="modal hidden">
   <div class="box">
@@ -1565,7 +1678,7 @@ body::after{
         </div>
         <div class="sync-progress-track"><div id="mcSyncFill" class="sync-progress-fill"></div></div>
       </div>
-      <input id="mcBedSearchInput" class="mc-bed-search" type="search" placeholder="🔍 ค้นหาเตียง, ชื่อผู้ป่วย, AN, LAB..." oninput="renderMedCardBedsPane()">
+      <input id="mcBedSearchInput" class="mc-bed-search" type="search" placeholder="🔍 ค้นหาเตียง, ชื่อ, หัตถการ (DTX, LAB), เวลา (06.00)..." oninput="renderMedCardBedsPane()">
     </div>
     <div id="mcBedsListContainer" class="mc-beds-list"></div>
   </section>
@@ -1989,6 +2102,13 @@ body::after{
         <h3 style="font-size:17px;color:#8c640d;margin-top:4px">💊 รายการยาต่อเนื่อง</h3>
       </div>
       <button type="button" class="btn gold sm" onclick="addContMedRow()">+ เพิ่มยา</button>
+    </div>
+    <div style="background:#f0f8f7;border:1.5px solid #9cc2be;border-radius:16px;padding:12px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12.5px;font-weight:700;color:var(--green)">💧 สารน้ำ (IV fluid)</span>
+        <span class="chip blue" style="font-size:10px">แสดงใน DO LIST</span>
+      </div>
+      <input type="text" id="mcIvFluidInput" class="mc-in" style="width:100%;background:#fff" placeholder="ระบุสารน้ำ เช่น 0.9% NSS 1,000 ml IV 80 ml/hr">
     </div>
     <p class="mini" style="margin-bottom:10px;line-height:1.45">
       กรอกชื่อยา/ขนาดยา แล้ว<b>คลิกช่องเวลาแรก</b> เพื่อเลือกชุดเวลาแนะนำ (เช่น <code>6, 14, 22</code>) ระบบจะแยกช่องอัตโนมัติ
@@ -2814,6 +2934,7 @@ function resetMedCardStandaloneForm(){
   document.querySelectorAll(".req-mc2").forEach(el => el.classList.remove("err"));
   if ($("mcQuickBedSelect")) $("mcQuickBedSelect").value = "";
   if ($("mcQuickPatientSelect")) $("mcQuickPatientSelect").value = "";
+  if ($("mcIvFluidInput")) $("mcIvFluidInput").value = "";
   $("contMedListContainer").innerHTML = "";
   addContMedRow();
   ORDER_BOX_KEYS.forEach(k => {
@@ -2940,15 +3061,17 @@ function buildMedCardPayloadFromForm(){
   }
 
   const contMedsStr = collectContinuousMedsString();
+  const ivFluidStr = ($("mcIvFluidInput")?.value || "").trim();
 
   const cols = {
+    "IV fluid": ivFluidStr,
     "ยาต่อเนื่อง": contMedsStr,
     "Record": "", "DTX": "", "HCT": "", "LAB 1": "", "LAB 2": "", "Film X-ray": "",
     "ทำแผล": "", "consult": "", "NPO for LAB": "", "พ่นยา 1": "", "พ่นยา 2": "",
     "ยา Stat, one day 1": "", "ยา stat, one day 2": "", "อาหาร": "",
     "Flushing": "", "H/C day 2": "", "H/C day 5": "", "อื่นๆ": ""
   };
-  let countChecked = contMedsStr ? 1 : 0;
+  let countChecked = (contMedsStr || ivFluidStr) ? 1 : 0;
 
   if ($("chk_Record").checked){
     countChecked++;
@@ -3075,6 +3198,7 @@ function populateMedCardFormFromRecord(rec){
   $("mcFormDoctor").value = rec["แพทย์"] || "";
   $("mcFormDiag").value = rec["วินิจฉัย"] || "";
 
+  if ($("mcIvFluidInput")) $("mcIvFluidInput").value = rec["IV fluid"] || "";
   populateContinuousMedsFromStr(rec["ยาต่อเนื่อง"]);
 
   if (rec["Record"]){
@@ -3220,11 +3344,39 @@ function handleMedCardSave(ev){
   });
 }
 
+function buildMedCardSearchableText(r){
+  const procTags = [];
+  if (r["Record"]) procTags.push("Record " + r["Record"]);
+  if (r["DTX"]) procTags.push("DTX " + r["DTX"]);
+  if (r["HCT"]) procTags.push("HCT " + r["HCT"]);
+  if (r["LAB 1"]) procTags.push("LAB 1 LAB1 " + r["LAB 1"]);
+  if (r["LAB 2"]) procTags.push("LAB 2 LAB2 " + r["LAB 2"]);
+  if (r["Film X-ray"]) procTags.push("Film X-ray Xray " + r["Film X-ray"]);
+  if (r["NPO for LAB"]) procTags.push("NPO " + r["NPO for LAB"]);
+  if (r["ยา Stat, one day 1"]) procTags.push("Stat " + r["ยา Stat, one day 1"]);
+  if (r["ยา stat, one day 2"]) procTags.push("Stat " + r["ยา stat, one day 2"]);
+  if (r["ทำแผล"]) procTags.push("ทำแผล Dressing DS " + r["ทำแผล"]);
+  if (r["พ่นยา 1"]) procTags.push("พ่นยา NB " + r["พ่นยา 1"]);
+  if (r["consult"]) procTags.push("Consult " + r["consult"]);
+  if (r["Flushing"]) procTags.push("Flushing Flush " + r["Flushing"]);
+  if (r["H/C day 2"]) procTags.push("H/C day 2 HC2 " + r["H/C day 2"]);
+  if (r["H/C day 5"]) procTags.push("H/C day 5 HC5 " + r["H/C day 5"]);
+  if (r["อื่นๆ"]) procTags.push("อื่นๆ " + r["อื่นๆ"]);
+  if (r["IV fluid"]) procTags.push("IV fluid " + r["IV fluid"]);
+  const baseVals = Object.values(r).map(v => String(v || "")).join(" ");
+  const fullText = (baseVals + " " + procTags.join(" ")).toLowerCase();
+  // รองรับการค้นหาเวลาทั้งแบบ 06.00, 6.00, 06:00 หรือพิมพ์ตัวเลข 0600
+  const normalizedColon = fullText.replace(/(\d{1,2})\.(\d{2})/g, "$1.$2 $1:$2");
+  return normalizedColon;
+}
+
 function getSortedMedCards(){
   const q = ($("mcBedSearchInput")?.value || "").trim().toLowerCase();
-  const list = !q ? [...medCardRecords] : medCardRecords.filter(r =>
-    Object.values(r).some(v => String(v || "").toLowerCase().includes(q))
-  );
+  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+  const list = !terms.length ? [...medCardRecords] : medCardRecords.filter(r => {
+    const hay = buildMedCardSearchableText(r);
+    return terms.every(t => hay.includes(t));
+  });
   list.sort((a, b) => String(a["เตียง"] || "").localeCompare(String(b["เตียง"] || ""), "th", { numeric: true }));
   return list;
 }
@@ -3234,19 +3386,17 @@ function renderMedCardBedsPane(){
   if (!box) return;
   const rows = getSortedMedCards();
   if (!rows.length){
-    box.innerHTML = `<div class="mini" style="text-align:center;padding:24px">ไม่พบรายการเตียง<br>กด <b>+ เพิ่มรายการ</b> ด้านบน</div>`;
+    box.innerHTML = `<div class="mini" style="text-align:center;padding:24px">ไม่พบรายการเตียงหรือหัตถการที่ค้นหา<br>กด <b>+ เพิ่มรายการ</b> ด้านบน</div>`;
     return;
   }
   box.innerHTML = rows.map(r => {
     const selected = r.ID === mcAppState.selectedId ? "selected" : "";
     const bedStr = String(r["เตียง"] || "-");
     const isVip = bedStr.trim().startsWith("พ.");
-    const highlight = r["ยาต่อเนื่อง"] ? "💊 " + r["ยาต่อเนื่อง"].split("[")[0].trim() : (r["LAB 1"] || r["LAB 2"] || r["consult"] || r["DTX"] || "");
     return `
       <div class="mc-bed-item ${selected}" onclick="selectMedCardBed('${esc(r.ID)}')">
         <div class="mc-bed-row1">
           <div class="mc-bed-num ${isVip ? "vip" : ""}">${esc(bedStr)}</div>
-          <div class="mc-bed-summary">${esc(highlight)}</div>
         </div>
         <div class="mc-bed-patient">${esc(r["ชื่อ-นามสกุล"] || "-")}</div>
         <div class="mc-bed-sub">
@@ -3330,6 +3480,7 @@ function buildSinglePatientDetailCardHtml(rec, includeActions = false){
 
   const fields = [
     ["Diagnosis", esc(rec["วินิจฉัย"] || "-"), "diag"],
+    ["IV fluid", rec["IV fluid"] ? `<span style="color:var(--blue);font-weight:700">💧 ${esc(rec["IV fluid"])}</span>` : "", ""],
     ["ยาต่อเนื่อง", contMedsHtml, ""],
     ["Record", esc(rec["Record"]), ""],
     ["DTX", esc(rec["DTX"]), "vital"],
@@ -4344,6 +4495,121 @@ function renderReferList(){
   $("referListContainer").innerHTML = buildRecordsMarkup(rows, "REFER", referState.mode);
 }
 
+let editingHistoryCtx = { kind: "ADMIT", id: null };
+
+function openEditHistoryModal(kind, id){
+  const list = kind === "REFER" ? referRecords : admitRecords;
+  const rec = list.find(r => String(r.ID) === String(id));
+  if (!rec) return;
+  editingHistoryCtx = { kind, id: rec.ID };
+  $("editHistBadge").textContent = kind === "REFER" ? "แก้ไขประวัติ REFER" : "แก้ไขประวัติ ADMIT";
+  $("editHistTitle").textContent = `${rec["ชื่อ-นามสกุล"] || "-"} (AN: ${rec["AN"] || "-"})`;
+
+  const fields = kind === "REFER"
+    ? [
+        { key: "วันที่", label: "วันที่", type: "date", val: toInputDateValue(rec["วันที่"], false) },
+        { key: "AN", label: "AN", type: "text", val: rec["AN"] || "" },
+        { key: "HN", label: "HN", type: "text", val: rec["HN"] || "" },
+        { key: "ชื่อ-นามสกุล", label: "ชื่อ-นามสกุล", type: "text", val: rec["ชื่อ-นามสกุล"] || "" },
+        { key: "อายุ", label: "อายุ", type: "text", val: extractFullAgeText(rec) },
+        { key: "เลขที่ Refer", label: "เลขที่ Refer", type: "text", val: rec["เลขที่ Refer"] || "" },
+        { key: "Refer 24 hr", label: "Refer 24 hr", type: "text", val: rec["Refer 24 hr"] || "" },
+        { key: "วินิจฉัยแรกรับ", label: "วินิจฉัยแรกรับ", type: "text", val: rec["วินิจฉัยแรกรับ"] || "" },
+        { key: "วินิจฉัยล่าสุด(Refer)", label: "วินิจฉัยล่าสุด(Refer)", type: "text", val: rec["วินิจฉัยล่าสุด(Refer)"] || "" },
+        { key: "สถานที่/ปลายทาง", label: "สถานที่/ปลายทาง", type: "text", val: rec["สถานที่/ปลายทาง"] || "" },
+        { key: "รูปแบบการส่งต่อ", label: "รูปแบบการส่งต่อ", type: "text", val: rec["รูปแบบการส่งต่อ"] || "" },
+        { key: "สิทธิการรักษา", label: "สิทธิการรักษา", type: "text", val: rec["สิทธิการรักษา"] || "" },
+        { key: "แพทน์เวร/ผู้ประสาน", label: "แพทย์เวร/ผู้ประสาน", type: "text", val: rec["แพทน์เวร/ผู้ประสาน"] || rec["แพทย์"] || "" },
+        { key: "พยาบาล1", label: "พยาบาล 1", type: "text", val: rec["พยาบาล1"] || "" },
+        { key: "พขร.", label: "พขร.", type: "text", val: rec["พขร."] || "" },
+        { key: "หมายเหตุ", label: "หมายเหตุ", type: "text", val: rec["หมายเหตุ"] || "" }
+      ]
+    : [
+        { key: "วันที่", label: "วันที่", type: "date", val: toInputDateValue(rec["วันที่"], false) },
+        { key: "เวร", label: "เวร", type: "text", val: rec["เวร"] || "" },
+        { key: "ลำดับที่", label: "ลำดับที่", type: "text", val: rec["ลำดับที่"] || "" },
+        { key: "AN", label: "AN", type: "text", val: rec["AN"] || "" },
+        { key: "HN", label: "HN", type: "text", val: rec["HN"] || "" },
+        { key: "ชื่อ-นามสกุล", label: "ชื่อ-นามสกุล", type: "text", val: rec["ชื่อ-นามสกุล"] || "" },
+        { key: "อายุ", label: "อายุ", type: "text", val: extractFullAgeText(rec) },
+        { key: "ที่อยู่", label: "ที่อยู่", type: "text", val: rec["ที่อยู่"] || "" },
+        { key: "วินิจฉัย", label: "วินิจฉัย", type: "text", val: rec["วินิจฉัย"] || "" },
+        { key: "สิทธิการรักษา", label: "สิทธิการรักษา", type: "text", val: rec["สิทธิการรักษา"] || "" },
+        { key: "กลุ่มผู้ป่วย", label: "กลุ่มผู้ป่วย", type: "text", val: rec["กลุ่มผู้ป่วย"] || "" },
+        { key: "แพทย์", label: "แพทย์", type: "text", val: rec["แพทย์"] || "" }
+      ];
+
+  $("editHistFieldsContainer").innerHTML = fields.map(f => `
+    <div>
+      <label>${esc(f.label)}</label>
+      <input class="in has-val" type="${f.type}" data-hist-key="${esc(f.key)}" value="${esc(f.val)}">
+    </div>
+  `).join("");
+  $("editHistoryModal").classList.remove("hidden");
+}
+
+function closeEditHistoryModal(){
+  $("editHistoryModal").classList.add("hidden");
+}
+
+function saveEditedHistoryRecord(ev){
+  ev.preventDefault();
+  const { kind, id } = editingHistoryCtx;
+  const list = kind === "REFER" ? referRecords : admitRecords;
+  const idx = list.findIndex(r => String(r.ID) === String(id));
+  if (idx < 0) return;
+
+  const updated = { ...list[idx] };
+  $("editHistFieldsContainer").querySelectorAll("[data-hist-key]").forEach(inp => {
+    const k = inp.dataset.histKey;
+    let v = (inp.value || "").trim();
+    if (k === "วันที่" && v) v = formatThaiDateShort(v);
+    updated[k] = v;
+  });
+  list[idx] = updated;
+
+  closeEditHistoryModal();
+  populateQuickSelectDropdowns();
+  renderDashboard();
+  renderAdmitList();
+  renderReferList();
+  if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
+  showFloatingToast(`แก้ไขข้อมูล ${kind} สำเร็จ`, `${updated["ชื่อ-นามสกุล"] || "-"} (AN: ${updated["AN"] || "-"})`, false);
+
+  postToGoogleSheetsFast({
+    action: kind === "REFER" ? "updateRefer" : "updateAdmit",
+    sheet: kind === "REFER" ? "REFER" : "Admit",
+    id: updated.ID,
+    data: updated
+  });
+}
+
+function deleteHistoryRecord(kind, id){
+  const list = kind === "REFER" ? referRecords : admitRecords;
+  const rec = list.find(r => String(r.ID) === String(id));
+  if (!rec) return;
+  if (!confirm(`ยืนยันการลบรายการ ${kind}: ${rec["ชื่อ-นามสกุล"] || "-"} (AN: ${rec["AN"] || "-"}) ใช่หรือไม่?`)) return;
+
+  if (kind === "REFER"){
+    referRecords = referRecords.filter(r => String(r.ID) !== String(id));
+  } else {
+    admitRecords = admitRecords.filter(r => String(r.ID) !== String(id));
+  }
+
+  populateQuickSelectDropdowns();
+  renderDashboard();
+  renderAdmitList();
+  renderReferList();
+  if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
+  showFloatingToast(`ลบรายการ ${kind} เรียบร้อย`, `${rec["ชื่อ-นามสกุล"] || "-"} (AN: ${rec["AN"] || "-"})`, false);
+
+  postToGoogleSheetsFast({
+    action: kind === "REFER" ? "deleteRefer" : "deleteAdmit",
+    sheet: kind === "REFER" ? "REFER" : "Admit",
+    id: rec.ID
+  });
+}
+
 function buildRecordsMarkup(rows, kind, mode){
   if (!rows.length) return `<div class="mini" style="padding:20px;text-align:center">ไม่พบข้อมูลรายการ</div>`;
   if (mode === "card"){
@@ -4357,12 +4623,16 @@ function buildRecordsMarkup(rows, kind, mode){
             ? `ปลายทาง: <b>${esc(r["สถานที่/ปลายทาง"] || "-")}</b><br>วินิจฉัย: ${esc(r["วินิจฉัยล่าสุด(Refer)"] || r["วินิจฉัยแรกรับ"] || "-")}`
             : `กลุ่ม: <b>${esc(r["กลุ่มผู้ป่วย"] || "-")}</b> • แพทย์: ${esc(r["แพทย์"] || "-")}<br>วินิจฉัย: ${esc(r["วินิจฉัย"] || "-")}`}
         </div>
+        <div class="row" style="margin-top:8px;padding-top:8px;border-top:1px dashed #cbdada">
+          <button type="button" class="btn dark sm" onclick="openEditHistoryModal('${kind}', '${esc(r.ID)}')">✏️ แก้ไข</button>
+          <button type="button" class="btn rose sm" onclick="deleteHistoryRecord('${kind}', '${esc(r.ID)}')">🗑️ ลบ</button>
+        </div>
       </div>
     `).join("") + `</div>`;
   }
   if (kind === "REFER"){
     return `<div class="tw"><table>
-      <thead><tr><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>24 hr</th><th>วินิจฉัยล่าสุด/แรกรับ</th><th>ปลายทาง</th></tr></thead>
+      <thead><tr><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>24 hr</th><th>วินิจฉัยล่าสุด/แรกรับ</th><th>ปลายทาง</th><th>จัดการ</th></tr></thead>
       <tbody>` + rows.map(r => `
         <tr>
           <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td><b>${esc(r["AN"] || "-")}</b></td><td>${esc(r["HN"] || "-")}</td>
@@ -4370,17 +4640,25 @@ function buildRecordsMarkup(rows, kind, mode){
           <td>${esc(r["สิทธิการรักษา"] || "-")}</td>
           <td><span class="chip">${esc(r["Refer 24 hr"] || "-")}</span></td>
           <td>${esc(r["วินิจฉัยล่าสุด(Refer)"] || r["วินิจฉัยแรกรับ"] || "-")}</td><td>${esc(r["สถานที่/ปลายทาง"] || "-")}</td>
+          <td style="white-space:nowrap">
+            <button type="button" class="btn dark sm" onclick="openEditHistoryModal('REFER', '${esc(r.ID)}')">✏️ แก้ไข</button>
+            <button type="button" class="btn rose sm" onclick="deleteHistoryRecord('REFER', '${esc(r.ID)}')">🗑️ ลบ</button>
+          </td>
         </tr>
       `).join("") + `</tbody></table></div>`;
   }
   return `<div class="tw"><table>
-    <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>วินิจฉัย</th><th>กลุ่มผู้ป่วย</th><th>แพทย์</th></tr></thead>
+    <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>วินิจฉัย</th><th>กลุ่มผู้ป่วย</th><th>แพทย์</th><th>จัดการ</th></tr></thead>
     <tbody>` + rows.map(r => `
       <tr>
         <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td>${esc(r["เวร"] || "-")}</td><td><b>${esc(r["AN"] || "-")}</b></td>
         <td>${esc(r["HN"] || "-")}</td><td>${esc(r["ชื่อ-นามสกุล"] || "-")}</td><td>${esc(extractFullAgeText(r) || "-")}</td>
         <td>${esc(r["สิทธิการรักษา"] || "-")}</td>
         <td>${esc(r["วินิจฉัย"] || "-")}</td><td><span class="chip">${esc(r["กลุ่มผู้ป่วย"] || "-")}</span></td><td>${esc(r["แพทย์"] || "-")}</td>
+        <td style="white-space:nowrap">
+          <button type="button" class="btn dark sm" onclick="openEditHistoryModal('ADMIT', '${esc(r.ID)}')">✏️ แก้ไข</button>
+          <button type="button" class="btn rose sm" onclick="deleteHistoryRecord('ADMIT', '${esc(r.ID)}')">🗑️ ลบ</button>
+        </td>
       </tr>
     `).join("") + `</tbody></table></div>`;
 }
@@ -4421,6 +4699,7 @@ function normalizeRowsFromGAS(rawArr){
     const referToVal = pickFieldByPrefix(r, ["สถานที่/ปลายทาง", "ReferTo"], ["สถานที่/ปลายทาง"]);
     const stat1Val = pickFieldByPrefix(r, ["ยา Stat, one day 1"], ["ยา Stat, one day 1"]);
     const stat2Val = pickFieldByPrefix(r, ["ยา stat, one day 2"], ["ยา stat, one day 2"]);
+    const ivFluidVal = pickFieldByPrefix(r, ["IV fluid", "IV", "สารน้ำ"], ["IV fluid", "สารน้ำ"]);
     const contMedVal = pickFieldByPrefix(r, ["ยาต่อเนื่อง"], ["ยาต่อเนื่อง"]);
     const hc2Val = pickFieldByPrefix(r, ["H/C day 2", "H/C2"], ["H/C day 2", "H/C2"]);
     const hc5Val = pickFieldByPrefix(r, ["H/C day 5", "H/C5"], ["H/C day 5", "H/C5"]);
@@ -4443,6 +4722,7 @@ function normalizeRowsFromGAS(rawArr){
       ...(referToVal ? { "สถานที่/ปลายทาง": referToVal } : {}),
       ...(stat1Val ? { "ยา Stat, one day 1": stat1Val } : {}),
       ...(stat2Val ? { "ยา stat, one day 2": stat2Val } : {}),
+      ...(ivFluidVal ? { "IV fluid": ivFluidVal } : {}),
       ...(contMedVal ? { "ยาต่อเนื่อง": contMedVal } : {}),
       ...(hc2Val ? { "H/C day 2": hc2Val } : {}),
       ...(hc5Val ? { "H/C day 5": hc5Val } : {})
@@ -4771,6 +5051,10 @@ function renderDoListPane(){
 
     if (rec){
       ptName = rec["ชื่อ-นามสกุล"] || "";
+
+      if (rec["IV fluid"]){
+        ivLines.push(`💧 ${rec["IV fluid"]}`);
+      }
 
       if (rec["ยาต่อเนื่อง"]){
         String(rec["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(item => {
