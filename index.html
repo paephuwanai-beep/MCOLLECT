@@ -1181,14 +1181,23 @@ body::after{
 </div>
 
 <!-- DEAD MODAL -->
-<div id="deadModal" class="modal hidden">
-  <div class="box">
-    <span class="chip">MENU DEAD</span>
-    <h3>ทะเบียนผู้เสียชีวิต (DEAD)</h3>
-    <p class="note">เปิดลิงก์ทะเบียนผู้เสียชีวิต: <b>https://paephuwanai-beep.github.io/AllDeceased/</b></p>
-    <div class="row">
-      <a class="btn gold" href="https://paephuwanai-beep.github.io/AllDeceased/" target="_blank" rel="noopener noreferrer">เปิดทะเบียน Dead &nearr;</a>
-      <button class="btn dark" onclick="closeDeadModal()">ปิดหน้าต่าง</button>
+<div id="deadModal" class="modal hidden" onclick="if(event.target===this) closeDeadModal()">
+  <div class="box" style="text-align:center;border:2.5px solid var(--gold);background:linear-gradient(180deg, #ffffff 0%, #f4f9f8 100%);max-width:460px;padding:30px 26px;position:relative;overflow:hidden">
+    <div style="width:68px;height:68px;border-radius:22px;background:var(--green);border:2.5px solid var(--gold);color:var(--gold);display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 22px -8px rgba(40,70,70,.45)">
+      <svg viewBox="0 0 24 24" style="width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    </div>
+    <span class="chip gold">ALL KSH DECEASED • EXTERNAL APP</span>
+    <h3 style="font-size:19px;margin:12px 0 10px;color:var(--green)">ยืนยันการเปลี่ยนเส้นทาง</h3>
+    <p class="note" style="font-size:15px;font-weight:600;color:var(--ink);line-height:1.75;background:#eef5f4;border:1.5px solid #cfe0df;padding:18px 16px;margin:12px 0 22px">
+      "คุณกำลังเปลี่ยนเส้นทางไปยังแอพ <span style="color:var(--green);font-weight:700">All KSH Deceased</span> ระบบทะเบียนผู้เสียชีวิต โรงพยาบาลคอนสาร ท่านยืนยันจะไปยังแอพนั้นหรือไม่"
+    </p>
+    <div class="row" style="justify-content:center;gap:12px">
+      <button type="button" class="btn" style="min-width:115px;padding:11px 20px" onclick="closeDeadModal()">ยกเลิก</button>
+      <a class="btn gold" style="min-width:165px;padding:11px 22px;font-size:13px" href="https://paephuwanai-beep.github.io/AllDeceased/" target="_blank" rel="noopener noreferrer" onclick="closeDeadModal()">ยืนยันไปยังแอพ &nearr;</a>
     </div>
   </div>
 </div>
@@ -2305,7 +2314,6 @@ function closePdpaModal(){ $("pdpaModal").classList.add("hidden"); }
 $("acceptPdpaBtn").addEventListener("click", closePdpaModal);
 
 function handleDeadMenu(){
-  if (DEAD_MENU_URL.trim()) { window.open(DEAD_MENU_URL, "_blank", "noopener,noreferrer"); return; }
   $("deadModal").classList.remove("hidden");
 }
 function closeDeadModal(){ $("deadModal").classList.add("hidden"); }
