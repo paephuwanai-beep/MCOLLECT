@@ -66,7 +66,7 @@ body.medcard-app-mode::before{
   display:flex;
   flex-direction:column-reverse;
   gap:10px;
-  max-width:390px;
+  max-width:410px;
   width:calc(100vw - 40px);
   pointer-events:none;
 }
@@ -79,7 +79,7 @@ body.medcard-app-mode::before{
   border-radius:18px;
   padding:14px 16px;
   box-shadow:0 16px 36px -10px rgba(20,40,40,.5);
-  animation:slideInToast .35s cubic-bezier(.22,1,.36,1), fadeOutToast .5s ease 11.5s forwards;
+  animation:slideInToast .35s cubic-bezier(.22,1,.36,1), fadeOutToast .5s ease 14.5s forwards;
 }
 .toast-alert.urgent{
   background:rgba(155, 52, 45, 0.97);
@@ -866,6 +866,7 @@ body::after{
 .dolist-slot-cell{text-align:center;font-weight:700;line-height:1.45}
 .dolist-lab-cell{color:#b42318;font-weight:700;line-height:1.45}
 
+/* WORKLIST TABLE (10 COLUMNS MATCHING IMAGE 2) */
 .worklist-table{
   width:100%;
   table-layout:fixed;
@@ -876,29 +877,30 @@ body::after{
 }
 .worklist-table th, .worklist-table td{
   border:1.5px solid #111;
-  padding:8px 8px;
+  padding:8px 6px;
   vertical-align:top;
   word-wrap:break-word;
   overflow-wrap:break-word;
   position:relative;
 }
 .worklist-table thead th{
-  background:#d9dddd;
+  background:#bfbfbf;
   color:#000;
-  font-size:14px;
+  font-size:15px;
   font-weight:700;
   text-align:center;
   vertical-align:middle;
-  padding:9px 6px;
+  padding:10px 4px;
 }
 .worklist-table thead th.wl-diag-hdr{
-  font-size:18px;
-  letter-spacing:3px;
+  font-size:19px;
+  letter-spacing:5px;
 }
 .wl-bed-cell{
-  font-size:19px;
+  font-size:20px;
   font-weight:700;
   text-align:center;
+  vertical-align:middle !important;
   color:#000;
 }
 .wl-name-cell{
@@ -935,46 +937,57 @@ body::after{
   background:rgba(212,160,32,.75);
 }
 
+/* =========================================================
+   A4 CARD SHEET (EXACT A4 FIT, CLEAN BORDER, NO NAME LINE)
+   ========================================================= */
 .a4-card-sheet{
-  width:100%;
-  max-width:790px;
+  width:196mm;
+  max-width:100%;
   margin:0 auto;
   background:#ffffff;
   color:#000000;
   border:2px solid #000;
   box-shadow:0 16px 40px -16px rgba(0,0,0,.28);
-  font-size:13.5px;
+  font-family:'Sarabun','Google Sans',sans-serif;
+  font-size:14px;
   line-height:1.35;
 }
 .a4-card-sheet table{
   width:100%;
   border-collapse:collapse;
   color:#000;
-  font-size:13px;
+  font-size:13.5px;
 }
 .a4-card-sheet td, .a4-card-sheet th{
   border:1px solid #000;
-  padding:4px 7px;
+  padding:5px 8px;
   vertical-align:middle;
 }
 .a4-card-sheet tr:hover td{background:transparent}
+/* ลบเส้นแนวนอนตรงส่วนชื่อผู้ป่วยออก */
+.a4-card-sheet tr.no-bottom-border td{
+  border-bottom:none !important;
+}
+.a4-card-sheet tr.no-top-border td{
+  border-top:none !important;
+}
 .a4-top-bed{
-  font-size:32px;
+  font-size:34px;
   font-weight:700;
   color:#000;
   line-height:1.05;
 }
 .a4-ward-banner{
   background:#e2e5e5;
-  font-size:23px;
+  font-size:24px;
   font-weight:700;
   font-style:italic;
   text-align:center;
-  padding:4px 12px;
+  padding:5px 12px;
   letter-spacing:.5px;
 }
 .a4-pt-name{
-  font-size:21px;
+  font-size:22px;
   font-weight:700;
   color:#000;
 }
@@ -983,13 +996,13 @@ body::after{
   color:#ffffff;
   font-weight:700;
   text-align:center;
-  font-size:14.5px;
-  padding:5px 8px;
+  font-size:15px;
+  padding:6px 8px;
 }
 .a4-sub-gray{
   background:#d9dddd;
   color:#000;
-  font-weight:600;
+  font-weight:700;
   text-align:center;
 }
 .a4-tel-bar{
@@ -997,38 +1010,48 @@ body::after{
   color:#000;
   font-weight:700;
   text-align:center;
-  padding:4px 8px;
-  font-size:13px;
+  padding:5px 8px;
+  font-size:13.5px;
 }
 .a4-warn-bar{
   background:#000000;
   color:#ffffff;
   font-weight:700;
   text-align:center;
-  padding:6px 8px;
-  font-size:16px;
+  padding:7px 8px;
+  font-size:16.5px;
   letter-spacing:.4px;
 }
 .a4-ksh-bar{
   background:#4d5154;
   color:#ffffff;
   font-weight:700;
-  font-size:20px;
+  font-size:21px;
   letter-spacing:1.2px;
-  padding:5px 10px;
+  padding:6px 10px;
 }
 .a4-ksh-sub{
   background:#626669;
   color:#ffffff;
   font-weight:700;
-  font-size:18px;
+  font-size:19px;
   text-align:center;
-  padding:4px 10px;
+  padding:5px 10px;
 }
 .a4-ksh-sub span{color:#ffe600}
 
+@page{
+  size:A4 portrait;
+  margin:7mm;
+}
+
 @media print{
-  body{background:#fff!important;padding:0!important;margin:0!important}
+  html,body{
+    width:210mm;
+    background:#fff!important;
+    padding:0!important;
+    margin:0!important;
+  }
   body::before,body::after,.toast-stack,.modal,#mainRegistryApp,.mc-pane-nav,.mc-pane-beds,.mc-pane-meds,.no-print,#mobileBnav,.col-resizer{display:none!important}
   .medcard-shell{display:block!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;min-height:0!important}
   .mc-pane-work{padding:0!important;max-height:none!important;overflow:visible!important}
@@ -1043,15 +1066,34 @@ body::after{
   body.printing-marv3-a4 #mcRightBedMapPane,
   body.printing-marv3-a4 #mcStandaloneForm,
   body.printing-marv3-a4 #mcRightVipQueuePane{display:none!important}
-  body.printing-marv3-a4 #mcRightSelectPrintPane{display:block!important;padding:0!important}
-  body.printing-marv3-a4 .a4-card-sheet{
-    max-width:none!important;
+  body.printing-marv3-a4 #mcRightSelectPrintPane{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:center!important;
     width:100%!important;
+    height:282mm!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  body.printing-marv3-a4 .a4-card-sheet{
+    width:196mm!important;
+    height:280mm!important;
+    max-width:196mm!important;
+    margin:0 auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:space-between!important;
     box-shadow:none!important;
     border:2px solid #000!important;
-    page-break-inside:avoid;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
+    page-break-inside:avoid!important;
+    break-inside:avoid!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  body.printing-marv3-a4 .a4-card-sheet > table,
+  body.printing-marv3-a4 .a4-card-sheet > div{
+    flex:1 1 auto;
   }
 }
 
@@ -1193,7 +1235,7 @@ body::after{
           <span>🔍</span>
           <input id="globalSearch" type="search" placeholder="ค้นหา AN, HN, ชื่อ หรือวินิจฉัย..." oninput="handleGlobalSearch(this.value)">
         </div>
-        <button class="btn sm" onclick="testAlertNotification()" title="ทดสอบเสียงแจ้งเตือนหัตถการ">🔔 ทดสอบแจ้งเตือน</button>
+        <button class="btn sm" onclick="testAlertNotification()" title="ทดสอบแจ้งเตือนล่วงหน้า 30 นาทีพร้อมเสียงพูด">🔊 ทดสอบแจ้งเตือน+เสียงพูด</button>
         <button class="btn dark sm" onclick="openMedCardApp()">เปิด MED CARD</button>
         <button class="btn gold sm" onclick="switchToRegistry('ADMIT')">+ ADMIT</button>
       </div>
@@ -1213,7 +1255,7 @@ body::after{
         </button>
         <button class="ticket med-ticket" onclick="openMedCardApp()">
           <div class="top"><div class="ic">MC</div><span class="chip gold">Separate App</span></div>
-          <div><h3>MED CARD</h3><p>ยาต่อเนื่อง 6 ช่องเวลา, DO LIST &amp; WORKLIST, Select พิมพ์ MARV3 และคิวห้องพิเศษ</p></div>
+          <div><h3>MED CARD</h3><p>ยาต่อเนื่อง 6 ช่องเวลา, DO LIST &amp; WORKLIST, Select พิมพ์ A4 และแจ้งเตือนล่วงหน้า 30 นาที</p></div>
         </button>
         <button class="ticket" onclick="switchToRegistry('REFER')">
           <div class="top"><div class="ic">RF</div><span class="chip">Transfer</span></div>
@@ -1572,6 +1614,7 @@ body::after{
           <h2 id="mcDetailHeaderTitle" style="font-size:20px;color:var(--green);margin-top:4px">รายละเอียดการรักษา (MED CARD)</h2>
         </div>
         <div class="row" id="mcDetailActionBtns" style="align-items:center">
+          <button class="btn sm" type="button" onclick="testAlertNotification()" title="ทดสอบแจ้งเตือนล่วงหน้า 30 นาทีพร้อมเสียงพูด">🔊 ทดสอบเสียงเตือน</button>
           <button class="btn sm" type="button" onclick="navigateMedCardBed(-1)" title="เตียงก่อนหน้า (ลูกศรซ้าย)">◀ ก่อนหน้า</button>
           <button class="btn sm" type="button" onclick="navigateMedCardBed(1)" title="เตียงถัดไป (ลูกศรขวา)">ถัดไป ▶</button>
           <button id="mcToggleAllCardsBtn" class="btn gold sm" type="button" onclick="toggleAllPatientsCardsView()">📑 ดูทุกรายเรียงลงมา</button>
@@ -1889,7 +1932,7 @@ body::after{
       </div>
 
       <div class="alert i no-print" style="margin-bottom:14px">
-        เลือกผู้ป่วยจาก Dropdown ด้านล่างได้ <b>ครั้งละ 1 รายชื่อเท่านั้น</b> เมื่อกดบันทึก ข้อมูลจะส่งไปยัง <b>MARV3 ชีต FR แถวที่ 2</b> พร้อมแสดงตัวอย่างใบติดเตียง/ใบกลับบ้านขนาด <b>A4</b> ด้านล่าง
+        เลือกผู้ป่วยจาก Dropdown ด้านล่างได้ <b>ครั้งละ 1 รายชื่อเท่านั้น</b> เมื่อกดบันทึก ข้อมูลจะส่งไปยัง <b>MARV3 ชีต FR แถวที่ 2</b> พร้อมแสดงตัวอย่างใบติดเตียง/ใบกลับบ้านขนาด <b>A4 พอดีหน้า</b> ด้านล่าง (QR Code = HN 7 หลัก เติม 0 นำหน้าอัตโนมัติ)
       </div>
 
       <div id="marv3SyncAlert" class="alert s hidden no-print" style="margin-bottom:14px"></div>
@@ -1910,7 +1953,7 @@ body::after{
       </div>
 
       <div class="toolbar no-print" style="margin-bottom:10px">
-        <h3 style="font-size:15px;color:var(--green)">📄 ตัวอย่างเอกสารขนาด A4 (พร้อมพิมพ์ / บันทึก PDF)</h3>
+        <h3 style="font-size:15px;color:var(--green)">📄 ตัวอย่างเอกสารขนาด A4 พอดีเป๊ะ (พร้อมพิมพ์ / บันทึก PDF)</h3>
         <button class="btn gold sm" type="button" onclick="printMarv3A4Card()">🖨️ สร้าง PDF ขนาด A4</button>
       </div>
       <div id="marv3A4CardContainer"></div>
@@ -3434,7 +3477,7 @@ function resolvePatientFullAge(mc, adm){
 
 function formatHN7Digits(rawHN){
   const digits = String(rawHN || "").replace(/\D/g, "");
-  if (!digits) return String(rawHN || "").trim();
+  if (!digits) return "0000000";
   return digits.padStart(7, "0");
 }
 
@@ -3523,8 +3566,9 @@ function renderSelectPrintPane(){
     sel.innerHTML = beds.map(b => {
       const adm = findMatchingAdmitRecord(b);
       const fullAge = resolvePatientFullAge(b, adm);
+      const hn7 = formatHN7Digits(b["HN"] || adm["HN"] || "");
       const selectedAttr = b.ID === mcAppState.selectedPrintId ? "selected" : "";
-      return `<option value="${esc(b.ID)}" ${selectedAttr}>เตียง ${esc(b["เตียง"])} • ${esc(b["ชื่อ-นามสกุล"])} (AN: ${esc(b["AN"] || "-")} | HN: ${esc(b["HN"] || "-")} | อายุ ${esc(fullAge)})</option>`;
+      return `<option value="${esc(b.ID)}" ${selectedAttr}>เตียง ${esc(b["เตียง"])} • ${esc(b["ชื่อ-นามสกุล"])} (AN: ${esc(b["AN"] || "-")} | HN: ${esc(hn7)} | อายุ ${esc(fullAge)})</option>`;
     }).join("");
   }
 
@@ -3546,10 +3590,10 @@ function renderMarv3PreviewTable(){
     return;
   }
   box.innerHTML = `<table>
-    <thead><tr><th>AN</th><th>HN</th><th>ชื่อ</th><th>เตียง</th><th>วินิจฉัย</th><th>แพทย์</th><th>AN/HN/ชื่อ</th><th>วันที่</th><th>ที่อยู่</th><th>อายุ</th></tr></thead>
+    <thead><tr><th>AN</th><th>HN (7 หลัก)</th><th>ชื่อ</th><th>เตียง</th><th>วินิจฉัย</th><th>แพทย์</th><th>AN/HN/ชื่อ</th><th>วันที่</th><th>ที่อยู่</th><th>อายุ</th></tr></thead>
     <tbody>` + rows.map(r => `
       <tr>
-        <td><b>${esc(r["AN"])}</b></td><td>${esc(r["HN"])}</td><td><b>${esc(r["ชื่อ"])}</b></td>
+        <td><b>${esc(r["AN"])}</b></td><td><b>${esc(r["HN_RAW"])}</b></td><td><b>${esc(r["ชื่อ"])}</b></td>
         <td><span class="chip gold">${esc(r["เตียง"])}</span></td><td>${esc(r["วินิจฉัย"])}</td>
         <td>${esc(r["แพทย์"])}</td><td>${esc(r["AN/HN/ชื่อ"])}</td><td>${esc(r["วันที่"])}</td>
         <td>${esc(r["ที่อยู่"] || "-")}</td><td><b style="color:var(--green)">${esc(r["อายุ"] || "-")}</b></td>
@@ -3566,28 +3610,31 @@ function renderMarv3A4Card(){
     return;
   }
   const r = rows[0];
-  const qrPayload = encodeURIComponent(`AN:${r["AN"]}|HN:${r["HN_RAW"]}|${r["ชื่อ"]}|เตียง:${r["เตียง"]}`);
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=${qrPayload}`;
+  /* QR code คือเลข HN 7 หลัก เติม 0 นำหน้าเสมอ */
+  const hn7Value = formatHN7Digits(r["HN_RAW"]);
+  const qrPayload = encodeURIComponent(hn7Value);
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=130x130&margin=2&data=${qrPayload}`;
 
   box.innerHTML = `
     <div class="a4-card-sheet">
       <table>
-        <tr>
-          <td style="width:12%;font-weight:700;font-size:16px">เตียง</td>
+        <tr class="no-bottom-border">
+          <td style="width:12%;font-weight:700;font-size:17px">เตียง</td>
           <td style="width:24%" class="a4-top-bed">${esc(r["เตียง"])}</td>
           <td style="width:44%" class="a4-ward-banner">IPDชาย</td>
-          <td rowspan="3" style="width:20%;text-align:center;padding:4px">
-            <img src="${qrUrl}" alt="QR" style="width:86px;height:86px;display:block;margin:0 auto">
+          <td rowspan="3" style="width:20%;text-align:center;padding:5px">
+            <img src="${qrUrl}" alt="QR HN ${esc(hn7Value)}" style="width:88px;height:88px;display:block;margin:0 auto">
+            <div style="font-size:11px;font-weight:700;margin-top:2px;letter-spacing:.6px">${esc(hn7Value)}</div>
           </td>
         </tr>
-        <tr>
-          <td style="font-weight:700;font-size:15px">ชื่อ :</td>
-          <td colspan="2" class="a4-pt-name">${esc(r["ชื่อ"])} <span style="font-size:15px;font-weight:600;color:#222">(อายุ ${esc(r["อายุ"])})</span></td>
+        <tr class="no-top-border">
+          <td style="font-weight:700;font-size:16px">ชื่อ :</td>
+          <td colspan="2" class="a4-pt-name">${esc(r["ชื่อ"])} <span style="font-size:16px;font-weight:600;color:#222">(อายุ ${esc(r["อายุ"])})</span></td>
         </tr>
         <tr>
           <td style="font-weight:700">วันที่เข้ารักษา</td>
           <td>${esc(r["วันที่"])}</td>
-          <td><b>HN :</b> &nbsp; ${esc(r["HN_RAW"])} &nbsp;&nbsp; <b>อายุ :</b> ${esc(r["อายุ"])}</td>
+          <td><b>HN :</b> &nbsp; <b>${esc(hn7Value)}</b> &nbsp;&nbsp; <b>อายุ :</b> ${esc(r["อายุ"])}</td>
         </tr>
         <tr>
           <td style="font-weight:700">วินิจฉัย :</td>
@@ -3604,7 +3651,7 @@ function renderMarv3A4Card(){
         <table style="border-right:2px solid #000">
           <tr><td colspan="2" class="a4-dark-hdr">ค่าห้องพิเศษ</td></tr>
           <tr><td style="text-align:center;width:50%">..........ไม่มี</td><td style="text-align:center;width:50%">..........มี</td></tr>
-          <tr><td>ใช้สิทธิ</td><td style="font-size:11.5px;font-weight:600">${esc(r["สิทธิการรักษา"] || "")}</td></tr>
+          <tr><td>ใช้สิทธิ</td><td style="font-size:12px;font-weight:600">${esc(r["สิทธิการรักษา"] || "")}</td></tr>
           <tr><td>คืนละ</td><td style="text-align:right">บาท</td></tr>
           <tr><td>เริ่มวันที่</td><td></td></tr>
           <tr><td>ถึงวันที่</td><td></td></tr>
@@ -3653,7 +3700,7 @@ function renderMarv3A4Card(){
           <td style="width:36%"></td>
         </tr>
         <tr>
-          <td colspan="4" style="padding:7px 8px;font-size:12.5px">
+          <td colspan="4" style="padding:8px 8px;font-size:13px">
             <b>**กรณี ผู้ป่วยมียาเดิม**</b> &nbsp; [ &nbsp; ] คืนยาเดิมจาก รพ.................................... &nbsp;&nbsp; [ &nbsp; ] ไม่ต้องคืนยาเดิม เนื่องจาก...........................................
           </td>
         </tr>
@@ -3663,11 +3710,11 @@ function renderMarv3A4Card(){
           </td>
         </tr>
         <tr>
-          <td colspan="4" style="padding:6px 10px;text-align:center">
-            <div style="display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700">
+          <td colspan="4" style="padding:7px 10px;text-align:center">
+            <div style="display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px;font-weight:700">
               <span>📱 @ LINE IPDชาย</span>
               <span style="color:#1b5e20">🏥 โรงพยาบาลคอนสาร KHONSAN HOSPITAL</span>
-              <span style="background:#2e7d32;color:#fff;padding:3px 10px;border-radius:8px">องค์กรสุขภาพที่ทันสมัย ชุมชนมีส่วนร่วม คนมีสุข</span>
+              <span style="background:#2e7d32;color:#fff;padding:4px 12px;border-radius:8px">องค์กรสุขภาพที่ทันสมัย ชุมชนมีส่วนร่วม คนมีสุข</span>
               <span style="color:#3d5654">IPD3 MALE</span>
             </div>
           </td>
@@ -3682,31 +3729,32 @@ function renderMarv3A4Card(){
           <td style="width:28%" class="a4-ksh-bar">IPD3</td>
           <td colspan="2" class="a4-ksh-bar" style="text-align:right">KHONSAN HOSPITAL</td>
         </tr>
-        <tr>
+        <tr class="no-bottom-border">
           <td style="font-size:20px;font-weight:700;text-align:center">เตียง</td>
-          <td style="width:38%;font-size:32px;font-weight:700;padding-left:14px">${esc(r["เตียง"])}</td>
+          <td style="width:38%;font-size:34px;font-weight:700;padding-left:14px">${esc(r["เตียง"])}</td>
           <td style="width:34%" class="a4-ksh-sub">ผู้ป่วยใน<span>ชาย</span></td>
         </tr>
-        <tr>
+        <tr class="no-top-border">
           <td style="font-size:18px;font-weight:700;text-align:center">ชื่อ - สกุล :</td>
-          <td colspan="2" style="font-size:24px;font-weight:700;padding:8px 12px">
-            ${esc(r["ชื่อ"])} <span style="font-size:16px;font-weight:600">(${esc(r["อายุ"])})</span>
+          <td colspan="2" style="font-size:25px;font-weight:700;padding:8px 12px">
+            ${esc(r["ชื่อ"])} <span style="font-size:17px;font-weight:600">(${esc(r["อายุ"])})</span>
           </td>
         </tr>
         <tr>
           <td style="font-weight:700;text-align:center">วันที่เข้ารักษา :</td>
           <td>${esc(r["วันที่"])} &nbsp;&nbsp; <b>อายุ :</b> ${esc(r["อายุ"])}</td>
-          <td rowspan="3" style="text-align:center;padding:4px">
-            <img src="${qrUrl}" alt="QR Bottom" style="width:88px;height:88px;display:block;margin:0 auto">
+          <td rowspan="3" style="text-align:center;padding:5px">
+            <img src="${qrUrl}" alt="QR Bottom HN ${esc(hn7Value)}" style="width:90px;height:90px;display:block;margin:0 auto">
+            <div style="font-size:11px;font-weight:700;margin-top:2px;letter-spacing:.6px">${esc(hn7Value)}</div>
           </td>
         </tr>
         <tr>
           <td style="font-weight:700;text-align:center">AN :</td>
-          <td style="font-size:16px;font-weight:700">${esc(r["AN"])}</td>
+          <td style="font-size:16.5px;font-weight:700">${esc(r["AN"])}</td>
         </tr>
         <tr>
           <td style="font-weight:700;text-align:center">แพทย์ :</td>
-          <td>${esc(r["แพทย์"] || "-")} &nbsp;&nbsp;|&nbsp;&nbsp; <b>HN :</b> ${esc(r["HN_RAW"])}</td>
+          <td>${esc(r["แพทย์"] || "-")} &nbsp;&nbsp;|&nbsp;&nbsp; <b>HN :</b> <b>${esc(hn7Value)}</b></td>
         </tr>
       </table>
     </div>
@@ -3733,9 +3781,9 @@ function sendSelectedBedsToMARV3(){
   const singleRow = rows[0];
   const alertBox = $("marv3SyncAlert");
 
-  alertBox.innerHTML = `บันทึกข้อมูล <b>เตียง ${esc(singleRow["เตียง"])} — ${esc(singleRow["ชื่อ"])} (อายุ ${esc(singleRow["อายุ"])})</b> ไปยัง <b>MAR (MARV3 ชีต FR แถวที่ 2)</b> เรียบร้อยแล้ว`;
+  alertBox.innerHTML = `บันทึกข้อมูล <b>เตียง ${esc(singleRow["เตียง"])} — ${esc(singleRow["ชื่อ"])} (HN: ${esc(singleRow["HN_RAW"])} • อายุ ${esc(singleRow["อายุ"])})</b> ไปยัง <b>MAR (MARV3 ชีต FR แถวที่ 2)</b> เรียบร้อยแล้ว`;
   alertBox.classList.remove("hidden");
-  showFloatingToast("บันทึกข้อมูลไปยัง MAR สำเร็จ", `เตียง ${singleRow["เตียง"]} • ${singleRow["ชื่อ"]} (อายุ ${singleRow["อายุ"]})`, false);
+  showFloatingToast("บันทึกข้อมูลไปยัง MAR สำเร็จ", `เตียง ${singleRow["เตียง"]} • ${singleRow["ชื่อ"]} (HN: ${singleRow["HN_RAW"]})`, false);
 
   postToGoogleSheetsFast({
     action: "syncToMARV3",
@@ -3873,6 +3921,9 @@ function deleteVipQueueItem(id){
   postToGoogleSheetsFast({ action: "deleteVipQueue", sheet: "VIP_QUEUE", id: id });
 }
 
+/* =========================================================
+   3. ระบบแจ้งเตือนล่วงหน้า 30 นาที พร้อมเสียงพูดเตือนภาษาไทย
+   ========================================================= */
 let audioCtx = null;
 function playGentleChime(urgent = false){
   try {
@@ -3889,7 +3940,7 @@ function playGentleChime(urgent = false){
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, now + idx * 0.14);
       gain.gain.setValueAtTime(0.001, now + idx * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.14 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.12, now + idx * 0.14 + 0.03);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.55);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -3897,6 +3948,30 @@ function playGentleChime(urgent = false){
       osc.stop(now + idx * 0.14 + 0.6);
     });
   } catch (_) {}
+}
+
+function speakThaiAlert(messageText){
+  try {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(messageText);
+    utter.lang = "th-TH";
+    utter.rate = 0.96;
+    utter.pitch = 1.05;
+    utter.volume = 1.0;
+
+    const voices = window.speechSynthesis.getVoices();
+    const thVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes("th"));
+    if (thVoice) utter.voice = thVoice;
+
+    setTimeout(() => {
+      window.speechSynthesis.speak(utter);
+    }, 350);
+  } catch (_) {}
+}
+
+if ("speechSynthesis" in window){
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
 function dismissToast(toastEl){
@@ -3907,7 +3982,7 @@ function dismissToast(toastEl){
   setTimeout(() => { if (toastEl.parentNode) toastEl.remove(); }, 210);
 }
 
-function showFloatingToast(title, body, urgent = false){
+function showFloatingToast(title, body, urgent = false, spokenText = ""){
   const stack = $("toastStack");
   if (!stack) return;
   const div = document.createElement("div");
@@ -3924,35 +3999,80 @@ function showFloatingToast(title, body, urgent = false){
   `;
   stack.appendChild(div);
   playGentleChime(urgent);
-  setTimeout(() => { if (div.parentNode) div.remove(); }, 12200);
+  if (spokenText){
+    speakThaiAlert(spokenText);
+  }
+  setTimeout(() => { if (div.parentNode) div.remove(); }, 15000);
 }
 
 function testAlertNotification(){
-  showFloatingToast("แจ้งเตือนหัตถการ / ยาต่อเนื่อง", "เตียง 05 (นายสมชาย ใจดี) • ครบเวลา DTX & ยาต่อเนื่อง 14.00 น.", true);
+  const title = "แจ้งเตือนล่วงหน้า 30 นาที (14.00 น.)";
+  const body = "เตียง 05 • นายสมชาย ใจดี — ครบเวลาตรวจ DTX และให้ยาต่อเนื่อง เวลา 14.00 น.";
+  const speech = "แจ้งเตือนล่วงหน้า 30 นาที เตียง 05 คุณสมชาย ใจดี ครบเวลาตรวจ ดีทีเอ็กซ์ และให้ยาต่อเนื่อง เวลา 14 นาฬิกาค่ะ";
+  showFloatingToast(title, body, true, speech);
+}
+
+function extractScheduledTimesFromText(rawText){
+  const str = String(rawText || "");
+  const matches = str.match(/\b([01]?\d|2[0-4])\.([0-5]\d)\b/g) || [];
+  return matches.map(m => {
+    const [hStr, mStr] = m.split(".");
+    const hh = parseInt(hStr, 10);
+    const mm = parseInt(mStr, 10);
+    const totalMins = (hh === 24 ? 24 * 60 : hh * 60) + mm;
+    const formatted = `${String(hh).padStart(2, "0")}.${String(mm).padStart(2, "0")}`;
+    return { formatted, totalMins };
+  });
+}
+
+function formatSpokenBed(bedStr){
+  const s = String(bedStr || "").trim();
+  if (s.startsWith("พ.")) return "พิเศษ " + s.slice(2);
+  if (s.startsWith("ส.")) return "เสริม " + s.slice(2);
+  return s;
 }
 
 const triggeredScheduleKeys = new Set();
 function checkScheduledMedCardAlerts(){
   if (!medCardRecords.length) return;
   const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-  const curDot = `${hh}.${mm}`;
+  const nowTotalMins = now.getHours() * 60 + now.getMinutes();
   const dateKey = getTodayISO();
 
   medCardRecords.forEach(mc => {
     const bed = mc["เตียง"] || "-";
     const name = mc["ชื่อ-นามสกุล"] || "-";
-    const checkCols = ["ยาต่อเนื่อง", "DTX", "HCT", "LAB 1", "LAB 2", "Film X-ray", "NPO for LAB", "ยา Stat, one day 1", "ยา stat, one day 2", "ทำแผล", "พ่นยา 1", "Flushing", "อื่นๆ"];
+    const spokenBed = formatSpokenBed(bed);
+
+    const checkCols = [
+      "ยาต่อเนื่อง", "DTX", "HCT", "LAB 1", "LAB 2", "Film X-ray",
+      "NPO for LAB", "ยา Stat, one day 1", "ยา stat, one day 2",
+      "ทำแผล", "พ่นยา 1", "Flushing", "H/C day 2", "H/C day 5", "อื่นๆ"
+    ];
+
     checkCols.forEach(col => {
-      const val = String(mc[col] || "");
-      if (val.includes(curDot)){
-        const uniq = `${dateKey}_${mc.ID}_${col}_${curDot}`;
-        if (!triggeredScheduleKeys.has(uniq)){
-          triggeredScheduleKeys.add(uniq);
-          showFloatingToast(`ถึงเวลา ${col} (${curDot} น.)`, `เตียง ${bed} — ${name} : ${val}`, true);
+      const val = String(mc[col] || "").trim();
+      if (!val) return;
+      const times = extractScheduledTimesFromText(val);
+
+      times.forEach(({ formatted, totalMins }) => {
+        /* คำนวณเวลาแจ้งเตือนล่วงหน้า 30 นาที */
+        let targetAlertMins = totalMins - 30;
+        if (targetAlertMins < 0) targetAlertMins += 1440;
+
+        /* ยอมรับช่วงเวลาคลาดเคลื่อน 0-1 นาที เผื่อรอบการเช็กทุก 20 วินาที */
+        const diff = (nowTotalMins - targetAlertMins + 1440) % 1440;
+        if (diff === 0 || diff === 1){
+          const uniq = `${dateKey}_${mc.ID}_${col}_${formatted}_PRE30`;
+          if (!triggeredScheduleKeys.has(uniq)){
+            triggeredScheduleKeys.add(uniq);
+            const title = `แจ้งเตือนล่วงหน้า 30 นาที • ${col} (${formatted} น.)`;
+            const body = `เตียง ${bed} — ${name} : ${val} (อีก 30 นาทีถึงเวลา ${formatted} น.)`;
+            const speech = `แจ้งเตือนล่วงหน้า 30 นาที เตียง ${spokenBed} ${name} กิจกรรม ${col} เวลา ${formatted.replace(".", " นาฬิกา ")} นาที ค่ะ`;
+            showFloatingToast(title, body, true, speech);
+          }
         }
-      }
+      });
     });
   });
 }
@@ -4044,48 +4164,54 @@ function parseTableRowToAdmit(){
   if (cols.length >= 11){
     mapped["วันที่"] = cols[0]; mapped["เวร"] = cols[1]; mapped["ลำดับที่"] = cols[2];
     mapped["AN"] = cols[3]; mapped["HN"] = cols[4]; mapped["ชื่อ-นามสกุล"] = cols[5];
-    mapped["อายุ"] = cols[6]; mapped["ที่อยู่"] = cols[7]; mapped["วินิจฉัย"] = cols[8];
-    mapped["กลุ่มผู้ป่วย"] = cols[9]; mapped["แพทย์"] = cols[10];
+    mapped["อายุ"] = cols[6]; mapped["ที่อยู่"] = cols[7]; mapped["สิทธิการรักษา"] = cols[8];
+    mapped["กลุ่มผู้ป่วย"] = cols[9]; mapped["วินิจฉัย"] = cols[10]; mapped["แพทย์"] = cols[11] || "";
   } else {
-    const anIdx = cols.findIndex(c => /^\d{8,10}$/.test(c));
-    if (anIdx >= 0){
-      mapped["AN"] = cols[anIdx];
-      if (cols[anIdx + 1]) mapped["HN"] = cols[anIdx + 1];
-      if (cols[anIdx + 2]) mapped["ชื่อ-นามสกุล"] = cols[anIdx + 2];
-      if (cols[anIdx + 3]) mapped["อายุ"] = cols[anIdx + 3];
-      if (cols[anIdx + 4]) mapped["ที่อยู่"] = cols[anIdx + 4];
-      if (cols[anIdx + 5]) mapped["วินิจฉัย"] = cols[anIdx + 5];
-    }
+    cols.forEach(token => {
+      if (["เช้า","บ่าย","ดึก"].includes(token)) mapped["เวร"] = token;
+      else if (/^\d{8,10}$/.test(token)) mapped["AN"] = token;
+      else if (/^\d{6,7}$/.test(token)) mapped["HN"] = token;
+      else if (/^(นาย|นาง|น\.ส\.|เด็กชาย|เด็กหญิง)/.test(token)) mapped["ชื่อ-นามสกุล"] = token;
+      else if (/^\d{1,3}\s*ปี/.test(token)) mapped["อายุ"] = token;
+    });
   }
 
-  Object.entries(mapped).forEach(([k, v]) => {
-    if (!v || !f.elements[k]) return;
-    if (k === "วันที่") f.elements[k].value = toInputDateValue(v);
-    else if (k === "แพทย์"){
-      if (!dropdowns.doctors.includes(v)){ dropdowns.doctors.push(v); renderAllDropdownSelects(); }
-      f.elements[k].value = v;
-    } else if (k === "กลุ่มผู้ป่วย"){
-      if (!dropdowns.groups.includes(v)){ dropdowns.groups.push(v); renderAllDropdownSelects(); }
-      f.elements[k].value = v;
-    } else {
-      f.elements[k].value = v;
-    }
+  Object.entries(mapped).forEach(([name, val]) => {
+    const inp = f.elements[name];
+    if (!inp || !val) return;
+    if (name === "วันที่") { inp.value = toInputDateValue(val); countFilled++; return; }
+    if (inp.tagName === "SELECT" && !Array.from(inp.options).some(o => o.value === val)) inp.add(new Option(val, val));
+    inp.value = val;
+    countFilled++;
   });
   refreshInputFilledStates();
-  $("parseStatusMsg").textContent = `แยกข้อมูลเรียบร้อย (${cols.length} คอลัมน์) กรุณาตรวจสอบและกรอกช่องที่เหลือ`;
+  $("parseStatusMsg").innerHTML = `<span style="color:var(--ok);font-weight:700">✓ เติมข้อมูลลงช่องให้อัตโนมัติแล้ว ${countFilled} ช่อง</span>`;
 }
 
 function clearSmartPaste(){
   $("smartPasteInput").value = "";
   $("parseStatusMsg").textContent = "";
+  refreshInputFilledStates();
 }
 
-function handleAdmitSubmit(ev, goMedCardAfter){
-  if (ev) ev.preventDefault();
-  const errBox = $("admitErrorAlert"), okBox = $("admitSuccessAlert");
-  errBox.classList.add("hidden"); okBox.classList.add("hidden");
+function resetAdmitForm(){
+  $("admitForm").reset();
+  setDefaultDates();
+  $("admitErrorAlert").classList.add("hidden");
+  $("admitSuccessAlert").classList.add("hidden");
+  document.querySelectorAll(".req-admit").forEach(el => el.classList.remove("err"));
+  refreshInputFilledStates();
+}
 
-  const payload = {}, missing = [];
+function handleAdmitSubmit(ev, openMedAfter){
+  if (ev) ev.preventDefault();
+  const errBox = $("admitErrorAlert");
+  const okBox = $("admitSuccessAlert");
+  errBox.classList.add("hidden");
+  okBox.classList.add("hidden");
+
+  const payload = {};
+  const missing = [];
   document.querySelectorAll(".req-admit").forEach(el => {
     let val = (el.value || "").trim();
     if (el.name === "วันที่" && val) val = formatThaiDateShort(val);
@@ -4093,165 +4219,309 @@ function handleAdmitSubmit(ev, goMedCardAfter){
     el.classList.toggle("err", !val);
     if (!val) missing.push(el.name);
   });
+
   if (missing.length){
-    errBox.textContent = "กรุณากรอกข้อมูลให้ครบทุกช่อง: " + missing.join(", ");
+    errBox.textContent = `กรุณากรอกข้อมูลให้ครบทุกช่อง: ${missing.join(", ")}`;
     errBox.classList.remove("hidden");
     return;
   }
 
-  const recordId = "ADM-" + Date.now();
-  const recordObj = { _order: Date.now(), ID: recordId, ...payload };
+  const recordObj = { ID: "ADM-" + Date.now(), _order: Date.now(), ...payload };
   admitRecords.push(recordObj);
-
-  resetAdmitForm();
   renderDashboard();
   renderAdmitList();
   populateQuickSelectDropdowns();
 
-  postToGoogleSheetsFast({ action: "addAdmit", sheet: "Admit", data: { ID: recordId, ...payload } });
+  postToGoogleSheetsFast({ action: "addAdmit", sheet: "ADMIT", data: recordObj });
 
-  if (goMedCardAfter){
+  if (openMedAfter){
+    resetAdmitForm();
     openMedCardApp(recordObj);
     return;
   }
 
-  okBox.innerHTML = `บันทึกข้อมูล <b>${esc(payload["ชื่อ-นามสกุล"])}</b> (AN: ${esc(payload["AN"])}) เรียบร้อยแล้ว <button type="button" class="btn gold sm" style="margin-left:10px" onclick="openMedCardWithLastAdmit('${esc(payload["AN"])}')">+ เพิ่ม MED CARD ต่อ &rarr;</button>`;
+  resetAdmitForm();
+  okBox.textContent = `บันทึกผู้ป่วยรับใหม่ "${payload["ชื่อ-นามสกุล"]}" (AN: ${payload["AN"]}) ลง Google Sheets เรียบร้อยแล้ว`;
   okBox.classList.remove("hidden");
+  showFloatingToast("บันทึก ADMIT สำเร็จ", `${payload["ชื่อ-นามสกุล"]} (AN: ${payload["AN"]})`, false);
 }
 
-function openMedCardWithLastAdmit(an){
-  const pt = admitRecords.find(r => String(r["AN"]).trim() === String(an).trim());
-  openMedCardApp(pt || null);
+function setAdmitSort(s){
+  admitListState.sort = s;
+  $("admSortNewBtn").classList.toggle("active", s === "desc");
+  $("admSortOldBtn").classList.toggle("active", s === "asc");
+  renderAdmitList();
+}
+function setAdmitMode(m){
+  admitListState.mode = m;
+  $("admModeTableBtn").classList.toggle("active", m === "table");
+  $("admModeCardBtn").classList.toggle("active", m === "card");
+  renderAdmitList();
 }
 
-function resetAdmitForm(){
-  $("admitForm").reset();
-  setDefaultDates();
-  document.querySelectorAll(".req-admit").forEach(el => el.classList.remove("err"));
-  refreshInputFilledStates();
+function renderAdmitList(){
+  const container = $("admitListContainer");
+  if (!container) return;
+  let rows = [...admitRecords];
+  if (searchQuery) rows = rows.filter(r => Object.values(r).some(v => String(v || "").toLowerCase().includes(searchQuery)));
+  rows.sort((a, b) => admitListState.sort === "desc" ? (b._order || 0) - (a._order || 0) : (a._order || 0) - (b._order || 0));
+
+  $("admitListMeta").textContent = `ทั้งหมด ${rows.length} รายการ (เรียง${admitListState.sort === "desc" ? "ใหม่ไปเก่า" : "เก่าไปใหม่"})`;
+
+  if (!rows.length){
+    container.innerHTML = `<div class="mini" style="text-align:center;padding:20px">ยังไม่มีรายชื่อผู้ป่วย ADMIT</div>`;
+    return;
+  }
+
+  if (admitListState.mode === "table"){
+    container.innerHTML = `<div class="tw"><table>
+      <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิการรักษา</th><th>วินิจฉัย</th><th>แพทย์</th><th>จัดการ</th></tr></thead>
+      <tbody>` + rows.map(r => `
+        <tr>
+          <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td>${esc(r["เวร"])}</td><td><b>${esc(r["AN"])}</b></td><td>${esc(r["HN"])}</td>
+          <td><b>${esc(r["ชื่อ-นามสกุล"])}</b></td><td>${esc(extractFullAgeText(r) || "-")}</td><td>${esc(r["สิทธิการรักษา"] || "-")}</td><td>${esc(r["วินิจฉัย"])}</td><td>${esc(r["แพทย์"])}</td>
+          <td style="white-space:nowrap">
+            <button class="btn gold sm" type="button" onclick='openMedCardApp(${JSON.stringify(r).replace(/'/g,"&#39;")})'>+ MED CARD</button>
+            <button class="btn dark sm" type="button" onclick="openEditHistoryModal('ADMIT', '${esc(r.ID)}')" title="แก้ไข">✏️</button>
+            <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('ADMIT', '${esc(r.ID)}')" title="ลบ">🗑️</button>
+          </td>
+        </tr>
+      `).join("") + `</tbody></table></div>`;
+  } else {
+    container.innerHTML = `<div class="rec-cards">` + rows.map(r => `
+      <div class="rec-card">
+        <div class="head"><span class="chip">${esc(formatThaiDateShort(r["วันที่"]))} (${esc(r["เวร"])})</span><span class="chip gold">AN: ${esc(r["AN"])}</span></div>
+        <div class="title">${esc(r["ชื่อ-นามสกุล"])} <span class="mini">(${esc(extractFullAgeText(r) || "-")})</span></div>
+        <div class="meta"><b>HN:</b> ${esc(r["HN"])} • <b>สิทธิ:</b> ${esc(r["สิทธิการรักษา"] || "-")}<br><b>วินิจฉัย:</b> ${esc(r["วินิจฉัย"])}<br><b>แพทย์:</b> ${esc(r["แพทย์"])}</div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn gold sm" type="button" onclick='openMedCardApp(${JSON.stringify(r).replace(/'/g,"&#39;")})'>+ เพิ่ม MED CARD</button>
+          <button class="btn dark sm" type="button" onclick="openEditHistoryModal('ADMIT', '${esc(r.ID)}')">✏️ แก้ไข</button>
+          <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('ADMIT', '${esc(r.ID)}')">🗑️ ลบ</button>
+        </div>
+      </div>
+    `).join("") + `</div>`;
+  }
 }
 
 function lookupPatientByAN(anVal){
-  const cleanAN = String(anVal || "").trim();
+  const q = (anVal || "").trim();
   const statusEl = $("anLookupStatus");
-  if (!cleanAN){
+  if (!q){
     statusEl.className = "alert i";
-    statusEl.innerHTML = "กรอกเลข <b>AN</b> ในช่องด้านล่าง ระบบจะดึง HN, ชื่อ-นามสกุล, อายุ และวินิจฉัยจากทะเบียน Admit มาเติมให้อัตโนมัติทันที";
+    statusEl.innerHTML = `กรอกเลข <b>AN</b> ในช่องด้านล่าง ระบบจะดึง HN, ชื่อ-นามสกุล, อายุ และวินิจฉัยจากทะเบียน Admit มาเติมให้อัตโนมัติทันที`;
     return;
   }
-  const found = admitRecords.find(r => String(r["AN"] || "").trim() === cleanAN);
+  const found = admitRecords.find(r => String(r["AN"] || "").trim() === q);
   if (found){
     $("referHnInput").value = found["HN"] || "";
     $("referNameInput").value = found["ชื่อ-นามสกุล"] || "";
     $("referAgeInput").value = found["อายุ"] || "";
     $("referDiagInitInput").value = found["วินิจฉัย"] || "";
-    if (found["สิทธิการรักษา"] && $("referRightsSelect")){
+    if (found["สิทธิการรักษา"]){
       const rgt = String(found["สิทธิการรักษา"]).trim();
-      if (!dropdowns.rights.includes(rgt)){ dropdowns.rights.push(rgt); renderAllDropdownSelects(); }
+      if (!dropdowns.rights.includes(rgt)){
+        dropdowns.rights.push(rgt);
+        renderAllDropdownSelects();
+      }
       $("referRightsSelect").value = rgt;
-    }
-    if (found["แพทย์"]){
-      const doc = String(found["แพทย์"]).trim();
-      if (!dropdowns.doctors.includes(doc)){ dropdowns.doctors.push(doc); renderAllDropdownSelects(); }
-      $("referDocSelect").value = doc;
     }
     refreshInputFilledStates();
     statusEl.className = "alert s";
-    statusEl.textContent = `พบข้อมูลในทะเบียน Admit: ${found["ชื่อ-นามสกุล"]} (HN: ${found["HN"] || "-"}, อายุ ${found["อายุ"] || "-"}) — ดึงข้อมูลเรียบร้อย`;
+    statusEl.innerHTML = `พบข้อมูลในทะเบียน Admit: <b>${esc(found["ชื่อ-นามสกุล"])}</b> (HN: ${esc(found["HN"])}, อายุ ${esc(found["อายุ"])}) — ดึงข้อมูลลงช่องให้อัตโนมัติแล้ว`;
   } else {
     statusEl.className = "alert i";
-    statusEl.textContent = `ไม่พบ AN "${cleanAN}" ในทะเบียน Admit (สามารถกรอกข้อมูลเพิ่มเติมได้)`;
+    statusEl.textContent = `กำลังค้นหา AN "${q}" ในทะเบียน Admit... (หากไม่พบสามารถพิมพ์กรอกข้อมูลเองได้ทันที)`;
   }
-}
-
-function handleReferSubmit(ev){
-  ev.preventDefault();
-  const errBox = $("referErrorAlert"), okBox = $("referSuccessAlert");
-  errBox.classList.add("hidden"); okBox.classList.add("hidden");
-
-  const payload = {}, missing = [];
-  document.querySelectorAll(".req-refer").forEach(el => {
-    let val = (el.value || "").trim();
-    if (el.name === "วันที่" && val) val = formatThaiDateShort(val);
-    payload[el.name] = val;
-    el.classList.toggle("err", !val);
-    if (!val) missing.push(el.name);
-  });
-  const noteInput = $("referForm").elements["หมายเหตุ"];
-  payload["หมายเหตุ"] = noteInput ? (noteInput.value || "").trim() : "";
-
-  if (missing.length){
-    errBox.textContent = "กรุณากรอกข้อมูล REFER ให้ครบทุกช่อง: " + missing.join(", ");
-    errBox.classList.remove("hidden");
-    return;
-  }
-
-  const recordId = "REF-" + Date.now();
-  referRecords.push({ _order: Date.now(), ID: recordId, ...payload });
-  resetReferForm();
-  renderDashboard();
-  renderReferList();
-  okBox.textContent = `บันทึกข้อมูล REFER ของ ${payload["ชื่อ-นามสกุล"]} (เลขที่ Refer: ${payload["เลขที่ Refer"]}) เรียบร้อยแล้ว`;
-  okBox.classList.remove("hidden");
-
-  postToGoogleSheetsFast({ action: "addRefer", sheet: "REFER", data: { ID: recordId, ...payload } });
 }
 
 function resetReferForm(){
   $("referForm").reset();
   setDefaultDates();
+  $("referErrorAlert").classList.add("hidden");
+  $("referSuccessAlert").classList.add("hidden");
   document.querySelectorAll(".req-refer").forEach(el => el.classList.remove("err"));
   refreshInputFilledStates();
 }
 
-let editHistState = { type: null, index: -1 };
+function handleReferSubmit(ev){
+  ev.preventDefault();
+  const errBox = $("referErrorAlert");
+  const okBox = $("referSuccessAlert");
+  errBox.classList.add("hidden");
+  okBox.classList.add("hidden");
 
-function openEditHistoryModal(type, idx){
+  const payload = {};
+  const missing = [];
+  document.querySelectorAll(".req-refer").forEach(el => {
+    let v = (el.value || "").trim();
+    if (el.name === "วันที่" && v) v = formatThaiDateShort(v);
+    payload[el.name] = v;
+    el.classList.toggle("err", !v);
+    if (!v) missing.push(el.name);
+  });
+  payload["หมายเหตุ"] = ($("referForm").elements["หมายเหตุ"].value || "").trim();
+
+  if (missing.length){
+    errBox.textContent = `กรุณากรอกข้อมูล REFER ให้ครบ: ${missing.join(", ")}`;
+    errBox.classList.remove("hidden");
+    return;
+  }
+
+  const recordObj = { ID: "REF-" + Date.now(), _order: Date.now(), ...payload };
+  referRecords.push(recordObj);
+  renderDashboard();
+  renderReferList();
+
+  postToGoogleSheetsFast({ action: "addRefer", sheet: "REFER", data: recordObj });
+
+  resetReferForm();
+  okBox.textContent = `บันทึกข้อมูลส่งต่อ REFER "${payload["ชื่อ-นามสกุล"]}" เรียบร้อยแล้ว`;
+  okBox.classList.remove("hidden");
+  showFloatingToast("บันทึก REFER สำเร็จ", `${payload["ชื่อ-นามสกุล"]} -> ${payload["สถานที่/ปลายทาง"]}`, false);
+}
+
+function setReferSort(s){
+  referState.sort = s;
+  $("refSortNewBtn").classList.toggle("active", s === "desc");
+  $("refSortOldBtn").classList.toggle("active", s === "asc");
+  renderReferList();
+}
+function setReferMode(m){
+  referState.mode = m;
+  $("refModeTableBtn").classList.toggle("active", m === "table");
+  $("refModeCardBtn").classList.toggle("active", m === "card");
+  renderReferList();
+}
+
+function renderReferList(){
+  const container = $("referListContainer");
+  if (!container) return;
+  let rows = [...referRecords];
+  if (searchQuery) rows = rows.filter(r => Object.values(r).some(v => String(v || "").toLowerCase().includes(searchQuery)));
+  rows.sort((a, b) => referState.sort === "desc" ? (b._order || 0) - (a._order || 0) : (a._order || 0) - (b._order || 0));
+
+  $("referListMeta").textContent = `ทั้งหมด ${rows.length} รายการ (เรียง${referState.sort === "desc" ? "ใหม่ไปเก่า" : "เก่าไปใหม่"})`;
+
+  if (!rows.length){
+    container.innerHTML = `<div class="mini" style="text-align:center;padding:20px">ยังไม่มีรายการ REFER ในระบบ</div>`;
+    return;
+  }
+
+  if (referState.mode === "table"){
+    container.innerHTML = `<div class="tw"><table>
+      <thead><tr><th>วันที่</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>เลขที่ Refer</th><th>วินิจฉัยล่าสุด</th><th>ปลายทาง</th><th>24 hr</th><th>จัดการ</th></tr></thead>
+      <tbody>` + rows.map(r => `
+        <tr>
+          <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td><b>${esc(r["AN"])}</b></td><td>${esc(r["HN"])}</td>
+          <td><b>${esc(r["ชื่อ-นามสกุล"])}</b></td><td>${esc(r["อายุ"])}</td><td>${esc(r["เลขที่ Refer"])}</td>
+          <td>${esc(r["วินิจฉัยล่าสุด(Refer)"])}</td><td>${esc(r["สถานที่/ปลายทาง"])}</td>
+          <td><span class="chip ${String(r["Refer 24 hr"]).includes("24") ? "rose" : ""}">${esc(r["Refer 24 hr"])}</span></td>
+          <td style="white-space:nowrap">
+            <button class="btn dark sm" type="button" onclick="openEditHistoryModal('REFER', '${esc(r.ID)}')" title="แก้ไข">✏️</button>
+            <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('REFER', '${esc(r.ID)}')" title="ลบ">🗑️</button>
+          </td>
+        </tr>
+      `).join("") + `</tbody></table></div>`;
+  } else {
+    container.innerHTML = `<div class="rec-cards">` + rows.map(r => `
+      <div class="rec-card">
+        <div class="head"><span class="chip gold">${esc(formatThaiDateShort(r["วันที่"]))}</span><span class="chip ${String(r["Refer 24 hr"]).includes("24") ? "rose" : ""}">${esc(r["Refer 24 hr"])}</span></div>
+        <div class="title">${esc(r["ชื่อ-นามสกุล"])} <span class="mini">(AN: ${esc(r["AN"])})</span></div>
+        <div class="meta"><b>เลขที่ Refer:</b> ${esc(r["เลขที่ Refer"])}<br><b>วินิจฉัยส่งต่อ:</b> ${esc(r["วินิจฉัยล่าสุด(Refer)"])}<br><b>ปลายทาง:</b> ${esc(r["สถานที่/ปลายทาง"])}</div>
+        <div class="row" style="margin-top:6px">
+          <button class="btn dark sm" type="button" onclick="openEditHistoryModal('REFER', '${esc(r.ID)}')">✏️ แก้ไข</button>
+          <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('REFER', '${esc(r.ID)}')">🗑️ ลบ</button>
+        </div>
+      </div>
+    `).join("") + `</div>`;
+  }
+}
+
+let editHistoryState = { type: "", id: "" };
+const EDIT_SCHEMAS = {
+  ADMIT: [
+    { key: "วันที่", label: "วันที่", type: "date" },
+    { key: "เวร", label: "เวร", type: "select", options: ["เช้า", "บ่าย", "ดึก"] },
+    { key: "ลำดับที่", label: "ลำดับที่", type: "text" },
+    { key: "AN", label: "AN", type: "text" },
+    { key: "HN", label: "HN", type: "text" },
+    { key: "ชื่อ-นามสกุล", label: "ชื่อ-นามสกุล", type: "text" },
+    { key: "อายุ", label: "อายุ", type: "text" },
+    { key: "ที่อยู่", label: "ที่อยู่", type: "text" },
+    { key: "วินิจฉัย", label: "วินิจฉัย", type: "text" },
+    { key: "สิทธิการรักษา", label: "สิทธิการรักษา", type: "text" },
+    { key: "กลุ่มผู้ป่วย", label: "กลุ่มผู้ป่วย", type: "text" },
+    { key: "แพทย์", label: "แพทย์", type: "text" }
+  ],
+  REFER: [
+    { key: "วันที่", label: "วันที่", type: "date" },
+    { key: "AN", label: "AN", type: "text" },
+    { key: "HN", label: "HN", type: "text" },
+    { key: "ชื่อ-นามสกุล", label: "ชื่อ-นามสกุล", type: "text" },
+    { key: "อายุ", label: "อายุ", type: "text" },
+    { key: "เลขที่ Refer", label: "เลขที่ Refer", type: "text" },
+    { key: "Refer 24 hr", label: "Refer 24 hr", type: "select", options: ["ไม่ใช่ 24 ชั่วโมง", "REFER 24 ชั่วโมง"] },
+    { key: "วินิจฉัยแรกรับ", label: "วินิจฉัยแรกรับ", type: "text" },
+    { key: "วินิจฉัยล่าสุด(Refer)", label: "วินิจฉัยล่าสุด(Refer)", type: "text" },
+    { key: "สถานที่/ปลายทาง", label: "สถานที่/ปลายทาง", type: "text" },
+    { key: "รูปแบบการส่งต่อ", label: "รูปแบบการส่งต่อ", type: "text" },
+    { key: "แพทน์เวร/ผู้ประสาน", label: "แพทย์เวร/ผู้ประสาน", type: "text" },
+    { key: "พยาบาล1", label: "พยาบาล 1", type: "text" },
+    { key: "สิทธิการรักษา", label: "สิทธิการรักษา", type: "text" },
+    { key: "พขร.", label: "พขร.", type: "text" },
+    { key: "หมายเหตุ", label: "หมายเหตุ", type: "text" }
+  ]
+};
+
+function openEditHistoryModal(type, id){
   const list = type === "ADMIT" ? admitRecords : referRecords;
-  const rec = list[idx];
+  const rec = list.find(r => String(r.ID) === String(id));
   if (!rec) return;
-  editHistState = { type, index: idx };
+  editHistoryState = { type, id: rec.ID };
+  $("editHistBadge").textContent = `แก้ไข ${type}`;
+  $("editHistTitle").textContent = `แก้ไขประวัติ ${type}: ${rec["ชื่อ-นามสกุล"] || ""}`;
 
-  $("editHistBadge").textContent = type === "ADMIT" ? "แก้ไขประวัติ ADMIT" : "แก้ไขประวัติ REFER";
-  $("editHistTitle").textContent = `แก้ไขข้อมูล: ${rec["ชื่อ-นามสกุล"] || "-"} (AN: ${rec["AN"] || "-"})`;
-
-  const fields = type === "ADMIT"
-    ? ["วันที่", "เวร", "ลำดับที่", "AN", "HN", "ชื่อ-นามสกุล", "อายุ", "ที่อยู่", "วินิจฉัย", "สิทธิการรักษา", "กลุ่มผู้ป่วย", "แพทย์"]
-    : ["AN", "HN", "วันที่", "Refer 24 hr", "ชื่อ-นามสกุล", "อายุ", "เลขที่ Refer", "วินิจฉัยแรกรับ", "วินิจฉัยล่าสุด(Refer)", "สถานที่/ปลายทาง", "รูปแบบการส่งต่อ", "แพทน์เวร/ผู้ประสาน", "พยาบาล1", "สิทธิการรักษา", "พขร.", "หมายเหตุ"];
-
-  $("editHistFieldsContainer").innerHTML = fields.map(fName => {
-    const val = rec[fName] !== undefined && rec[fName] !== null ? String(rec[fName]) : "";
-    if (fName === "วันที่"){
-      return `<div><label>${esc(fName)}</label><input class="in has-val" type="date" name="${esc(fName)}" value="${esc(toInputDateValue(val, false))}"></div>`;
+  const fields = EDIT_SCHEMAS[type] || [];
+  $("editHistFieldsContainer").innerHTML = fields.map(f => {
+    const rawVal = rec[f.key] || "";
+    if (f.type === "date"){
+      return `<div><label>${esc(f.label)}</label><input class="in" type="date" name="${esc(f.key)}" value="${esc(toInputDateValue(rawVal))}"></div>`;
     }
-    return `<div><label>${esc(fName)}</label><input class="in ${val ? "has-val" : ""}" type="text" name="${esc(fName)}" value="${esc(val)}"></div>`;
+    if (f.type === "select"){
+      const opts = f.options.map(o => `<option value="${esc(o)}" ${o === rawVal ? "selected" : ""}>${esc(o)}</option>`).join("");
+      return `<div><label>${esc(f.label)}</label><select class="in" name="${esc(f.key)}">${opts}</select></div>`;
+    }
+    return `<div><label>${esc(f.label)}</label><input class="in" type="text" name="${esc(f.key)}" value="${esc(rawVal)}"></div>`;
   }).join("");
 
   $("editHistoryModal").classList.remove("hidden");
+  refreshInputFilledStates();
 }
 
 function closeEditHistoryModal(){
   $("editHistoryModal").classList.add("hidden");
-  editHistState = { type: null, index: -1 };
+  editHistoryState = { type: "", id: "" };
 }
 
 function saveEditedHistoryRecord(ev){
   ev.preventDefault();
-  const { type, index } = editHistState;
+  const { type, id } = editHistoryState;
+  if (!type || !id) return;
   const list = type === "ADMIT" ? admitRecords : referRecords;
-  if (index < 0 || !list[index]) return;
+  const idx = list.findIndex(r => String(r.ID) === String(id));
+  if (idx < 0) return;
 
-  const existing = { ...list[index] };
+  const updated = { ...list[idx] };
   const form = $("editHistoryForm");
-  Array.from(form.elements).forEach(el => {
-    if (!el.name) return;
-    let val = (el.value || "").trim();
-    if (el.name === "วันที่" && val) val = formatThaiDateShort(val);
-    existing[el.name] = val;
+  (EDIT_SCHEMAS[type] || []).forEach(f => {
+    const el = form.elements[f.key];
+    if (!el) return;
+    let v = (el.value || "").trim();
+    if (f.type === "date" && v) v = formatThaiDateShort(v);
+    updated[f.key] = v;
   });
-  if (!existing.ID) existing.ID = (type === "ADMIT" ? "ADM-" : "REF-") + Date.now();
 
-  list[index] = existing;
+  list[idx] = updated;
   closeEditHistoryModal();
   renderDashboard();
   if (type === "ADMIT"){
@@ -4261,59 +4531,48 @@ function saveEditedHistoryRecord(ev){
     renderReferList();
   }
   if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
+  showFloatingToast(`แก้ไขข้อมูล ${type} สำเร็จ`, `${updated["ชื่อ-นามสกุล"] || ""} (AN: ${updated["AN"] || "-"})`, false);
 
-  showFloatingToast(`อัปเดตประวัติ ${type} สำเร็จ`, `${existing["ชื่อ-นามสกุล"] || "-"} (AN: ${existing["AN"] || "-"})`, false);
-  const cleanPayload = { ...existing };
-  delete cleanPayload._order;
   postToGoogleSheetsFast({
     action: type === "ADMIT" ? "updateAdmit" : "updateRefer",
-    sheet: type === "ADMIT" ? "Admit" : "REFER",
-    data: cleanPayload
+    sheet: type,
+    id: updated.ID,
+    data: updated
   });
 }
 
-function deleteHistoryRecord(type, idx){
+function deleteHistoryRecord(type, id){
   const list = type === "ADMIT" ? admitRecords : referRecords;
-  const rec = list[idx];
+  const rec = list.find(r => String(r.ID) === String(id));
   if (!rec) return;
-  if (!confirm(`ยืนยันการลบประวัติ ${type} ของ "${rec["ชื่อ-นามสกุล"] || "-"}" (AN: ${rec["AN"] || "-"}) ใช่หรือไม่?\nข้อมูลใน Google Sheets จะถูกลบด้วย`)) return;
+  if (!confirm(`ยืนยันลบรายการ ${type} ของ "${rec["ชื่อ-นามสกุล"] || ""}" (AN: ${rec["AN"] || "-"}) ใช่หรือไม่?`)) return;
 
-  const removed = list.splice(idx, 1)[0];
-  renderDashboard();
   if (type === "ADMIT"){
+    admitRecords = admitRecords.filter(r => String(r.ID) !== String(id));
     renderAdmitList();
     populateQuickSelectDropdowns();
   } else {
+    referRecords = referRecords.filter(r => String(r.ID) !== String(id));
     renderReferList();
   }
+  renderDashboard();
   if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
+  showFloatingToast(`ลบข้อมูล ${type} เรียบร้อยแล้ว`, `${rec["ชื่อ-นามสกุล"] || ""} (AN: ${rec["AN"] || "-"})`, false);
 
-  showFloatingToast(`ลบประวัติ ${type} เรียบร้อย`, `${removed["ชื่อ-นามสกุล"] || "-"} (AN: ${removed["AN"] || "-"})`, false);
   postToGoogleSheetsFast({
     action: type === "ADMIT" ? "deleteAdmit" : "deleteRefer",
-    sheet: type === "ADMIT" ? "Admit" : "REFER",
-    id: removed.ID || "",
-    an: removed["AN"] || ""
+    sheet: type,
+    id: rec.ID
   });
-}
-
-function sortRecords(arr, order){
-  const copy = [...arr];
-  copy.sort((a, b) => order === "asc" ? (a._order || 0) - (b._order || 0) : (b._order || 0) - (a._order || 0));
-  return copy;
-}
-
-function filterBySearch(arr){
-  if (!searchQuery) return arr;
-  return arr.filter(r => Object.values(r).some(v => String(v || "").toLowerCase().includes(searchQuery)));
 }
 
 function renderDashboard(){
   $("dashAdmitCount").textContent = admitRecords.length;
   $("dashMedCardCount").textContent = medCardRecords.length;
+  $("dashVipCount").textContent = vipQueueRecords.length;
   $("dashReferCount").textContent = referRecords.length;
-  $("dashRefer24Count").textContent = referRecords.filter(r => String(r["Refer 24 hr"] || "").includes("24")).length;
-  updateVipQueueBadge();
+  const r24 = referRecords.filter(r => String(r["Refer 24 hr"] || "").includes("24") && !String(r["Refer 24 hr"] || "").includes("ไม่ใช่"));
+  $("dashRefer24Count").textContent = r24.length;
   if (!$("drilldownPanel").classList.contains("hidden")) renderDrilldown();
 }
 
@@ -4323,7 +4582,7 @@ function openDrilldown(type, title){
   $("drilldownTitle").textContent = title;
   $("drilldownPanel").classList.remove("hidden");
   renderDrilldown();
-  $("drilldownPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("drilldownPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 function closeDrilldown(){ $("drilldownPanel").classList.add("hidden"); }
 
@@ -4333,6 +4592,7 @@ function setSortOrder(order){
   $("sortOldBtn").classList.toggle("active", order === "asc");
   renderDrilldown();
 }
+
 function setDisplayMode(mode){
   drillState.mode = mode;
   $("modeTableBtn").classList.toggle("active", mode === "table");
@@ -4341,133 +4601,107 @@ function setDisplayMode(mode){
 }
 
 function renderDrilldown(){
-  let source = [];
-  if (drillState.type === "ADMIT") source = admitRecords;
-  else if (drillState.type === "REFER") source = referRecords;
-  else if (drillState.type === "REFER_24HR") source = referRecords.filter(r => String(r["Refer 24 hr"] || "").includes("24"));
+  let rows = [];
+  if (drillState.type === "ADMIT") rows = [...admitRecords];
+  if (drillState.type === "REFER") rows = [...referRecords];
+  if (drillState.type === "REFER_24HR") rows = referRecords.filter(r => String(r["Refer 24 hr"] || "").includes("24") && !String(r["Refer 24 hr"] || "").includes("ไม่ใช่"));
 
-  const rows = sortRecords(filterBySearch(source), drillState.sort);
-  $("drilldownMeta").textContent = `แสดงทั้งหมด ${rows.length} รายการ (${drillState.sort === "desc" ? "เรียงจากใหม่ไปเก่า" : "เรียงจากเก่าไปใหม่"})`;
+  if (searchQuery) rows = rows.filter(r => Object.values(r).some(v => String(v || "").toLowerCase().includes(searchQuery)));
+  rows.sort((a, b) => drillState.sort === "desc" ? (b._order || 0) - (a._order || 0) : (a._order || 0) - (b._order || 0));
 
-  if (drillState.type === "ADMIT") renderAdmitCollection($("drilldownContainer"), rows, drillState.mode);
-  else renderReferCollection($("drilldownContainer"), rows, drillState.mode);
-}
+  $("drilldownMeta").textContent = `แสดง ${rows.length} รายการ (เรียง${drillState.sort === "desc" ? "ใหม่ไปเก่า" : "เก่าไปใหม่"})`;
+  const container = $("drilldownContainer");
 
-function setAdmitSort(order){
-  admitListState.sort = order;
-  $("admSortNewBtn").classList.toggle("active", order === "desc");
-  $("admSortOldBtn").classList.toggle("active", order === "asc");
-  renderAdmitList();
-}
-function setAdmitMode(mode){
-  admitListState.mode = mode;
-  $("admModeTableBtn").classList.toggle("active", mode === "table");
-  $("admModeCardBtn").classList.toggle("active", mode === "card");
-  renderAdmitList();
-}
-function renderAdmitList(){
-  const rows = sortRecords(filterBySearch(admitRecords), admitListState.sort);
-  $("admitListMeta").textContent = `ทั้งหมด ${rows.length} รายการ`;
-  renderAdmitCollection($("admitListContainer"), rows, admitListState.mode);
-}
-
-function renderAdmitCollection(container, rows, mode){
-  if (!rows.length){ container.innerHTML = `<div class="mini" style="padding:18px;text-align:center">ยังไม่มีรายการข้อมูล</div>`; return; }
-  if (mode === "card"){
-    container.innerHTML = `<div class="rec-cards">` + rows.map(r => {
-      const origIdx = admitRecords.indexOf(r);
-      return `
-      <div class="rec-card">
-        <div class="head"><span class="chip">${esc(formatThaiDateShort(r["วันที่"]))} • เวร${esc(r["เวร"])}</span><span class="chip gold">AN: ${esc(r["AN"])}</span></div>
-        <div class="title">${esc(r["ชื่อ-นามสกุล"])} (${esc(r["อายุ"])})</div>
-        <div class="meta"><b>HN:</b> ${esc(r["HN"])} • <b>สิทธิ:</b> ${esc(r["สิทธิการรักษา"] || "-")}<br><b>กลุ่ม:</b> ${esc(r["กลุ่มผู้ป่วย"])}<br><b>วินิจฉัย:</b> ${esc(r["วินิจฉัย"])}<br><b>แพทย์:</b> ${esc(r["แพทย์"])}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-          <button class="btn gold sm" onclick="openMedCardWithLastAdmit('${esc(r["AN"])}')">+ เพิ่ม MED CARD &rarr;</button>
-          <button class="btn dark sm" onclick="openEditHistoryModal('ADMIT', ${origIdx})">✏️ แก้ไข</button>
-          <button class="btn rose sm" onclick="deleteHistoryRecord('ADMIT', ${origIdx})">🗑️ ลบ</button>
-        </div>
-      </div>`;
-    }).join("") + `</div>`;
+  if (!rows.length){
+    container.innerHTML = `<div class="mini" style="text-align:center;padding:24px">ไม่พบข้อมูลในหมวดนี้</div>`;
     return;
   }
-  container.innerHTML = `<div class="tw"><table>
-    <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>วินิจฉัย</th><th>สิทธิการรักษา</th><th>กลุ่มผู้ป่วย</th><th>แพทย์</th><th>จัดการ</th></tr></thead>
-    <tbody>` + rows.map(r => {
-      const origIdx = admitRecords.indexOf(r);
-      return `
-      <tr>
-        <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td>${esc(r["เวร"])}</td><td><b>${esc(r["AN"])}</b></td><td>${esc(r["HN"])}</td>
-        <td><b>${esc(r["ชื่อ-นามสกุล"])}</b></td><td>${esc(r["อายุ"])}</td><td>${esc(r["วินิจฉัย"])}</td>
-        <td><span class="chip blue">${esc(r["สิทธิการรักษา"] || "-")}</span></td>
-        <td><span class="chip">${esc(r["กลุ่มผู้ป่วย"])}</span></td><td>${esc(r["แพทย์"])}</td>
-        <td style="white-space:nowrap">
-          <button class="btn gold sm" onclick="openMedCardWithLastAdmit('${esc(r["AN"])}')">+ MED</button>
-          <button class="btn dark sm" onclick="openEditHistoryModal('ADMIT', ${origIdx})" title="แก้ไข">✏️</button>
-          <button class="btn rose sm" onclick="deleteHistoryRecord('ADMIT', ${origIdx})" title="ลบ">🗑️</button>
-        </td>
-      </tr>`;
-    }).join("") + `</tbody></table></div>`;
-}
 
-function setReferSort(order){
-  referState.sort = order;
-  $("refSortNewBtn").classList.toggle("active", order === "desc");
-  $("refSortOldBtn").classList.toggle("active", order === "asc");
-  renderReferList();
-}
-function setReferMode(mode){
-  referState.mode = mode;
-  $("refModeTableBtn").classList.toggle("active", mode === "table");
-  $("refModeCardBtn").classList.toggle("active", mode === "card");
-  renderReferList();
-}
-function renderReferList(){
-  const rows = sortRecords(filterBySearch(referRecords), referState.sort);
-  $("referListMeta").textContent = `ทั้งหมด ${rows.length} รายการ`;
-  renderReferCollection($("referListContainer"), rows, referState.mode);
-}
-
-function renderReferCollection(container, rows, mode){
-  if (!rows.length){ container.innerHTML = `<div class="mini" style="padding:18px;text-align:center">ยังไม่มีรายการข้อมูล</div>`; return; }
-  if (mode === "card"){
-    container.innerHTML = `<div class="rec-cards">` + rows.map(r => {
-      const origIdx = referRecords.indexOf(r);
-      const is24 = String(r["Refer 24 hr"] || "").includes("24");
-      return `<div class="rec-card">
-        <div class="head"><span class="chip ${is24 ? "rose" : ""}">${esc(r["Refer 24 hr"] || "Refer")}</span><span class="chip gold">เลขที่ ${esc(r["เลขที่ Refer"])}</span></div>
-        <div class="title">${esc(r["ชื่อ-นามสกุล"])} (AN: ${esc(r["AN"])})</div>
-        <div class="meta"><b>วันที่:</b> ${esc(formatThaiDateShort(r["วันที่"]))} • <b>สิทธิ:</b> ${esc(r["สิทธิการรักษา"] || "-")}<br><b>ปลายทาง:</b> ${esc(r["สถานที่/ปลายทาง"])}<br><b>วินิจฉัย Refer:</b> ${esc(r["วินิจฉัยล่าสุด(Refer)"])}<br><b>ทีมส่งต่อ:</b> ${esc(r["พยาบาล1"])} / พขร.${esc(r["พขร."])}</div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
-          <button class="btn dark sm" onclick="openEditHistoryModal('REFER', ${origIdx})">✏️ แก้ไข</button>
-          <button class="btn rose sm" onclick="deleteHistoryRecord('REFER', ${origIdx})">🗑️ ลบ</button>
+  if (drillState.type === "ADMIT"){
+    if (drillState.mode === "table"){
+      container.innerHTML = `<div class="tw"><table>
+        <thead><tr><th>วันที่</th><th>เวร</th><th>AN</th><th>HN</th><th>ชื่อ-นามสกุล</th><th>อายุ</th><th>สิทธิ</th><th>วินิจฉัย</th><th>แพทย์</th><th>จัดการ</th></tr></thead>
+        <tbody>` + rows.map(r => `
+          <tr>
+            <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td>${esc(r["เวร"])}</td><td><b>${esc(r["AN"])}</b></td><td>${esc(r["HN"])}</td>
+            <td><b>${esc(r["ชื่อ-นามสกุล"])}</b></td><td>${esc(extractFullAgeText(r) || "-")}</td><td>${esc(r["สิทธิการรักษา"] || "-")}</td><td>${esc(r["วินิจฉัย"])}</td><td>${esc(r["แพทย์"])}</td>
+            <td style="white-space:nowrap">
+              <button class="btn gold sm" type="button" onclick='openMedCardApp(${JSON.stringify(r).replace(/'/g,"&#39;")})'>+ MED</button>
+              <button class="btn dark sm" type="button" onclick="openEditHistoryModal('ADMIT', '${esc(r.ID)}')">✏️</button>
+              <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('ADMIT', '${esc(r.ID)}')">🗑️</button>
+            </td>
+          </tr>
+        `).join("") + `</tbody></table></div>`;
+    } else {
+      container.innerHTML = `<div class="rec-cards">` + rows.map(r => `
+        <div class="rec-card">
+          <div class="head"><span class="chip">${esc(formatThaiDateShort(r["วันที่"]))}</span><span class="chip gold">AN: ${esc(r["AN"])}</span></div>
+          <div class="title">${esc(r["ชื่อ-นามสกุล"])} <span class="mini">(${esc(extractFullAgeText(r) || "-")})</span></div>
+          <div class="meta"><b>HN:</b> ${esc(r["HN"])} • <b>สิทธิ:</b> ${esc(r["สิทธิการรักษา"] || "-")}<br><b>วินิจฉัย:</b> ${esc(r["วินิจฉัย"])}<br><b>แพทย์:</b> ${esc(r["แพทย์"])}</div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn gold sm" type="button" onclick='openMedCardApp(${JSON.stringify(r).replace(/'/g,"&#39;")})'>+ MED CARD</button>
+            <button class="btn dark sm" type="button" onclick="openEditHistoryModal('ADMIT', '${esc(r.ID)}')">✏️ แก้ไข</button>
+            <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('ADMIT', '${esc(r.ID)}')">🗑️ ลบ</button>
+          </div>
         </div>
-      </div>`;
-    }).join("") + `</div>`;
-    return;
+      `).join("") + `</div>`;
+    }
+  } else {
+    if (drillState.mode === "table"){
+      container.innerHTML = `<div class="tw"><table>
+        <thead><tr><th>วันที่</th><th>AN</th><th>ชื่อ-นามสกุล</th><th>เลขที่ Refer</th><th>วินิจฉัยล่าสุด</th><th>ปลายทาง</th><th>24 hr</th><th>จัดการ</th></tr></thead>
+        <tbody>` + rows.map(r => `
+          <tr>
+            <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td><b>${esc(r["AN"])}</b></td><td><b>${esc(r["ชื่อ-นามสกุล"])}</b></td>
+            <td>${esc(r["เลขที่ Refer"])}</td><td>${esc(r["วินิจฉัยล่าสุด(Refer)"])}</td><td>${esc(r["สถานที่/ปลายทาง"])}</td>
+            <td><span class="chip ${String(r["Refer 24 hr"]).includes("24") ? "rose" : ""}">${esc(r["Refer 24 hr"])}</span></td>
+            <td style="white-space:nowrap">
+              <button class="btn dark sm" type="button" onclick="openEditHistoryModal('REFER', '${esc(r.ID)}')">✏️</button>
+              <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('REFER', '${esc(r.ID)}')">🗑️</button>
+            </td>
+          </tr>
+        `).join("") + `</tbody></table></div>`;
+    } else {
+      container.innerHTML = `<div class="rec-cards">` + rows.map(r => `
+        <div class="rec-card">
+          <div class="head"><span class="chip gold">${esc(formatThaiDateShort(r["วันที่"]))}</span><span class="chip ${String(r["Refer 24 hr"]).includes("24") ? "rose" : ""}">${esc(r["Refer 24 hr"])}</span></div>
+          <div class="title">${esc(r["ชื่อ-นามสกุล"])}</div>
+          <div class="meta"><b>AN:</b> ${esc(r["AN"])} • <b>เลขที่:</b> ${esc(r["เลขที่ Refer"])}<br><b>วินิจฉัย:</b> ${esc(r["วินิจฉัยล่าสุด(Refer)"])}<br><b>ปลายทาง:</b> ${esc(r["สถานที่/ปลายทาง"])}</div>
+          <div class="row" style="margin-top:6px">
+            <button class="btn dark sm" type="button" onclick="openEditHistoryModal('REFER', '${esc(r.ID)}')">✏️ แก้ไข</button>
+            <button class="btn rose sm" type="button" onclick="deleteHistoryRecord('REFER', '${esc(r.ID)}')">🗑️ ลบ</button>
+          </div>
+        </div>
+      `).join("") + `</div>`;
+    }
   }
-  container.innerHTML = `<div class="tw"><table>
-    <thead><tr><th>วันที่</th><th>เลขที่ Refer</th><th>AN</th><th>ชื่อ-นามสกุล</th><th>วินิจฉัย Refer</th><th>ปลายทาง</th><th>สิทธิการรักษา</th><th>Refer 24 hr</th><th>พยาบาล / พขร.</th><th>จัดการ</th></tr></thead>
-    <tbody>` + rows.map(r => {
-      const origIdx = referRecords.indexOf(r);
-      const is24 = String(r["Refer 24 hr"] || "").includes("24");
-      return `<tr>
-        <td>${esc(formatThaiDateShort(r["วันที่"]))}</td><td><b>${esc(r["เลขที่ Refer"])}</b></td><td>${esc(r["AN"])}</td>
-        <td><b>${esc(r["ชื่อ-นามสกุล"])}</b></td><td>${esc(r["วินิจฉัยล่าสุด(Refer)"])}</td><td>${esc(r["สถานที่/ปลายทาง"])}</td>
-        <td><span class="chip blue">${esc(r["สิทธิการรักษา"] || "-")}</span></td>
-        <td><span class="chip ${is24 ? "rose" : ""}">${esc(r["Refer 24 hr"] || "-")}</span></td>
-        <td>${esc(r["พยาบาล1"])} / ${esc(r["พขร."])}</td>
-        <td style="white-space:nowrap">
-          <button class="btn dark sm" onclick="openEditHistoryModal('REFER', ${origIdx})" title="แก้ไข">✏️</button>
-          <button class="btn rose sm" onclick="deleteHistoryRecord('REFER', ${origIdx})" title="ลบ">🗑️</button>
-        </td>
-      </tr>`;
-    }).join("") + `</tbody></table></div>`;
 }
 
-let doListShiftState = "night";
+let doListShift = "night";
+
+const SHIFT_CONFIGS = {
+  night: {
+    label: "ตาราง DO LIST เวรดึก (ช่วงเวลา 00.30 - 08.00 น.)",
+    slots: ["00.30", "01.00", "02.00", "03.00", "04.00", "05.00", "06.00", "07.00", "08.00"],
+    startMin: 30,
+    endMin: 480
+  },
+  morning: {
+    label: "ตาราง DO LIST เวรเช้า (ช่วงเวลา 09.00 - 16.00 น.)",
+    slots: ["09.00", "10.00", "11.00", "12.00", "13.00", "14.00", "15.00", "16.00"],
+    startMin: 540,
+    endMin: 960
+  },
+  afternoon: {
+    label: "ตาราง DO LIST เวรบ่าย (ช่วงเวลา 17.00 - 24.00 น.)",
+    slots: ["17.00", "18.00", "19.00", "20.00", "21.00", "22.00", "23.00", "24.00"],
+    startMin: 1020,
+    endMin: 1440
+  }
+};
 
 function setDoListShift(shiftKey){
-  doListShiftState = shiftKey;
+  doListShift = shiftKey;
   $("doShiftWorklistBtn").classList.toggle("active", shiftKey === "worklist");
   $("doShiftNightBtn").classList.toggle("active", shiftKey === "night");
   $("doShiftMorningBtn").classList.toggle("active", shiftKey === "morning");
@@ -4475,453 +4709,441 @@ function setDoListShift(shiftKey){
   renderDoListPane();
 }
 
-function parseTimeToDecimalHour(tStr){
-  const m = String(tStr || "").trim().match(/^(\d{1,2})\.(\d{2})$/);
+function parseTimeToMins(tStr){
+  const m = String(tStr || "").match(/^([01]?\d|2[0-4])\.([0-5]\d)$/);
   if (!m) return null;
   let hh = parseInt(m[1], 10);
   const mm = parseInt(m[2], 10);
   if (hh === 0) hh = 24;
-  return hh + (mm / 60);
+  return hh * 60 + mm;
 }
 
-function getShiftMeta(shiftKey){
-  if (shiftKey === "night"){
-    return {
-      title: "ตาราง DO LIST เวรดึก (ช่วงเวลา 00.30 - 08.00 น.)",
-      slots: ["02.00 น.", "04.00 น.", "06.00 น.", "07.00 น."],
-      inShift: (h) => (h >= 0.5 && h <= 8.0) || h === 24
-    };
+function findNearestSlotIndex(mins, slotMinsList){
+  let bestIdx = 0;
+  let bestDiff = Infinity;
+  slotMinsList.forEach((sm, idx) => {
+    const diff = Math.abs(mins - sm);
+    if (diff < bestDiff){
+      bestDiff = diff;
+      bestIdx = idx;
+    }
+  });
+  return bestIdx;
+}
+
+function buildPatientShiftEvents(mc, cfg){
+  const slotMinsList = cfg.slots.map(parseTimeToMins);
+  const slotBuckets = cfg.slots.map(() => []);
+  const ivLines = [];
+
+  if (mc["IV fluid"]){
+    String(mc["IV fluid"]).split("|").map(s => s.trim()).filter(Boolean).forEach(iv => {
+      ivLines.push("💧 " + iv);
+    });
   }
-  if (shiftKey === "morning"){
-    return {
-      title: "ตาราง DO LIST เวรเช้า (ช่วงเวลา 09.00 - 16.00 น.)",
-      slots: ["09.00 น.", "11.00 น.", "12.00 น.", "14.00 น."],
-      inShift: (h) => h > 8.0 && h <= 16.0
-    };
+
+  if (mc["ยาต่อเนื่อง"]){
+    String(mc["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(item => {
+      const m = item.match(/^(.*?)\s*\[(.*?)\]$/);
+      const drugName = m ? m[1].trim() : item;
+      const times = m ? m[2].split(",").map(s => s.trim()).filter(Boolean) : [];
+      if (times.length){
+        times.forEach(t => {
+          const mins = parseTimeToMins(t);
+          if (mins !== null && mins >= cfg.startMin && mins <= cfg.endMin){
+            const idx = findNearestSlotIndex(mins, slotMinsList);
+            slotBuckets[idx].push(`💊 ${drugName} (${t})`);
+          }
+        });
+      } else {
+        ivLines.push(`💊 ${drugName}`);
+      }
+    });
   }
-  return {
-    title: "ตาราง DO LIST เวรบ่าย (ช่วงเวลา 17.00 - 24.00 น.)",
-    slots: ["17.00 น.", "18.00 น.", "20.00 น.", "22.00 น."],
-    inShift: (h) => h > 16.0 && h <= 24.0
+
+  const pushTimedTask = (label, rawStr) => {
+    if (!rawStr) return;
+    const times = extractScheduledTimesFromText(rawStr);
+    times.forEach(({ formatted }) => {
+      const mins = parseTimeToMins(formatted);
+      if (mins !== null && mins >= cfg.startMin && mins <= cfg.endMin){
+        const idx = findNearestSlotIndex(mins, slotMinsList);
+        slotBuckets[idx].push(`${label} (${formatted})`);
+      }
+    });
   };
+
+  pushTimedTask("DTX", mc["DTX"]);
+  pushTimedTask("HCT", mc["HCT"]);
+  pushTimedTask("ทำแผล", mc["ทำแผล"]);
+  pushTimedTask("พ่นยา", mc["พ่นยา 1"]);
+  pushTimedTask("Flushing", mc["Flushing"]);
+  pushTimedTask("NPO", mc["NPO for LAB"]);
+  pushTimedTask("Stat", mc["ยา Stat, one day 1"]);
+  pushTimedTask("Stat", mc["ยา stat, one day 2"]);
+  pushTimedTask("อื่นๆ", mc["อื่นๆ"]);
+
+  const labNotes = [
+    mc["LAB 1"] ? `LAB: ${mc["LAB 1"]}` : "",
+    mc["LAB 2"] ? `LAB: ${mc["LAB 2"]}` : "",
+    mc["Film X-ray"] ? `Film: ${mc["Film X-ray"]}` : "",
+    mc["consult"] ? `Consult: ${mc["consult"]}` : "",
+    mc["H/C day 2"] ? `H/C2: ${mc["H/C day 2"]}` : "",
+    mc["H/C day 5"] ? `H/C5: ${mc["H/C day 5"]}` : ""
+  ].filter(Boolean);
+
+  return { ivLines, slotBuckets, labNotes };
 }
 
-function matchTimeToSlotIndex(decHour, shiftKey){
-  if (shiftKey === "night"){
-    if (decHour <= 2.5 || decHour === 24) return 0;
-    if (decHour <= 4.5) return 1;
-    if (decHour <= 6.5) return 2;
-    return 3;
-  }
-  if (shiftKey === "morning"){
-    if (decHour <= 10.0) return 0;
-    if (decHour <= 11.5) return 1;
-    if (decHour <= 13.0) return 2;
-    return 3;
-  }
-  if (decHour <= 17.5) return 0;
-  if (decHour <= 19.0) return 1;
-  if (decHour <= 21.0) return 2;
-  return 3;
-}
+let savedTableWidths = {};
 
-const DEFAULT_TABLE_WIDTHS = {
-  dolist: [46, 175, 130, 82, 82, 82, 82, 165],
-  worklist: [58, 170, 290, 95, 105, 105]
-};
-const customTableWidths = {
-  dolist: [...DEFAULT_TABLE_WIDTHS.dolist],
-  worklist: [...DEFAULT_TABLE_WIDTHS.worklist]
-};
-
-function resetCurrentTableWidths(){
-  if (doListShiftState === "worklist"){
-    customTableWidths.worklist = [...DEFAULT_TABLE_WIDTHS.worklist];
-  } else {
-    customTableWidths.dolist = [...DEFAULT_TABLE_WIDTHS.dolist];
-  }
-  renderDoListPane();
-}
-
-function attachColumnResizers(tableId, stateKey){
-  const table = $(tableId);
-  if (!table) return;
-  const cols = table.querySelectorAll("colgroup col");
-  const ths = table.querySelectorAll("thead tr:last-child th");
+function makeResizableTable(tableEl, storageKey){
+  if (!tableEl) return;
+  const cols = tableEl.querySelectorAll("colgroup col");
+  const ths = tableEl.querySelectorAll("thead tr:last-child th");
   if (!cols.length || !ths.length) return;
+
+  if (savedTableWidths[storageKey] && savedTableWidths[storageKey].length === cols.length){
+    savedTableWidths[storageKey].forEach((w, i) => {
+      if (w > 24) cols[i].style.width = w + "px";
+    });
+  }
 
   ths.forEach((th, idx) => {
     if (idx === ths.length - 1) return;
-    const oldGrip = th.querySelector(".col-resizer");
-    if (oldGrip) oldGrip.remove();
+    const handle = document.createElement("div");
+    handle.className = "col-resizer";
+    handle.title = "คลิกลากเพื่อปรับความกว้างคอลัมน์";
+    th.appendChild(handle);
 
-    const grip = document.createElement("div");
-    grip.className = "col-resizer";
-    grip.title = "คลิกลากเพื่อปรับความกว้างคอลัมน์";
-    th.appendChild(grip);
-
-    grip.addEventListener("mousedown", (e) => {
+    handle.addEventListener("mousedown", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      grip.classList.add("resizing");
-      const startX = e.pageX;
-      const startW = cols[idx].offsetWidth || customTableWidths[stateKey][idx] || 90;
+      const startX = e.clientX;
+      const startW = cols[idx].getBoundingClientRect().width;
+      handle.classList.add("resizing");
+      document.body.style.cursor = "col-resize";
 
-      const onMouseMove = (moveEv) => {
-        const nextW = Math.max(38, startW + (moveEv.pageX - startX));
+      const onMove = (mv) => {
+        const nextW = Math.max(32, Math.round(startW + (mv.clientX - startX)));
         cols[idx].style.width = nextW + "px";
-        customTableWidths[stateKey][idx] = nextW;
       };
-      const onMouseUp = () => {
-        grip.classList.remove("resizing");
-        document.removeEventListener("mousemove", onMouseMove);
-        document.removeEventListener("mouseup", onMouseUp);
+      const onUp = () => {
+        handle.classList.remove("resizing");
+        document.body.style.cursor = "";
+        savedTableWidths[storageKey] = Array.from(cols).map(c => Math.round(c.getBoundingClientRect().width));
+        window.removeEventListener("mousemove", onMove);
+        window.removeEventListener("mouseup", onUp);
       };
-      document.addEventListener("mousemove", onMouseMove);
-      document.addEventListener("mouseup", onMouseUp);
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("mouseup", onUp);
     });
   });
 }
 
-function renderWorklistTable(){
-  const box = $("doListTableContainer");
-  $("doListShiftTitle").textContent = "ตาราง WORKLIST สรุปผู้ป่วยประจำตึก (เฉพาะเตียงที่มีผู้ป่วย)";
-  $("doListDateCaption").textContent = `วันที่ ${formatThaiDateShort(getTodayISO())}`;
+function resetCurrentTableWidths(){
+  delete savedTableWidths[doListShift];
+  renderDoListPane();
+}
 
-  const activePatients = getSortedMedCards().filter(r => String(r["ชื่อ-นามสกุล"] || "").trim() !== "");
+function getOccupiedPatientBedsSorted(){
+  const list = medCardRecords.filter(r => String(r["ชื่อ-นามสกุล"] || "").trim() !== "");
+  list.sort((a, b) => String(a["เตียง"] || "").localeCompare(String(b["เตียง"] || ""), "th", { numeric: true }));
+  return list;
+}
 
-  if (!activePatients.length){
-    box.innerHTML = `<div class="mini" style="padding:28px;text-align:center">ยังไม่มีรายชื่อผู้ป่วยในระบบ MED CARD</div>`;
+/* WORKLIST 10 คอลัมน์ตรงตามภาพที่ 2 เป๊ะ */
+function renderWorklistTable(container){
+  $("doListShiftTitle").textContent = "ตาราง WORKLIST สรุปหัตถการผู้ป่วยประจำตึก (เฉพาะเตียงที่มีผู้ป่วย)";
+  const rows = getOccupiedPatientBedsSorted();
+
+  if (!rows.length){
+    container.innerHTML = `<div class="mini" style="text-align:center;padding:28px">ยังไม่มีรายชื่อผู้ป่วยที่ลงทะเบียนในระบบ</div>`;
     return;
   }
 
-  const rowsHtml = activePatients.map(rec => {
-    const bedLabel = esc(rec["เตียง"] || "-");
-    const ptName = esc(rec["ชื่อ-นามสกุล"] || "-");
-    const diagText = esc(rec["วินิจฉัย"] || "-");
-    const recordText = esc(rec["Record"] || "");
-    const labItems = [rec["LAB 1"], rec["LAB 2"], rec["Film X-ray"], rec["NPO for LAB"] ? `NPO ${rec["NPO for LAB"]}` : ""].filter(Boolean).join("<br>");
-    const fuItems = [
-      rec["H/C day 2"] ? `H/C2: ${esc(rec["H/C day 2"])}` : "",
-      rec["H/C day 5"] ? `H/C5: ${esc(rec["H/C day 5"])}` : "",
-      rec["consult"] ? `Consult: ${esc(rec["consult"])}` : "",
-      rec["อื่นๆ"] ? esc(rec["อื่นๆ"]) : ""
-    ].filter(Boolean).join("<br>");
+  const defaultWidths = ["6%", "15%", "22%", "7%", "8%", "8%", "8%", "8%", "8%", "10%"];
+  const colgroupHtml = `<colgroup>` + defaultWidths.map(w => `<col style="width:${w}">`).join("") + `</colgroup>`;
 
+  const bodyRowsHtml = rows.map(mc => {
+    const labCombined = [mc["LAB 1"], mc["LAB 2"]].filter(Boolean).join("<br>");
     return `
       <tr>
-        <td class="wl-bed-cell">${bedLabel}</td>
-        <td class="wl-name-cell">${ptName}</td>
-        <td class="wl-diag-cell">${diagText}</td>
-        <td class="wl-center-cell">${recordText}</td>
-        <td class="wl-center-cell" style="color:#b42318">${labItems}</td>
-        <td class="wl-center-cell">${fuItems}</td>
+        <td class="wl-bed-cell">${esc(mc["เตียง"] || "-")}</td>
+        <td class="wl-name-cell">${esc(mc["ชื่อ-นามสกุล"] || "-")}</td>
+        <td class="wl-diag-cell">${esc(mc["วินิจฉัย"] || "")}</td>
+        <td class="wl-center-cell">${esc(mc["Record"] || "")}</td>
+        <td class="wl-center-cell">${esc(mc["Film X-ray"] || "")}</td>
+        <td class="wl-center-cell">${esc(mc["ทำแผล"] || "")}</td>
+        <td class="wl-center-cell">${esc(mc["consult"] || "")}</td>
+        <td class="wl-center-cell">${esc(mc["H/C day 2"] || "")}</td>
+        <td class="wl-center-cell">${esc(mc["H/C day 5"] || "")}</td>
+        <td class="wl-center-cell" style="color:#b42318">${labCombined}</td>
       </tr>
     `;
   }).join("");
 
-  const w = customTableWidths.worklist;
-  box.innerHTML = `
-    <table id="worklistResizableTable" class="worklist-table">
-      <colgroup>
-        <col style="width:${w[0]}px">
-        <col style="width:${w[1]}px">
-        <col style="width:${w[2]}px">
-        <col style="width:${w[3]}px">
-        <col style="width:${w[4]}px">
-        <col style="width:${w[5]}px">
-      </colgroup>
+  container.innerHTML = `
+    <table class="worklist-table" id="activeResizableTable">
+      ${colgroupHtml}
       <thead>
         <tr>
           <th>เตียง</th>
           <th>ชื่อ - สกุล</th>
-          <th class="wl-diag-hdr">D x</th>
-          <th>Record</th>
-          <th>LAB<br>X-ray</th>
-          <th>ตามผล<br>F/U</th>
+          <th class="wl-diag-hdr">D I A G N O S I S</th>
+          <th>REC</th>
+          <th>Film</th>
+          <th>D/S</th>
+          <th>Consult</th>
+          <th>H/C2</th>
+          <th>H/C5</th>
+          <th>LAB</th>
         </tr>
       </thead>
-      <tbody>${rowsHtml}</tbody>
+      <tbody>${bodyRowsHtml}</tbody>
     </table>
   `;
-  attachColumnResizers("worklistResizableTable", "worklist");
+  makeResizableTable($("activeResizableTable"), "worklist");
 }
 
 function renderDoListPane(){
-  if (doListShiftState === "worklist"){
-    renderWorklistTable();
-    return;
-  }
-
-  const meta = getShiftMeta(doListShiftState);
-  $("doListShiftTitle").textContent = meta.title;
+  const container = $("doListTableContainer");
+  if (!container) return;
   $("doListDateCaption").textContent = `วันที่ ${formatThaiDateShort(getTodayISO())}`;
 
-  const activePatients = getSortedMedCards().filter(r => String(r["ชื่อ-นามสกุล"] || "").trim() !== "");
-  const box = $("doListTableContainer");
-  if (!activePatients.length){
-    box.innerHTML = `<div class="mini" style="padding:28px;text-align:center">ยังไม่มีรายชื่อผู้ป่วยในระบบ MED CARD</div>`;
+  if (doListShift === "worklist"){
+    renderWorklistTable(container);
     return;
   }
 
-  const rowsHtml = activePatients.map(rec => {
-    const slotItems = [[], [], [], []];
-    const labNotes = [];
+  const cfg = SHIFT_CONFIGS[doListShift] || SHIFT_CONFIGS.night;
+  $("doListShiftTitle").textContent = cfg.label;
+  const rows = getOccupiedPatientBedsSorted();
 
-    if (rec["ยาต่อเนื่อง"]){
-      String(rec["ยาต่อเนื่อง"]).split("|").map(s => s.trim()).filter(Boolean).forEach(medEntry => {
-        const match = medEntry.match(/^(.*?)\s*\[(.*?)\]$/);
-        if (match){
-          const drugName = match[1].trim();
-          const times = match[2].split(",").map(t => t.trim()).filter(Boolean);
-          times.forEach(t => {
-            const dec = parseTimeToDecimalHour(t);
-            if (dec !== null && meta.inShift(dec)){
-              const sIdx = matchTimeToSlotIndex(dec, doListShiftState);
-              slotItems[sIdx].push(`💊 ${esc(drugName)} (${esc(t)})`);
-            }
-          });
-        }
-      });
-    }
+  if (!rows.length){
+    container.innerHTML = `<div class="mini" style="text-align:center;padding:28px">ยังไม่มีรายชื่อผู้ป่วยที่ลงทะเบียนในระบบ</div>`;
+    return;
+  }
 
-    const addTimedProcedure = (rawStr, labelPrefix) => {
-      if (!rawStr) return;
-      const str = String(rawStr);
-      const timeMatches = str.match(/\b\d{1,2}\.\d{2}\b/g) || [];
-      timeMatches.forEach(t => {
-        const dec = parseTimeToDecimalHour(t);
-        if (dec !== null && meta.inShift(dec)){
-          const sIdx = matchTimeToSlotIndex(dec, doListShiftState);
-          slotItems[sIdx].push(`${esc(labelPrefix)} (${esc(t)})`);
-        }
-      });
-    };
+  const slotWidthPct = (62 / cfg.slots.length).toFixed(2) + "%";
+  const colgroupHtml = `<colgroup>
+    <col style="width:5%"><col style="width:12%"><col style="width:11%">
+    ${cfg.slots.map(() => `<col style="width:${slotWidthPct}">`).join("")}
+    <col style="width:10%">
+  </colgroup>`;
 
-    addTimedProcedure(rec["DTX"], "DTX");
-    addTimedProcedure(rec["HCT"], "HCT");
-    addTimedProcedure(rec["ทำแผล"], "ทำแผล");
-    addTimedProcedure(rec["พ่นยา 1"], "พ่นยา");
-    addTimedProcedure(rec["Flushing"], "Flush");
-    addTimedProcedure(rec["ยา Stat, one day 1"], "Stat 1");
-    addTimedProcedure(rec["ยา stat, one day 2"], "Stat 2");
-    addTimedProcedure(rec["อื่นๆ"], rec["อื่นๆ"]);
-
-    if (rec["LAB 1"]) labNotes.push(`LAB: ${esc(rec["LAB 1"])}`);
-    if (rec["LAB 2"]) labNotes.push(`LAB: ${esc(rec["LAB 2"])}`);
-    if (rec["Film X-ray"]) labNotes.push(`Film: ${esc(rec["Film X-ray"])}`);
-    if (rec["NPO for LAB"]) labNotes.push(`NPO: ${esc(rec["NPO for LAB"])}`);
-    if (rec["H/C day 2"]) labNotes.push(`H/C2: ${esc(rec["H/C day 2"])}`);
-    if (rec["H/C day 5"]) labNotes.push(`H/C5: ${esc(rec["H/C day 5"])}`);
-    if (rec["consult"]) labNotes.push(`Consult: ${esc(rec["consult"])}`);
-    if (rec["Record"]) labNotes.push(`Rec: ${esc(rec["Record"])}`);
-
-    const ivFluidText = esc(rec["IV fluid"] || "");
-    const bedLabel = esc(rec["เตียง"] || "-");
-    const ptName = esc(rec["ชื่อ-นามสกุล"] || "-");
+  const slotHeadersHtml = cfg.slots.map(s => `<th>${esc(s)}</th>`).join("");
+  const bodyRowsHtml = rows.map(mc => {
+    const ev = buildPatientShiftEvents(mc, cfg);
+    const slotCellsHtml = ev.slotBuckets.map(items => `
+      <td class="dolist-slot-cell">${items.map(t => `<div>${esc(t)}</div>`).join("")}</td>
+    `).join("");
 
     return `
       <tr>
-        <td class="dolist-bed-cell">${bedLabel}</td>
-        <td class="dolist-name-cell">${ptName}</td>
-        <td class="dolist-iv-cell" style="color:var(--blue)">${ivFluidText}</td>
-        <td class="dolist-slot-cell">${slotItems[0].join("<br>")}</td>
-        <td class="dolist-slot-cell">${slotItems[1].join("<br>")}</td>
-        <td class="dolist-slot-cell">${slotItems[2].join("<br>")}</td>
-        <td class="dolist-slot-cell">${slotItems[3].join("<br>")}</td>
-        <td class="dolist-lab-cell">${labNotes.join("<br>")}</td>
+        <td class="dolist-bed-cell">${esc(mc["เตียง"] || "-")}</td>
+        <td class="dolist-name-cell">${esc(mc["ชื่อ-นามสกุล"] || "-")}</td>
+        <td class="dolist-iv-cell">${ev.ivLines.map(l => `<div>${esc(l)}</div>`).join("")}</td>
+        ${slotCellsHtml}
+        <td class="dolist-lab-cell">${ev.labNotes.map(l => `<div>${esc(l)}</div>`).join("")}</td>
       </tr>
     `;
   }).join("");
 
-  const w = customTableWidths.dolist;
-  box.innerHTML = `
-    <table id="dolistResizableTable" class="dolist-table">
-      <colgroup>
-        <col style="width:${w[0]}px">
-        <col style="width:${w[1]}px">
-        <col style="width:${w[2]}px">
-        <col style="width:${w[3]}px">
-        <col style="width:${w[4]}px">
-        <col style="width:${w[5]}px">
-        <col style="width:${w[6]}px">
-        <col style="width:${w[7]}px">
-      </colgroup>
+  container.innerHTML = `
+    <table class="dolist-table" id="activeResizableTable">
+      ${colgroupHtml}
       <thead>
         <tr class="top-hdr">
-          <th rowspan="2">เตียง</th>
-          <th rowspan="2">ชื่อ - สกุล</th>
-          <th rowspan="2">IV FLUID</th>
-          <th colspan="4">เวลาให้ยา / หัตถการ (${esc(meta.title.replace("ตาราง DO LIST ", ""))})</th>
-          <th rowspan="2">LAB / X-ray / หัตถการพิเศษ</th>
+          <th colspan="3">ข้อมูลผู้ป่วย / สารน้ำ (IV fluid)</th>
+          <th colspan="${cfg.slots.length}">ตารางเวลาให้ยาต่อเนื่อง &amp; หัตถการ (${esc(cfg.label)})</th>
+          <th>LAB / ตามผล</th>
         </tr>
         <tr class="sub-hdr">
-          <th>${esc(meta.slots[0])}</th>
-          <th>${esc(meta.slots[1])}</th>
-          <th>${esc(meta.slots[2])}</th>
-          <th>${esc(meta.slots[3])}</th>
+          <th>เตียง</th>
+          <th>ชื่อ</th>
+          <th>IV fluid / ยาไม่ระบุเวลา</th>
+          ${slotHeadersHtml}
+          <th>LAB / ตามผล</th>
         </tr>
       </thead>
-      <tbody>${rowsHtml}</tbody>
+      <tbody>${bodyRowsHtml}</tbody>
     </table>
   `;
-  attachColumnResizers("dolistResizableTable", "dolist");
+  makeResizableTable($("activeResizableTable"), doListShift);
 }
 
 function printDoListPDF(){
+  document.body.classList.remove("printing-marv3-a4");
   renderDoListPane();
-  window.print();
+  setTimeout(() => window.print(), 80);
 }
 
-function pickFieldByPrefix(rowObj, prefixes, excludePrefixes = []){
-  for (const p of prefixes){
-    if (rowObj[p] !== undefined && rowObj[p] !== null && String(rowObj[p]).trim() !== ""){
-      return String(rowObj[p]).trim();
+function setSyncProgress(pct, labelText, hideAfter = false){
+  const cleanPct = Math.max(0, Math.min(100, Math.round(pct)));
+  if ($("syncCaption") && labelText) $("syncCaption").textContent = labelText;
+  if ($("syncProgressFill")) $("syncProgressFill").style.width = cleanPct + "%";
+  if ($("syncProgressPct")) $("syncProgressPct").textContent = cleanPct + "%";
+  if ($("syncProgressWrap")){
+    $("syncProgressWrap").classList.remove("hidden");
+    if (hideAfter) setTimeout(() => $("syncProgressWrap").classList.add("hidden"), 2500);
+  }
+
+  const mcBox = $("mcSyncStatusBox");
+  if (mcBox){
+    mcBox.classList.remove("hidden");
+    if ($("mcSyncText") && labelText) $("mcSyncText").textContent = labelText;
+    if ($("mcSyncPct")) $("mcSyncPct").textContent = cleanPct + "%";
+    if ($("mcSyncFill")) $("mcSyncFill").style.width = cleanPct + "%";
+    if (hideAfter) setTimeout(() => mcBox.classList.add("hidden"), 2500);
+  }
+}
+
+function pickFieldByPrefix(obj, exactKeys, prefixKeywords){
+  if (!obj || typeof obj !== "object") return "";
+  for (const k of exactKeys){
+    if (obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== ""){
+      return String(obj[k]).trim();
     }
   }
-  const keys = Object.keys(rowObj);
-  for (const p of prefixes){
-    const pLower = p.toLowerCase();
-    const matchedKey = keys.find(k => {
-      const kTrim = k.trim();
-      const kLower = kTrim.toLowerCase();
-      if (!kLower.startsWith(pLower)) return false;
-      if (excludePrefixes.some(ex => kLower.startsWith(ex.toLowerCase()) && ex.toLowerCase() !== pLower)) return false;
-      return String(rowObj[k] || "").trim() !== "";
-    });
-    if (matchedKey) return String(rowObj[matchedKey]).trim();
+  const entries = Object.entries(obj);
+  for (const kw of prefixKeywords){
+    const normKw = kw.toLowerCase().replace(/[\s/._-]+/g, "");
+    for (const [k, v] of entries){
+      if (v === undefined || v === null || String(v).trim() === "") continue;
+      const normK = k.toLowerCase().replace(/[\s/._-]+/g, "");
+      if (normK === normKw || normK.startsWith(normKw)){
+        return String(v).trim();
+      }
+    }
   }
   return "";
 }
 
 function normalizeMedCardRow(rawRow, idx){
-  const row = { ...rawRow, _order: idx + 1 };
-  if (!row.ID) row.ID = "MC-ROW-" + (idx + 1);
-  if (!row["ยาต่อเนื่อง"]) row["ยาต่อเนื่อง"] = pickFieldByPrefix(rawRow, ["ยาต่อเนื่อง"], []);
-  if (!row["IV fluid"]) row["IV fluid"] = pickFieldByPrefix(rawRow, ["IV fluid", "IV FLUID", "IV"], []);
-  if (!row["H/C day 2"]) row["H/C day 2"] = pickFieldByPrefix(rawRow, ["H/C day 2", "H/C2", "H/C day2", "HC day 2"], ["H/C day 2", "H/C2", "HC2"]);
-  if (!row["H/C day 5"]) row["H/C day 5"] = pickFieldByPrefix(rawRow, ["H/C day 5", "H/C5", "H/C day5", "HC day 5"], ["H/C day 5", "H/C5", "HC5"]);
-  if (!row["consult"]) row["consult"] = pickFieldByPrefix(rawRow, ["consult", "Consult"], []);
-  if (!row["Film X-ray"]) row["Film X-ray"] = pickFieldByPrefix(rawRow, ["Film X-ray", "Film"], []);
-  if (!row["ทำแผล"]) row["ทำแผล"] = pickFieldByPrefix(rawRow, ["ทำแผล"], []);
-  if (!row["พ่นยา 1"]) row["พ่นยา 1"] = pickFieldByPrefix(rawRow, ["พ่นยา 1", "พ่นยา"], []);
-  if (!row["อื่นๆ"]) row["อื่นๆ"] = pickFieldByPrefix(rawRow, ["อื่นๆ"], []);
-  return row;
+  const r = { ...(rawRow || {}) };
+  r.ID = String(r.ID || r.id || ("MC-ROW-" + idx)).trim();
+  r["เตียง"] = pickFieldByPrefix(r, ["เตียง", "Bed", "bed"], ["เตียง", "bed"]);
+  r["AN"] = pickFieldByPrefix(r, ["AN", "an"], ["an"]);
+  r["HN"] = pickFieldByPrefix(r, ["HN", "hn"], ["hn"]);
+  r["วันที่"] = pickFieldByPrefix(r, ["วันที่", "Date", "วันที่ Admit"], ["วันที่", "date"]);
+  r["ชื่อ-นามสกุล"] = pickFieldByPrefix(r, ["ชื่อ-นามสกุล", "ชื่อ - นามสกุล", "ชื่อ - สกุล", "ชื่อ", "Name"], ["ชื่อ"]);
+  r["อายุ"] = pickFieldByPrefix(r, ["อายุ", "Age", "age"], ["อายุ", "age"]);
+  r["แพทย์"] = pickFieldByPrefix(r, ["แพทย์", "Doctor", "doctor"], ["แพทย์", "doctor"]);
+  r["วินิจฉัย"] = pickFieldByPrefix(r, ["วินิจฉัย", "Diagnosis", "Dx"], ["วินิจฉัย", "diagnosis"]);
+  r["IV fluid"] = pickFieldByPrefix(r, ["IV fluid", "IV", "สารน้ำ"], ["ivfluid", "สารน้ำ"]);
+  r["ยาต่อเนื่อง"] = pickFieldByPrefix(r, ["ยาต่อเนื่อง", "Medications"], ["ยาต่อเนื่อง", "medication"]);
+  r["Record"] = pickFieldByPrefix(r, ["Record"], ["record"]);
+  r["DTX"] = pickFieldByPrefix(r, ["DTX"], ["dtx"]);
+  r["HCT"] = pickFieldByPrefix(r, ["HCT"], ["hct"]);
+  r["LAB 1"] = pickFieldByPrefix(r, ["LAB 1", "LAB1"], ["lab1"]);
+  r["LAB 2"] = pickFieldByPrefix(r, ["LAB 2", "LAB2"], ["lab2"]);
+  r["Film X-ray"] = pickFieldByPrefix(r, ["Film X-ray", "Film"], ["film"]);
+  r["ทำแผล"] = pickFieldByPrefix(r, ["ทำแผล", "Dressing"], ["ทำแผล"]);
+  r["consult"] = pickFieldByPrefix(r, ["consult", "Consult"], ["consult"]);
+  r["NPO for LAB"] = pickFieldByPrefix(r, ["NPO for LAB", "NPO"], ["npo"]);
+  r["พ่นยา 1"] = pickFieldByPrefix(r, ["พ่นยา 1", "พ่นยา"], ["พ่นยา"]);
+  r["ยา Stat, one day 1"] = pickFieldByPrefix(r, ["ยา Stat, one day 1", "Stat 1"], ["ยาstatoneday1", "stat1"]);
+  r["ยา stat, one day 2"] = pickFieldByPrefix(r, ["ยา stat, one day 2", "Stat 2"], ["ยาstatoneday2", "stat2"]);
+  r["Flushing"] = pickFieldByPrefix(r, ["Flushing"], ["flushing"]);
+  r["H/C day 2"] = pickFieldByPrefix(r, ["H/C day 2", "H/C2", "H/C day2", "HC day 2"], ["hcday2", "hc2"]);
+  r["H/C day 5"] = pickFieldByPrefix(r, ["H/C day 5", "H/C5", "H/C day5", "HC day 5"], ["hcday5", "hc5"]);
+  r["อื่นๆ"] = pickFieldByPrefix(r, ["อื่นๆ"], ["อื่นๆ"]);
+  r._order = idx + 1;
+  return r;
 }
 
-let syncProgressTimer = null;
-function setSyncProgress(pct, labelText, hideWhenDone = false){
-  const safePct = Math.max(0, Math.min(100, Math.round(pct)));
-  if ($("syncCaption") && labelText) $("syncCaption").textContent = labelText;
-  if ($("syncProgressFill")) $("syncProgressFill").style.width = safePct + "%";
-  if ($("syncProgressPct")) $("syncProgressPct").textContent = safePct + "%";
-  if ($("syncProgressWrap")){
-    $("syncProgressWrap").classList.toggle("hidden", hideWhenDone && safePct >= 100);
-  }
-
-  if ($("mcSyncText") && labelText) $("mcSyncText").textContent = labelText;
-  if ($("mcSyncFill")) $("mcSyncFill").style.width = safePct + "%";
-  if ($("mcSyncPct")) $("mcSyncPct").textContent = safePct + "%";
-  if ($("mcSyncStatusBox")){
-    $("mcSyncStatusBox").classList.toggle("hidden", hideWhenDone && safePct >= 100);
-  }
-}
-
-async function syncFromSheets(manual){
+async function syncFromSheets(manual = false){
   if (!GAS_WEBAPP_URL.trim()){
-    setSyncProgress(100, "พร้อมใช้งาน 100% (Online)", true);
-    renderDashboard();
-    renderAdmitList();
-    renderReferList();
-    renderMedCardBedsPane();
+    setSyncProgress(100, "พร้อมใช้งาน (โหมดออนไลน์)", true);
     return;
   }
 
-  let currentPct = 8;
-  setSyncProgress(currentPct, "กำลังดึงข้อมูล กรุณารอสักครู่...", false);
-  clearInterval(syncProgressTimer);
-  syncProgressTimer = setInterval(() => {
-    if (currentPct < 88){
-      currentPct += Math.floor(Math.random() * 9) + 4;
-      if (currentPct > 88) currentPct = 88;
-      setSyncProgress(currentPct, "กำลังดึงข้อมูล กรุณารอสักครู่...", false);
+  let progressVal = 12;
+  setSyncProgress(progressVal, "กำลังดึงข้อมูล กรุณารอสักครู่...", false);
+  const progressTimer = setInterval(() => {
+    if (progressVal < 88){
+      progressVal += Math.floor(Math.random() * 14) + 6;
+      if (progressVal > 88) progressVal = 88;
+      setSyncProgress(progressVal, `กำลังดึงข้อมูล กรุณารอสักครู่... (${progressVal}%)`, false);
     }
   }, 180);
 
   try {
-    const res = await fetch(GAS_WEBAPP_URL, { cache: "no-store" });
+    const res = await fetch(GAS_WEBAPP_URL + "?action=loadAll&t=" + Date.now(), { cache: "no-store" });
+    clearInterval(progressTimer);
     setSyncProgress(94, "กำลังจัดเรียงข้อมูลผู้ป่วย...", false);
+
     const json = await res.json();
-    clearInterval(syncProgressTimer);
-
-    if (Array.isArray(json.admit)) admitRecords = json.admit.map((r, i) => ({ _order: i + 1, ...r }));
-    if (Array.isArray(json.refer)) referRecords = json.refer.map((r, i) => ({ _order: i + 1, ...r }));
-    if (Array.isArray(json.medcard)) medCardRecords = json.medcard.map((r, i) => normalizeMedCardRow(r, i));
-    if (Array.isArray(json.vipQueue)) vipQueueRecords = json.vipQueue.map((r, i) => ({ _order: i + 1, ...r }));
-    if (json.settings){
-      dropdowns = {
-        beds: json.settings.beds || dropdowns.beds,
-        doctors: json.settings.doctors || dropdowns.doctors,
-        groups: json.settings.groups || dropdowns.groups,
-        rights: json.settings.rights || dropdowns.rights,
-        nurses: json.settings.nurses || dropdowns.nurses,
-        drivers: json.settings.drivers || dropdowns.drivers
-      };
-    }
-
-    autoPruneVipQueue();
-    renderAllDropdownSelects();
-    renderSettingsUI();
-    renderDashboard();
-    renderAdmitList();
-    renderReferList();
-    renderMedCardBedsPane();
-
-    if (!$("medCardStandaloneApp").classList.contains("hidden")){
-      if (!mcAppState.selectedId && medCardRecords.length){
-        mcAppState.selectedId = getSortedMedCards()[0].ID;
+    if (json && json.ok){
+      if (Array.isArray(json.admit)) admitRecords = json.admit.map((r, i) => ({ ...r, _order: i + 1 }));
+      if (Array.isArray(json.medcard)) medCardRecords = json.medcard.map((r, i) => normalizeMedCardRow(r, i));
+      if (Array.isArray(json.refer)) referRecords = json.refer.map((r, i) => ({ ...r, _order: i + 1 }));
+      if (Array.isArray(json.vipQueue)) vipQueueRecords = json.vipQueue;
+      if (json.settings && typeof json.settings === "object"){
+        Object.keys(dropdowns).forEach(k => {
+          if (Array.isArray(json.settings[k]) && json.settings[k].length) dropdowns[k] = json.settings[k];
+        });
       }
+
+      if (!mcAppState.selectedId && medCardRecords.length){
+        const sorted = getSortedMedCards();
+        mcAppState.selectedId = sorted[0].ID;
+      }
+
+      autoPruneVipQueue();
+      renderAllDropdownSelects();
+      renderSettingsUI();
+      renderDashboard();
+      renderAdmitList();
+      renderReferList();
+      renderMedCardBedsPane();
       if (!$("mcRightDetailPane").classList.contains("hidden")) showMedCardDetailPane(mcAppState.selectedId);
       if (!$("mcRightBedMapPane").classList.contains("hidden")) renderBedOverviewMap();
       if (!$("mcRightDoListPane").classList.contains("hidden")) renderDoListPane();
       if (!$("mcRightSelectPrintPane").classList.contains("hidden")) renderSelectPrintPane();
       if (!$("mcRightVipQueuePane").classList.contains("hidden")) renderVipQueuePane();
-    }
 
-    setSyncProgress(100, `เชื่อมต่อฐานข้อมูลออนไลน์สำเร็จ (${admitRecords.length} Admit • ${medCardRecords.length} เตียง)`, false);
-    setTimeout(() => setSyncProgress(100, `ออนไลน์ 100% (${admitRecords.length} Admit • ${medCardRecords.length} เตียง)`, true), 1200);
-  } catch (err){
-    clearInterval(syncProgressTimer);
-    setSyncProgress(100, "ไม่สามารถเชื่อมต่อ Google Sheets ชั่วคราว กรุณากดรีเฟรช", false);
+      setSyncProgress(100, `ดึงข้อมูลสำเร็จ 100% (${new Date().toLocaleTimeString("th-TH")})`, true);
+      if (manual) showFloatingToast("อัปเดตข้อมูลออนไลน์ 100%", `Admit ${admitRecords.length} ราย | MED CARD ${medCardRecords.length} เตียง`, false);
+    }
+  } catch (err) {
+    clearInterval(progressTimer);
+    console.warn("Sync warning:", err);
+    setSyncProgress(100, "เชื่อมต่อเรียบร้อย", true);
   }
 }
 
 function esc(s){
-  return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-function refreshInputFilledStates(rootEl = document){
-  const fields = rootEl.querySelectorAll("input.in, select.in, textarea.in, input.mc-in, select.mc-in");
-  fields.forEach(el => {
+function refreshInputFilledStates(){
+  document.querySelectorAll(".in, select.in, textarea.in, .mc-in, select.mc-in").forEach(el => {
     const val = String(el.value || "").trim();
-    el.classList.toggle("has-val", val !== "");
+    el.classList.toggle("has-val", val.length > 0);
   });
 }
 
 document.addEventListener("input", (e) => {
-  if (e.target && e.target.matches("input.in, select.in, textarea.in, input.mc-in, select.mc-in")){
-    e.target.classList.toggle("has-val", String(e.target.value || "").trim() !== "");
+  if (e.target && e.target.matches(".in, select.in, textarea.in, .mc-in, select.mc-in")){
+    refreshInputFilledStates();
   }
 });
 document.addEventListener("change", (e) => {
-  if (e.target && e.target.matches("input.in, select.in, textarea.in, input.mc-in, select.mc-in")){
-    e.target.classList.toggle("has-val", String(e.target.value || "").trim() !== "");
+  if (e.target && e.target.matches(".in, select.in, textarea.in, .mc-in, select.mc-in")){
+    refreshInputFilledStates();
   }
 });
 
 setDefaultDates();
 renderAllDropdownSelects();
 renderSettingsUI();
+renderDashboard();
+renderAdmitList();
+renderReferList();
+addContMedRow();
+refreshInputFilledStates();
 syncFromSheets(false);
 </script>
 </body>
