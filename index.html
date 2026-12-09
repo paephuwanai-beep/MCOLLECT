@@ -5070,12 +5070,25 @@ async function syncFromSheets(manual = false){
   }, 180);
 
   try {
-    const res = await fetch(GAS_WEBAPP_URL + "?action=loadAll&t=" + Date.now(), { cache: "no-store" });
+    const res = await fetch(GAS_WEBAPP_URL + "?action=loadAll&t=" + Date.now(), {
+      method: "GET",
+      redirect: "follow",
+      cache: "no-store"
+    });
     clearInterval(progressTimer);
     setSyncProgress(94, "กำลังจัดเรียงข้อมูลผู้ป่วย...", false);
 
-    const json = await res.json();
-    if (json && json.ok){
+    const rawText = await res.text();
+    let json = null;
+    try {
+      json = JSON.parse(rawText);
+    } catch (parseErr) {
+      console.error("GAS Response ไม่ใช่ JSON:", rawText);
+      setSyncProgress(100, "เชื่อมต่อ Apps Script ไม่สำเร็จ (ตรวจสอบสิทธิ์ Deploy = ทุกคน)", false);
+      return;
+    }
+
+    if (json && (json.ok === true || Array.isArray(json.admit) || Array.isArray(json.medcard))){
       if (Array.isArray(json.admit)) admitRecords = json.admit.map((r, i) => ({ ...r, _order: i + 1 }));
       if (Array.isArray(json.medcard)) medCardRecords = json.medcard.map((r, i) => normalizeMedCardRow(r, i));
       if (Array.isArray(json.refer)) referRecords = json.refer.map((r, i) => ({ ...r, _order: i + 1 }));
@@ -5091,26 +5104,34 @@ async function syncFromSheets(manual = false){
         mcAppState.selectedId = sorted[0].ID;
       }
 
-      autoPruneVipQueue();
-      renderAllDropdownSelects();
-      renderSettingsUI();
-      renderDashboard();
-      renderAdmitList();
-      renderReferList();
-      renderMedCardBedsPane();
-      if (!$("mcRightDetailPane").classList.contains("hidden")) showMedCardDetailPane(mcAppState.selectedId);
-      if (!$("mcRightBedMapPane").classList.contains("hidden")) renderBedOverviewMap();
-      if (!$("mcRightDoListPane").classList.contains("hidden")) renderDoListPane();
-      if (!$("mcRightSelectPrintPane").classList.contains("hidden")) renderSelectPrintPane();
-      if (!$("mcRightVipQueuePane").classList.contains("hidden")) renderVipQueuePane();
+      try {
+        autoPruneVipQueue();
+        renderAllDropdownSelects();
+        renderSettingsUI();
+        renderDashboard();
+        renderAdmitList();
+        renderReferList();
+        renderMedCardBedsPane();
+        if (!$("mcRightDetailPane").classList.contains("hidden")) showMedCardDetailPane(mcAppState.selectedId);
+        if (!$("mcRightBedMapPane").classList.contains("hidden")) renderBedOverviewMap();
+        if (!$("mcRightDoListPane").classList.contains("hidden")) renderDoListPane();
+        if (!$("mcRightSelectPrintPane").classList.contains("hidden")) renderSelectPrintPane();
+        if (!$("mcRightVipQueuePane").classList.contains("hidden")) renderVipQueuePane();
+      } catch (renderErr) {
+        console.error("Render error after sync:", renderErr);
+      }
 
       setSyncProgress(100, `ดึงข้อมูลสำเร็จ 100% (${new Date().toLocaleTimeString("th-TH")})`, true);
       if (manual) showFloatingToast("อัปเดตข้อมูลออนไลน์ 100%", `Admit ${admitRecords.length} ราย | MED CARD ${medCardRecords.length} เตียง`, false);
+    } else {
+      const errMsg = json?.error || json?.message || "ไม่พบโครงสร้างข้อมูลที่ถูกต้องจาก Google Sheet";
+      console.warn("GAS returned error:", json);
+      setSyncProgress(100, `แจ้งเตือน: ${errMsg}`, false);
     }
   } catch (err) {
     clearInterval(progressTimer);
-    console.warn("Sync warning:", err);
-    setSyncProgress(100, "เชื่อมต่อเรียบร้อย", true);
+    console.error("Sync failed:", err);
+    setSyncProgress(100, "เชื่อมต่อฐานข้อมูลไม่สำเร็จ กรุณากดรีเฟรชข้อมูลอีกครั้ง", false);
   }
 }
 
