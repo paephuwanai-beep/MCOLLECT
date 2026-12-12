@@ -439,8 +439,38 @@ body::after{
 }
 
 /* =========================================================
-   STANDALONE MED CARD MODULE (3-PANE & 4-PANE FORM LAYOUT)
+   STANDALONE MED CARD MODULE (FLIGHT TICKET / INDIGO-MINT UI/UX)
    ========================================================= */
+body.medcard-app-mode{
+  background:#e9edf6;
+  --mc-indigo:#4c51a3;
+  --mc-indigo-deep:#3c4088;
+  --mc-indigo-soft:#eef0fb;
+  --mc-mint:#7ec88a;
+  --mc-mint-dark:#5cb36b;
+  --mc-canvas:#f4f6fa;
+}
+body.medcard-app-mode::before{
+  background:radial-gradient(circle, rgba(76,81,163,.24) 0%, rgba(126,200,138,0) 70%);
+}
+body.medcard-app-mode::after{
+  background:radial-gradient(circle, rgba(126,200,138,.28) 0%, rgba(76,81,163,0) 70%);
+}
+
+@keyframes mcFloatSlow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+@keyframes mcPulseRing{
+  0%{box-shadow:0 0 0 0 rgba(126,200,138,.45)}
+  70%{box-shadow:0 0 0 9px rgba(126,200,138,0)}
+  100%{box-shadow:0 0 0 0 rgba(126,200,138,0)}
+}
+@keyframes mcTicketPop{
+  from{opacity:0;transform:translateY(8px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+
 .medcard-shell{
   position:relative;
   z-index:1;
@@ -448,121 +478,265 @@ body::after{
   margin:0 auto;
   min-height:calc(100vh - 36px);
   display:grid;
-  grid-template-columns:84px 330px 1fr;
-  background:#ffffff;
-  border-radius:28px;
-  box-shadow:0 30px 60px -20px rgba(30,60,60,.35);
+  grid-template-columns:172px 370px 1fr;
+  background:var(--mc-canvas);
+  border-radius:30px;
+  box-shadow:0 32px 64px -20px rgba(45,50,115,.28);
   overflow:hidden;
-  transition:grid-template-columns .25s ease;
+  transition:grid-template-columns .32s cubic-bezier(.22,1,.36,1);
 }
 .medcard-shell.form-4pane{
-  grid-template-columns:84px 290px 1fr 415px;
+  grid-template-columns:156px 295px 1fr 425px;
 }
 
+/* LEFT SIDEBAR (INDIGO FLIGHT-APP STYLE WITH CURVED ACTIVE PILL) */
 .mc-pane-nav{
-  background:var(--green-dark);
-  color:#e8f0ef;
+  background:linear-gradient(180deg, #4e53a8 0%, #434796 60%, #3a3e87 100%);
+  color:#eef0fb;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  padding:22px 0 18px 14px;
+  gap:4px;
+  position:relative;
+  overflow:hidden;
+}
+.mc-pane-nav::after{
+  content:"";
+  position:absolute;
+  bottom:-18px;left:-12px;right:-12px;height:130px;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1.5px, transparent 1.5px);
+  background-size:10px 10px;
+  mask-image:radial-gradient(ellipse at 50% 65%, black 35%, transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 65%, black 35%, transparent 72%);
+  pointer-events:none;
+}
+.mc-brand-header{
   display:flex;
   flex-direction:column;
   align-items:center;
-  padding:16px 8px;
-  gap:8px;
+  text-align:center;
+  padding:0 14px 16px 0;
+  margin-bottom:6px;
 }
 .mc-mini-logo{
-  width:52px;height:52px;border-radius:18px;
-  background:var(--green2);border:2.5px solid var(--gold);
+  width:62px;height:62px;border-radius:50%;
+  background:linear-gradient(145deg, #6267be, #3d418c);
+  border:3px solid var(--mc-mint);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  color:#fff;font-weight:700;font-size:15px;line-height:1;margin-bottom:6px;cursor:pointer;
+  color:#fff;font-weight:700;font-size:17px;line-height:1;margin-bottom:8px;cursor:pointer;
+  box-shadow:0 10px 22px -6px rgba(24,28,74,.5);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
 }
-.mc-mini-logo span{font-size:9px;color:var(--gold);margin-top:2px;letter-spacing:1px}
-.mc-nav-icon{
-  all:unset;cursor:pointer;width:68px;padding:9px 4px;border-radius:16px;
-  display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;
-  font-size:10px;font-weight:600;color:#d6e4e2;text-align:center;line-height:1.2;
-  transition:background .15s,color .15s;
-}
-.mc-nav-icon svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.8}
-.mc-nav-icon:hover{background:rgba(255,255,255,.1);color:#fff}
-.mc-nav-icon.active{background:var(--gold);color:#fff}
-.mc-nav-icon.active svg{stroke:#fff}
-.mc-nav-badge{
-  position:absolute;top:4px;right:8px;
-  background:var(--rose);color:#fff;font-size:10px;font-weight:700;
-  padding:1px 6px;border-radius:999px;
-}
-.mc-nav-bottom{margin-top:auto;display:flex;flex-direction:column;gap:8px;align-items:center}
+.mc-mini-logo:hover{transform:scale(1.06) rotate(-3deg)}
+.mc-mini-logo span{font-size:9.5px;color:var(--mc-mint);margin-top:3px;letter-spacing:1.2px}
+.mc-brand-title{font-size:13px;font-weight:700;letter-spacing:1.1px;color:#fff}
+.mc-brand-sub{font-size:10.5px;color:#c3c7f0;margin-top:2px}
 
+.mc-nav-icon{
+  all:unset;cursor:pointer;
+  padding:12px 16px;
+  border-radius:26px 0 0 26px;
+  display:flex;flex-direction:row;align-items:center;gap:11px;position:relative;
+  font-size:11.5px;font-weight:600;letter-spacing:.4px;color:#dfe2fa;
+  transition:background .22s ease, color .22s ease, transform .2s ease;
+  z-index:1;
+}
+.mc-nav-icon svg{
+  width:19px;height:19px;stroke:var(--mc-mint);fill:none;stroke-width:1.9;flex:none;
+  transition:transform .22s ease, stroke .22s ease;
+}
+.mc-nav-icon:hover{background:rgba(255,255,255,.1);color:#fff;transform:translateX(2px)}
+.mc-nav-icon:hover svg{transform:scale(1.1)}
+.mc-nav-icon.active{
+  background:var(--mc-canvas);
+  color:var(--mc-indigo);
+  font-weight:700;
+  box-shadow:-6px 6px 18px -10px rgba(28,32,82,.35);
+}
+.mc-nav-icon.active svg{stroke:var(--mc-mint-dark)}
+.mc-nav-icon.active::before,
+.mc-nav-icon.active::after{
+  content:"";
+  position:absolute;
+  right:0;
+  width:20px;height:20px;
+  background:transparent;
+  pointer-events:none;
+}
+.mc-nav-icon.active::before{
+  top:-20px;
+  border-bottom-right-radius:20px;
+  box-shadow:6px 6px 0 6px var(--mc-canvas);
+}
+.mc-nav-icon.active::after{
+  bottom:-20px;
+  border-top-right-radius:20px;
+  box-shadow:6px -6px 0 6px var(--mc-canvas);
+}
+.mc-nav-badge{
+  margin-left:auto;
+  background:var(--rose);color:#fff;font-size:10px;font-weight:700;
+  padding:2px 7px;border-radius:999px;
+  animation:mcPulseRing 2s infinite;
+}
+.mc-nav-bottom{
+  margin-top:auto;padding-right:14px;display:flex;flex-direction:column;gap:8px;z-index:1;
+}
+.mc-nav-back-btn{
+  all:unset;cursor:pointer;padding:10px 14px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  font-size:11.5px;font-weight:700;color:#fff;
+  background:rgba(126,200,138,.22);border:1.5px solid var(--mc-mint);
+  transition:all .2s ease;
+}
+.mc-nav-back-btn:hover{background:var(--mc-mint);color:#1a3622;transform:translateY(-2px)}
+.mc-nav-back-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* MIDDLE PANE: BEDS LIST AS FLIGHT TICKET CARDS */
 .mc-pane-beds{
-  background:var(--mc-bg);
-  border-right:1.5px solid var(--line);
+  background:var(--mc-canvas);
+  border-right:1.5px solid #e2e6f2;
   display:flex;
   flex-direction:column;
   max-height:calc(100vh - 36px);
+  padding:18px 14px 12px;
 }
 .mc-beds-header{
-  padding:18px 16px 14px;
-  background:#fff;
-  border-bottom:1.5px solid var(--line);
+  background:#ffffff;
+  border-radius:24px;
+  padding:16px;
+  box-shadow:0 12px 28px -16px rgba(45,50,115,.22);
+  margin-bottom:14px;
 }
 .mc-beds-top{
   display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;
 }
-.mc-beds-top h2{font-size:18px;color:var(--green);letter-spacing:.3px}
-.mc-bed-search{
-  width:100%;background:var(--soft);border:1.5px solid transparent;border-radius:999px;
-  padding:8px 14px;font:inherit;font-size:12.5px;color:var(--ink);
+.mc-beds-top h2{
+  font-size:17px;font-weight:700;color:#272b5c;letter-spacing:.4px;text-transform:uppercase;
 }
-.mc-bed-search:focus{outline:none;background:#fff;border-color:var(--gold)}
+.mc-pill-search-wrap{
+  display:flex;align-items:center;gap:8px;
+  background:#f2f4fa;border:1.5px solid transparent;border-radius:999px;
+  padding:8px 14px;transition:all .2s ease;
+}
+.mc-pill-search-wrap:focus-within{
+  background:#fff;border-color:var(--mc-indigo);box-shadow:0 0 0 3px rgba(76,81,163,.12);
+}
+.mc-pill-search-ic{
+  width:22px;height:22px;border-radius:50%;background:var(--mc-mint);color:#fff;
+  display:grid;place-items:center;font-size:11px;flex:none;
+}
+.mc-bed-search{
+  width:100%;background:transparent;border:none;
+  font:inherit;font-size:12.5px;color:#272b5c;font-weight:500;
+}
+.mc-bed-search:focus{outline:none}
 .mc-beds-list{
   flex:1;
   overflow-y:auto;
-  padding:12px;
+  padding:4px 4px 14px;
   display:flex;
   flex-direction:column;
-  gap:8px;
-}
-.mc-bed-item{
-  background:#fff;
-  border:2px solid #e6efef;
-  border-radius:18px;
-  padding:13px 15px;
-  cursor:pointer;
-  transition:transform .18s cubic-bezier(.22,1,.36,1),border-color .18s,box-shadow .18s,background .18s;
-  box-shadow:0 4px 12px -8px rgba(30,60,60,.25);
-  position:relative;
-  overflow:hidden;
-}
-.mc-bed-item:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(40,70,70,.3)}
-.mc-bed-item.selected{
-  background:linear-gradient(135deg, #f1f9f7 0%, #fffdf6 100%);
-  border-color:var(--green);
-  border-left:6px solid var(--gold);
-  box-shadow:0 10px 24px -10px rgba(40,70,70,.38);
-}
-.mc-bed-row1{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-}
-.mc-bed-num{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:21px;font-weight:700;color:#ffffff;
-  background:var(--green);padding:4px 13px;border-radius:12px;line-height:1.15;
-  letter-spacing:.4px;box-shadow:0 4px 10px -4px rgba(42,65,63,.5);
-}
-.mc-bed-num.vip{
-  background:linear-gradient(135deg, #b88412, #d4a020);
-  color:#ffffff;
-  box-shadow:0 4px 12px -4px rgba(184,132,18,.6);
-}
-.mc-bed-patient{
-  font-size:16.5px;font-weight:700;color:#162b29;margin-top:8px;letter-spacing:.15px;line-height:1.3;
-}
-.mc-bed-sub{
-  font-size:12px;font-weight:500;color:var(--mute);margin-top:4px;display:flex;justify-content:space-between;
+  gap:12px;
 }
 
+/* TICKET CARD WITH LEFT & RIGHT CIRCULAR NOTCHES + DASHED DIVIDER */
+.mc-bed-item{
+  background:#ffffff;
+  border:1.5px solid #e7eaf5;
+  border-radius:20px;
+  padding:14px 18px;
+  cursor:pointer;
+  transition:transform .24s cubic-bezier(.22,1,.36,1), border-color .2s, box-shadow .24s, background .2s;
+  box-shadow:0 10px 22px -14px rgba(45,50,115,.22);
+  position:relative;
+  animation:mcTicketPop .28s cubic-bezier(.22,1,.36,1);
+}
+.mc-bed-item::before,
+.mc-bed-item::after{
+  content:"";
+  position:absolute;
+  top:54%;
+  width:16px;height:16px;
+  border-radius:50%;
+  background:var(--mc-canvas);
+  border:1.5px solid #e7eaf5;
+  transform:translateY(-50%);
+  z-index:2;
+  transition:border-color .2s;
+}
+.mc-bed-item::before{left:-9px}
+.mc-bed-item::after{right:-9px}
+.mc-bed-item:hover{
+  border-color:var(--mc-indigo);
+  transform:translateY(-3px) scale(1.01);
+  box-shadow:0 16px 28px -14px rgba(76,81,163,.32);
+}
+.mc-bed-item:hover::before,
+.mc-bed-item:hover::after{border-color:var(--mc-indigo)}
+
+.mc-bed-item.selected{
+  background:linear-gradient(135deg, #ffffff 0%, #f3f5fd 100%);
+  border:2px solid var(--mc-indigo);
+  box-shadow:0 14px 28px -12px rgba(76,81,163,.38);
+}
+.mc-bed-item.selected::before,
+.mc-bed-item.selected::after{border-color:var(--mc-indigo)}
+
+.mc-ticket-top{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding-bottom:10px;
+  border-bottom:1.5px dashed #dfe4f2;
+}
+.mc-bed-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:19px;font-weight:700;color:var(--mc-indigo);
+  background:var(--mc-indigo-soft);
+  padding:4px 13px;border-radius:12px;line-height:1.15;
+  letter-spacing:.4px;
+  transition:all .2s ease;
+}
+.mc-bed-item.selected .mc-bed-num{
+  background:var(--mc-indigo);color:#fff;
+}
+.mc-bed-num.vip{
+  background:#fff4d8;color:#9b6b08;border:1px solid #f0cf7b;
+}
+.mc-bed-item.selected .mc-bed-num.vip{
+  background:linear-gradient(135deg, #c99218, #e0ac2b);color:#fff;
+}
+.mc-ticket-route{
+  flex:1;text-align:center;min-width:0;
+}
+.mc-ticket-route-lbl{
+  font-size:10px;font-weight:700;color:var(--mc-mint-dark);letter-spacing:.5px;text-transform:uppercase;
+}
+.mc-ticket-route-line{
+  display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px;color:#9aa2c4;font-size:10px;
+}
+.mc-ticket-route-line span.dot{width:5px;height:5px;border-radius:50%;background:var(--mc-mint)}
+.mc-ticket-route-line span.dash{flex:1;max-width:44px;border-top:1.5px dashed #c8cfe8}
+.mc-ticket-pill-btn{
+  background:var(--mc-mint);color:#fff;font-size:10.5px;font-weight:700;
+  padding:4px 11px;border-radius:999px;letter-spacing:.4px;white-space:nowrap;
+  box-shadow:0 4px 10px -4px rgba(92,179,107,.65);
+}
+.mc-bed-item.selected .mc-ticket-pill-btn{
+  background:var(--mc-indigo);box-shadow:0 4px 10px -4px rgba(76,81,163,.6);
+}
+.mc-bed-patient{
+  font-size:15.5px;font-weight:700;color:#232754;margin-top:9px;letter-spacing:.15px;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mc-bed-sub{
+  font-size:11.5px;font-weight:500;color:#7b82a6;margin-top:4px;display:flex;justify-content:space-between;
+}
+
+/* BED MAP CARDS */
 .bedmap-section-title{
-  font-size:14px;font-weight:700;color:var(--green);
-  margin:16px 0 10px;padding-bottom:6px;border-bottom:2px dashed var(--line);
+  font-size:14px;font-weight:700;color:var(--mc-indigo);
+  margin:16px 0 10px;padding-bottom:6px;border-bottom:2px dashed #dbe0f0;
   display:flex;justify-content:space-between;align-items:center;
 }
 .bedmap-grid{
@@ -572,67 +746,67 @@ body::after{
   margin-bottom:14px;
 }
 .bedmap-card{
-  background:#f4f8f8;
-  border:1.5px solid #d5e2e2;
-  border-radius:18px;
+  background:#ffffff;
+  border:1.5px solid #e1e5f2;
+  border-radius:20px;
   padding:13px 14px;
   display:flex;
   flex-direction:column;
   gap:7px;
   cursor:pointer;
-  opacity:.82;
-  transition:transform .16s,border-color .16s,box-shadow .16s,background .16s;
+  opacity:.85;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .18s,box-shadow .18s,background .18s;
 }
 .bedmap-card:hover{
-  transform:translateY(-2px);
-  border-color:var(--gold);
+  transform:translateY(-3px);
+  border-color:var(--mc-indigo);
   opacity:1;
-  box-shadow:0 10px 22px -12px rgba(40,70,70,.3);
+  box-shadow:0 12px 24px -12px rgba(76,81,163,.3);
 }
 .bedmap-card.occupied{
   opacity:1;
-  background:linear-gradient(155deg, #274441 0%, #375955 100%);
-  border:2px solid var(--gold);
+  background:linear-gradient(155deg, #4b50a1 0%, #383c82 100%);
+  border:2px solid var(--mc-mint);
   color:#ffffff;
-  box-shadow:0 12px 24px -12px rgba(25,50,48,.55);
+  box-shadow:0 14px 26px -12px rgba(56,60,130,.5);
 }
 .bedmap-card.occupied .bedmap-pt{color:#ffffff}
 .bedmap-card.occupied .bedmap-items{
   background:rgba(255,255,255,.13);
-  color:#eef6f5;
-  border:1px solid rgba(255,255,255,.15);
+  color:#eef1fc;
+  border:1px solid rgba(255,255,255,.18);
 }
-.bedmap-card.occupied .bedmap-row b{color:#ffd166}
-.bedmap-card.occupied .bedmap-row.has-val b{color:#ff9e96}
+.bedmap-card.occupied .bedmap-row b{color:#9be7a7}
+.bedmap-card.occupied .bedmap-row.has-val b{color:#ffd166}
 .bedmap-card.vip-card{
   background:#fffdf6;
-  border-color:#e3c169;
+  border-color:#e8c974;
 }
 .bedmap-card.vip-card.occupied{
-  background:linear-gradient(155deg, #4b3912 0%, #6b521a 100%);
+  background:linear-gradient(155deg, #574316 0%, #785d20 100%);
   border:2px solid #ffd166;
   color:#ffffff;
 }
 .bedmap-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .bedmap-num{
-  background:var(--green);color:#fff;font-weight:700;font-size:14px;
+  background:var(--mc-indigo);color:#fff;font-weight:700;font-size:14px;
   padding:3px 10px;border-radius:10px;
 }
-.bedmap-card.occupied .bedmap-num{background:var(--gold);color:#1d2b29}
-.bedmap-num.vip{background:var(--gold);color:#fff}
-.bedmap-num.aux{background:#5c7472;color:#fff}
+.bedmap-card.occupied .bedmap-num{background:var(--mc-mint);color:#183320}
+.bedmap-num.vip{background:#d4a020;color:#fff}
+.bedmap-num.aux{background:#6e749c;color:#fff}
 .bedmap-pt{
-  font-size:15px;font-weight:700;color:#162b29;line-height:1.3;
+  font-size:15px;font-weight:700;color:#232754;line-height:1.3;
   min-height:20px;
 }
-.bedmap-pt.empty{color:var(--mute);font-weight:500;font-size:12.5px}
+.bedmap-pt.empty{color:#8a90b2;font-weight:500;font-size:12.5px}
 .bedmap-items{
   font-size:11.5px;line-height:1.45;color:var(--ink);
-  background:var(--soft);border-radius:12px;padding:8px 10px;
+  background:#f4f6fb;border-radius:12px;padding:8px 10px;
   display:flex;flex-direction:column;gap:3px;
 }
 .bedmap-row{display:flex;gap:6px;align-items:baseline}
-.bedmap-row b{color:var(--green);min-width:56px;flex:none}
+.bedmap-row b{color:var(--mc-indigo);min-width:56px;flex:none}
 .bedmap-row.has-val b{color:var(--rose)}
 
 .mc-all-patients-stack{
@@ -641,99 +815,116 @@ body::after{
   gap:16px;
 }
 .mc-detail-card.stacked-item{
-  transition:border-color .18s, box-shadow .18s;
+  transition:border-color .2s, box-shadow .2s, transform .2s;
 }
 .mc-detail-card.stacked-item:hover{
-  border-color:var(--gold);
-  box-shadow:0 12px 26px -14px rgba(30,60,60,.3);
+  border-color:var(--mc-indigo);
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px -14px rgba(76,81,163,.3);
 }
 .mc-kbd-hint{
   font-size:11px;
-  color:var(--mute);
-  background:var(--soft);
-  padding:3px 9px;
+  color:var(--mc-indigo);
+  background:var(--mc-indigo-soft);
+  padding:4px 10px;
   border-radius:999px;
   font-weight:600;
 }
 
+/* HERO BOARDING-PASS BANNER (INDIGO + MINT ROUTE LINE) */
 .mc-hero-patient{
-  background:linear-gradient(135deg, #2d4745 0%, #3d5654 65%, #4b6b68 100%);
+  background:linear-gradient(135deg, #4e53a8 0%, #3d418c 65%, #323678 100%);
   color:#fff;
-  border-radius:20px;
-  padding:16px 20px;
-  margin-bottom:14px;
+  border-radius:24px;
+  padding:18px 22px;
+  margin-bottom:16px;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
-  gap:16px;
-  box-shadow:0 12px 26px -12px rgba(30,55,55,.45);
+  gap:18px;
+  box-shadow:0 16px 32px -14px rgba(56,60,130,.55);
   position:relative;
   overflow:hidden;
+}
+.mc-hero-patient::before{
+  content:"";
+  position:absolute;
+  top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle, rgba(126,200,138,.28) 0%, transparent 70%);
+  pointer-events:none;
 }
 .mc-hero-patient::after{
   content:"✦";
   position:absolute;
-  top:10px;right:16px;
-  color:var(--gold);
+  top:12px;right:18px;
+  color:var(--mc-mint);
   font-size:16px;
   animation:twinkleStar 3s ease-in-out infinite;
 }
 .mc-hero-bed-box{
-  background:var(--gold);
-  color:#fff;
-  border-radius:16px;
+  background:var(--mc-mint);
+  color:#17331f;
+  border-radius:18px;
   padding:10px 18px;
   text-align:center;
-  min-width:92px;
-  box-shadow:0 6px 16px -6px rgba(0,0,0,.35);
+  min-width:94px;
+  box-shadow:0 8px 18px -6px rgba(0,0,0,.3);
+  animation:mcFloatSlow 4s ease-in-out infinite;
 }
 .mc-hero-bed-box small{
-  display:block;font-size:10.5px;font-weight:700;letter-spacing:1px;opacity:.92;text-transform:uppercase;
+  display:block;font-size:10px;font-weight:700;letter-spacing:1px;opacity:.85;text-transform:uppercase;
 }
 .mc-hero-bed-box b{
   display:block;font-size:28px;font-weight:700;line-height:1.1;margin-top:2px;
 }
 .mc-hero-info{flex:1;min-width:210px}
 .mc-hero-name{
-  font-size:23px;font-weight:700;color:#ffffff;line-height:1.25;letter-spacing:.2px;
+  font-size:22px;font-weight:700;color:#ffffff;line-height:1.25;letter-spacing:.2px;
 }
 .mc-hero-meta{
-  font-size:13px;color:#e1efed;margin-top:5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  font-size:12.5px;color:#e3e6fb;margin-top:7px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
 }
 .mc-hero-pill{
   background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.25);
-  padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;
+  border:1px solid rgba(255,255,255,.26);
+  padding:4px 11px;border-radius:999px;font-size:12px;font-weight:600;color:#fff;
 }
 
+/* RIGHT WORKSPACE */
 .mc-pane-work{
-  background:#ffffff;
+  background:var(--mc-canvas);
   display:flex;
   flex-direction:column;
   max-height:calc(100vh - 36px);
   overflow-y:auto;
-  padding:20px 22px 32px;
+  padding:18px 22px 32px;
 }
 
+/* 4TH PANE: CONTINUOUS MEDICATIONS */
 .mc-pane-meds{
-  background:#fdfaf2;
-  border-left:2px solid #ead6a2;
+  background:#ffffff;
+  border-left:1.5px solid #e2e6f2;
   display:flex;
   flex-direction:column;
   max-height:calc(100vh - 36px);
   overflow-y:auto;
-  padding:20px 18px 32px;
+  padding:18px 18px 32px;
   animation:fadeSlideUp .26s cubic-bezier(.22,1,.36,1);
 }
 .mc-work-topbar{
+  background:#ffffff;
+  border-radius:22px;
+  padding:14px 18px;
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;
-  padding-bottom:14px;border-bottom:1.5px solid var(--line);margin-bottom:18px;
+  box-shadow:0 10px 24px -16px rgba(45,50,115,.22);
+  margin-bottom:16px;
 }
 .mc-detail-card{
-  background:var(--mc-bg);
-  border-radius:22px;
+  background:#ffffff;
+  border-radius:24px;
   padding:20px;
-  border:1.5px solid var(--line);
+  border:1.5px solid #e6eaf5;
+  box-shadow:0 12px 28px -18px rgba(45,50,115,.22);
 }
 .mc-detail-grid{
   display:grid;
@@ -742,22 +933,28 @@ body::after{
   font-size:13.5px;
   align-items:baseline;
 }
-.mc-detail-k{color:var(--mute);font-weight:600;font-size:12.5px}
-.mc-detail-v{color:var(--ink);font-weight:600}
+.mc-detail-k{color:#7c83a6;font-weight:600;font-size:12.5px}
+.mc-detail-v{color:#232754;font-weight:600}
 .mc-detail-v.diag{color:var(--ok);font-weight:700}
-.mc-detail-v.vital{color:var(--blue);font-weight:700}
+.mc-detail-v.vital{color:var(--mc-indigo);font-weight:700}
 .mc-detail-v.lab{color:var(--rose);font-weight:700}
 
+/* MEDICATION CARD ROW */
 .cont-med-row{
-  background:#ffffff;
-  border:2px solid #d7c082;
-  border-radius:16px;
+  background:#f8f9fe;
+  border:1.5px solid #dce1f2;
+  border-radius:18px;
   padding:13px 14px;
   display:flex;
   flex-direction:column;
   gap:10px;
   margin-top:10px;
-  box-shadow:0 6px 16px -10px rgba(140,100,13,.25);
+  box-shadow:0 8px 18px -12px rgba(76,81,163,.22);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.cont-med-row:hover{
+  border-color:var(--mc-indigo);
+  transform:translateY(-1px);
 }
 .cont-med-top{
   display:flex;
@@ -766,75 +963,94 @@ body::after{
 }
 .cmed-name{
   background:#ffffff !important;
-  border:2px solid #9db4b2 !important;
-  color:#132624 !important;
+  border:1.5px solid #c3cae3 !important;
+  color:#232754 !important;
   font-weight:700 !important;
-  font-size:14px !important;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+  font-size:13.5px !important;
+  border-radius:12px !important;
 }
 .cmed-name:focus{
-  border-color:var(--gold) !important;
-  box-shadow:0 0 0 3px rgba(212,160,32,.22) !important;
+  border-color:var(--mc-indigo) !important;
+  box-shadow:0 0 0 3px rgba(76,81,163,.16) !important;
 }
 .cont-med-times{
   display:flex;
   flex-wrap:wrap;
-  gap:8px;
+  gap:7px;
   align-items:center;
 }
 
 .mc-order-box{
-  background:#f8fbfb;
-  border:1.5px solid var(--line);
-  border-radius:20px;
+  background:#ffffff;
+  border:1.5px solid #e4e8f5;
+  border-radius:24px;
   padding:16px;
   display:flex;
   flex-direction:column;
   gap:12px;
+  box-shadow:0 12px 26px -18px rgba(45,50,115,.2);
 }
 .mc-order-item{
-  background:#fff;
-  border:1.5px solid #e1eceb;
-  border-radius:16px;
-  padding:12px 14px;
+  background:#f8f9fd;
+  border:1.5px solid #e4e8f5;
+  border-radius:18px;
+  padding:12px 15px;
   display:grid;
   grid-template-columns:175px 1fr;
   gap:12px;
   align-items:center;
+  transition:all .2s ease;
+}
+.mc-order-item:hover{
+  border-color:#c6cde8;
 }
 .mc-order-item.active-item{
-  border-color:var(--green);
-  background:#f5faf9;
+  border-color:var(--mc-indigo);
+  background:linear-gradient(135deg, #f3f5fd 0%, #f4fbf5 100%);
+  box-shadow:0 6px 16px -10px rgba(76,81,163,.28);
 }
 .mc-chk{
   display:flex;align-items:center;gap:10px;cursor:pointer;margin:0;
-  text-transform:none;font-size:13.5px;font-weight:700;color:var(--green);letter-spacing:0;
+  text-transform:none;font-size:13.5px;font-weight:700;color:var(--mc-indigo);letter-spacing:0;
 }
-.mc-chk input[type="checkbox"]{width:19px;height:19px;accent-color:var(--green);cursor:pointer;flex:none}
+.mc-chk input[type="checkbox"]{width:19px;height:19px;accent-color:var(--mc-indigo);cursor:pointer;flex:none}
 .mc-order-fields{
   display:flex;flex-wrap:wrap;gap:8px;align-items:center;
 }
 .mc-in{
-  background:var(--soft);border:1.5px solid transparent;border-radius:12px;
-  padding:8px 12px;font:inherit;font-size:13px;color:var(--ink);
+  background:#eef1f8;border:1.5px solid transparent;border-radius:12px;
+  padding:8px 12px;font:inherit;font-size:13px;color:#232754;
+  transition:all .18s ease;
 }
-.mc-in:focus{outline:none;background:#fff;border-color:var(--gold)}
+.mc-in:focus{outline:none;background:#fff;border-color:var(--mc-indigo);box-shadow:0 0 0 3px rgba(76,81,163,.12)}
 .mc-in:disabled{opacity:.45;cursor:not-allowed}
 .mc-in.time-round{
-  width:76px;text-align:center;font-weight:700;color:var(--blue);letter-spacing:.5px;
+  width:74px;text-align:center;font-weight:700;color:var(--mc-indigo);letter-spacing:.5px;
 }
 .mc-pill-group{display:flex;flex-wrap:wrap;gap:6px}
 .mc-rec-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:12px;
-  background:var(--soft);font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid transparent;
+  display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;
+  background:#eef1f8;font-size:12.5px;font-weight:600;cursor:pointer;border:1.5px solid transparent;
+  transition:all .18s ease;
 }
-.mc-rec-chip input{accent-color:var(--green);width:15px;height:15px}
-.mc-rec-chip:has(input:checked){background:#dcefe3;border-color:var(--ok);color:var(--ok)}
+.mc-rec-chip input{accent-color:var(--mc-mint-dark);width:15px;height:15px}
+.mc-rec-chip:has(input:checked){background:#e4f6e7;border-color:var(--mc-mint-dark);color:#1f5e2c}
 
-.modal{position:fixed;inset:0;background:rgba(30,50,50,.55);backdrop-filter:blur(4px);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal .box{background:#fff;border-radius:28px;max-width:540px;width:100%;padding:28px;box-shadow:0 24px 50px -15px rgba(20,40,40,.45)}
-.modal h3{font-size:18px;margin:10px 0;color:var(--green)}
-.modal .note{font-size:13.5px;line-height:1.7;background:var(--soft);border-radius:18px;padding:16px;margin:14px 0 20px}
+/* MED CARD BUTTON ACCENTS */
+body.medcard-app-mode .btn.gold{
+  background:linear-gradient(135deg, #7ec88a, #64b872);
+  color:#ffffff;
+  box-shadow:0 8px 18px -6px rgba(100,184,114,.65);
+}
+body.medcard-app-mode .btn.dark{
+  background:var(--mc-indigo);
+  color:#ffffff;
+  box-shadow:0 8px 18px -8px rgba(76,81,163,.6);
+}
+body.medcard-app-mode .chip.gold{
+  background:var(--mc-indigo-soft);
+  color:var(--mc-indigo);
+}
 
 .resizable-sheet-wrap{
   width:100%;
@@ -1546,12 +1762,17 @@ body::after{
      ========================================================= -->
 <div id="medCardStandaloneApp" class="medcard-shell hidden">
   <aside class="mc-pane-nav">
-    <div class="mc-mini-logo" onclick="openBedOverviewMap()" title="กดเพื่อดูผังเตียงรวม (เตียง 1-20, พ.1-พ.10, ส.1-ส.6)">
-      <b>MC</b><span>CARD</span>
+    <div class="mc-brand-header">
+      <div class="mc-mini-logo" onclick="openBedOverviewMap()" title="กดเพื่อดูผังเตียงรวม (เตียง 1-20, พ.1-พ.10, ส.1-ส.6)">
+        <b>MC</b><span>CARD</span>
+      </div>
+      <div class="mc-brand-title">MED CARD</div>
+      <div class="mc-brand-sub">IPD3 รพ.คอนสาร</div>
     </div>
+
     <button class="mc-nav-icon active" id="mcNavTreatment" onclick="setMedCardRightMode('detail')">
       <svg viewBox="0 0 24 24"><path d="M18 2l4 4M14 6l4 4M5 15l9-9 4 4-9 9H5v-4z"/></svg>
-      <span>Treatment</span>
+      <span>TREATMENT</span>
     </button>
     <button class="mc-nav-icon" id="mcNavAdd" onclick="openMedCardFormMode(null)">
       <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="4"/></svg>
@@ -1563,12 +1784,12 @@ body::after{
     </button>
     <button class="mc-nav-icon" id="mcNavSelectPrint" onclick="setMedCardRightMode('selectPrint')">
       <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-      <span>Select พิมพ์</span>
+      <span>SELECT พิมพ์</span>
     </button>
     <button class="mc-nav-icon" id="mcNavVipQueue" onclick="setMedCardRightMode('vipQueue')">
-      <span id="mcVipBadgeCount" class="mc-nav-badge hidden">0</span>
       <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       <span>คิวห้องพิเศษ</span>
+      <span id="mcVipBadgeCount" class="mc-nav-badge hidden">0</span>
     </button>
     <button class="mc-nav-icon" onclick="openBedSettingsFromMedCard()">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
@@ -1580,32 +1801,35 @@ body::after{
     </button>
 
     <div class="mc-nav-bottom">
-      <button class="mc-nav-icon" style="background:rgba(212,160,32,.2);border:1px solid var(--gold);color:#fff" onclick="backToMainRegistry('ADMIT')">
+      <button class="mc-nav-back-btn" onclick="backToMainRegistry('ADMIT')">
         <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span>กลับ Admit</span>
       </button>
-      <button class="mc-nav-icon" onclick="backToMainRegistry('HOME')">
+      <button class="mc-nav-back-btn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)" onclick="backToMainRegistry('HOME')">
         <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>
         <span>MC IPD3</span>
       </button>
     </div>
   </aside>
 
-  <!-- แถบที่ 2: แถบเตียง (กลาง) -->
+  <!-- แถบที่ 2: แถบเตียงแบบตั๋ว Ticket Cards (กลาง) -->
   <section class="mc-pane-beds">
     <div class="mc-beds-header">
       <div class="mc-beds-top">
-        <h2>treatment</h2>
-        <button class="btn dark sm" type="button" onclick="openMedCardFormMode(null)">+ เพิ่มรายการ</button>
+        <h2>TREATMENT</h2>
+        <button class="btn gold sm" type="button" onclick="openMedCardFormMode(null)">+ เพิ่มรายการ</button>
       </div>
       <div id="mcSyncStatusBox" class="hidden" style="margin-bottom:8px">
-        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--green);margin-bottom:3px">
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--mc-indigo);margin-bottom:3px">
           <span id="mcSyncText">กำลังดึงข้อมูล กรุณารอสักครู่...</span>
           <span id="mcSyncPct">0%</span>
         </div>
         <div class="sync-progress-track"><div id="mcSyncFill" class="sync-progress-fill"></div></div>
       </div>
-      <input id="mcBedSearchInput" class="mc-bed-search" type="search" placeholder="🔍 ค้นหาเตียง, ชื่อ, หัตถการ (DTX, LAB), เวลา (06.00)..." oninput="renderMedCardBedsPane()">
+      <div class="mc-pill-search-wrap">
+        <span class="mc-pill-search-ic">🔍</span>
+        <input id="mcBedSearchInput" class="mc-bed-search" type="search" placeholder="ค้นหาเตียง, ชื่อ, DTX, LAB, เวลา (06.00)..." oninput="renderMedCardBedsPane()">
+      </div>
     </div>
     <div id="mcBedsListContainer" class="mc-beds-list"></div>
   </section>
@@ -1722,16 +1946,16 @@ body::after{
         <div class="mc-order-item" id="box_DTX">
           <label class="mc-chk"><input type="checkbox" id="chk_DTX" onchange="toggleOrderBox('DTX')"><span>DTX</span></label>
           <div class="mc-order-fields">
-            <select id="freq_DTX" class="mc-in" style="min-width:175px;font-weight:600" onchange="applyPresetTimes('DTX', this.value)" disabled>
-              <option value="">-- เลือกความถี่ DTX --</option>
-              <option value="premeal , hs">premeal , hs (7, 11, 15, 20)</option>
-              <option value="q 6 hr">q 6 hr (6, 12, 18, 24)</option>
-              <option value="q 8 hr.">q 8 hr. (6, 14, 22)</option>
+            <select id="freq_DTX" class="mc-in" style="min-width:155px;font-weight:700" onchange="applyPresetTimes('DTX', this.value)" disabled>
+              <option value="">-- เลือกช่วงเวลา --</option>
+              <option value="Premeal , hs">Premeal , hs</option>
+              <option value="q 8 hr.">q 8 hr.</option>
+              <option value="q 6 hr">q 6 hr</option>
               <option value="q 4 hr">q 4 hr</option>
               <option value="q 2 hr">q 2 hr</option>
               <option value="q 1 hr">q 1 hr</option>
-              <option value="OD">OD</option>
               <option value="BID">BID</option>
+              <option value="OD">OD</option>
             </select>
             <input type="text" id="t_DTX_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_DTX_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
@@ -1745,12 +1969,13 @@ body::after{
         <div class="mc-order-item" id="box_HCT">
           <label class="mc-chk"><input type="checkbox" id="chk_HCT" onchange="toggleOrderBox('HCT')"><span>HCT</span></label>
           <div class="mc-order-fields">
-            <select id="freq_HCT" class="mc-in" style="min-width:175px;font-weight:600" onchange="applyPresetTimes('HCT', this.value)" disabled>
-              <option value="">-- เลือกความถี่ HCT --</option>
-              <option value="q 6 hr">q 6 hr (6, 12, 18, 24)</option>
-              <option value="q 8 hr.">q 8 hr. (6, 14, 22)</option>
+            <select id="freq_HCT" class="mc-in" style="min-width:155px;font-weight:700" onchange="applyPresetTimes('HCT', this.value)" disabled>
+              <option value="">-- เลือกช่วงเวลา --</option>
+              <option value="q 8 hr.">q 8 hr.</option>
+              <option value="q 6 hr">q 6 hr</option>
               <option value="q 4 hr">q 4 hr</option>
               <option value="q 12 hr">q 12 hr</option>
+              <option value="BID">BID</option>
               <option value="OD">OD</option>
             </select>
             <input type="text" id="t_HCT_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
@@ -2680,17 +2905,28 @@ function saveSettingsToSheets(){
 
 let contMedCounter = 0;
 
+const FREQUENCY_TIME_PRESETS = {
+  "Premeal , hs": ["07.00", "11.00", "15.00", "20.00"],
+  "premeal , hs": ["07.00", "11.00", "15.00", "20.00"],
+  "q 8 hr.": ["06.00", "14.00", "22.00"],
+  "q 6 hr": ["06.00", "12.00", "18.00", "24.00"],
+  "q 4 hr": ["02.00", "06.00", "10.00", "14.00", "18.00", "22.00"],
+  "q 2 hr": ["06.00", "08.00", "10.00", "12.00", "14.00", "16.00"],
+  "q 1 hr": ["06.00", "07.00", "08.00", "09.00", "10.00", "11.00"],
+  "q 12 hr": ["06.00", "18.00"],
+  "tid pc + hs": ["09.00", "13.00", "17.00", "20.00"],
+  "tid pc": ["09.00", "13.00", "17.00"],
+  "BID": ["09.00", "18.00"],
+  "OD": ["09.00"],
+  "hs": ["20.00"]
+};
+
 function applyPresetTimes(prefix, freqVal){
-  const presets = {
-    "premeal , hs": ["07.00", "11.00", "15.00", "20.00"],
-    "q 6 hr": ["06.00", "12.00", "18.00", "24.00"],
-    "q 8 hr.": ["06.00", "14.00", "22.00"],
-    "q 12 hr": ["06.00", "18.00"],
-    "OD": ["09.00"],
-    "BID": ["09.00", "18.00"]
-  };
-  const times = presets[freqVal];
-  if (!times) return;
+  const times = FREQUENCY_TIME_PRESETS[freqVal];
+  if (!times){
+    refreshInputFilledStates();
+    return;
+  }
   for (let i = 1; i <= 6; i++){
     const el = $(`t_${prefix}_${i}`);
     if (el) el.value = times[i - 1] || "";
@@ -2704,16 +2940,15 @@ function handleMedTimeInputFocus(firstInput){
   const sel = row.querySelector(".cmed-preset-sel");
   if (sel){
     sel.classList.remove("hidden");
-    try { sel.focus(); } catch(_) {}
   }
 }
 
 function applyMedTimePresetDropdown(selEl){
-  const val = selEl.value;
-  if (!val) return;
+  const freqVal = selEl.value;
+  if (!freqVal) return;
   const row = selEl.closest(".cont-med-row");
   if (!row) return;
-  const times = val.split(",").map(s => s.trim()).filter(Boolean);
+  const times = FREQUENCY_TIME_PRESETS[freqVal] || [];
   const inputs = row.querySelectorAll(".cmed-time");
   inputs.forEach((inp, idx) => {
     if (times[idx]){
@@ -2747,23 +2982,24 @@ function addContMedRow(drugVal = "", timesArr = []){
       <button type="button" class="btn rose sm" onclick="removeContMedRow('${rowId}')" title="ลบรายการยานี้">ลบ</button>
     </div>
     <div class="cont-med-times">
-      <span class="mini" style="font-weight:700;color:var(--green)">เวลาให้ยา (คลิกช่องแรกเพื่อเลือกชุดเวลา):</span>
-      <select class="mc-in cmed-preset-sel hidden" style="background:#fff7e6;border:1.5px solid var(--gold);font-weight:600;color:#8c640d" onchange="applyMedTimePresetDropdown(this)">
-        <option value="">-- แนะนำชุดเวลา --</option>
-        <option value="6,14,22">6, 14, 22 (q 8 hr)</option>
-        <option value="6,12,18,24">6, 12, 18, 24 (q 6 hr)</option>
-        <option value="7,11,15,20">7, 11, 15, 20 (premeal, hs)</option>
-        <option value="6,18">6, 18 (q 12 hr)</option>
-        <option value="9,13,17,20">9, 13, 17, 20 (tid pc + hs)</option>
-        <option value="9,13,17">9, 13, 17 (tid pc)</option>
-        <option value="9,18">9, 18 (bid)</option>
-        <option value="9">9 (OD เช้า)</option>
-        <option value="20">20 (hs ก่อนนอน)</option>
+      <span class="mini" style="font-weight:700;color:var(--mc-indigo)">ช่วงเวลาให้ยา:</span>
+      <select class="mc-in cmed-preset-sel" style="background:#eef0fb;border:1.5px solid var(--mc-indigo);font-weight:700;color:var(--mc-indigo)" onchange="applyMedTimePresetDropdown(this)">
+        <option value="">-- เลือกช่วงเวลา --</option>
+        <option value="q 8 hr.">q 8 hr.</option>
+        <option value="q 6 hr">q 6 hr</option>
+        <option value="Premeal , hs">Premeal , hs</option>
+        <option value="q 12 hr">q 12 hr</option>
+        <option value="tid pc + hs">tid pc + hs</option>
+        <option value="tid pc">tid pc</option>
+        <option value="BID">BID</option>
+        <option value="OD">OD</option>
+        <option value="hs">hs</option>
       </select>
       ${timeInputsHtml}
     </div>
   `;
   container.appendChild(div);
+  if (typeof refreshInputFilledStates === "function") refreshInputFilledStates();
 }
 
 function removeContMedRow(rowId){
@@ -3270,10 +3506,22 @@ function renderMedCardBedsPane(){
     const selected = r.ID === mcAppState.selectedId ? "selected" : "";
     const bedStr = String(r["เตียง"] || "-");
     const isVip = bedStr.trim().startsWith("พ.");
+    const dxShort = String(r["วินิจฉัย"] || "IPD3").slice(0, 18);
     return `
       <div class="mc-bed-item ${selected}" onclick="selectMedCardBed('${esc(r.ID)}')">
-        <div class="mc-bed-row1">
+        <div class="mc-ticket-top">
           <div class="mc-bed-num ${isVip ? "vip" : ""}">${esc(bedStr)}</div>
+          <div class="mc-ticket-route">
+            <div class="mc-ticket-route-lbl">${esc(dxShort)}</div>
+            <div class="mc-ticket-route-line">
+              <span class="dot"></span>
+              <span class="dash"></span>
+              <span>✚</span>
+              <span class="dash"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+          <span class="mc-ticket-pill-btn">${selected ? "กำลังดู" : "ดูการ์ด"}</span>
         </div>
         <div class="mc-bed-patient">${esc(r["ชื่อ-นามสกุล"] || "-")}</div>
         <div class="mc-bed-sub">
