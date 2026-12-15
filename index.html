@@ -1786,38 +1786,38 @@ body.medcard-app-mode .chip.gold{
   .mc-bed-sub{font-size:10px;margin-top:2px}
 
   /* =========================================================
-     3. TRUE DYNAMIC ISLAND PILL ABOVE BOTTOM NAVIGATOR ON MOBILE
+     3. TRUE TOP DYNAMIC ISLAND PILL (ALWAYS FLOATING ON TOP, ZERO OVERLAP)
      ========================================================= */
-  @keyframes dynamicIslandPopBottom{
-    0%{opacity:0;transform:translate(-50%, 22px) scale(0.86)}
-    70%{opacity:1;transform:translate(-50%, -2px) scale(1.02)}
+  @keyframes dynamicIslandPopTop{
+    0%{opacity:0;transform:translate(-50%, -18px) scale(0.88)}
+    70%{opacity:1;transform:translate(-50%, 2px) scale(1.015)}
     100%{opacity:1;transform:translate(-50%, 0) scale(1)}
   }
   #mcFormStickyHeader{
     position:fixed !important;
-    top:auto !important;
-    bottom:calc(72px + env(safe-area-inset-bottom, 0px)) !important;
+    top:calc(54px + env(safe-area-inset-top, 0px)) !important;
+    bottom:auto !important;
     left:50% !important;
     right:auto !important;
     transform:translateX(-50%) !important;
-    width:calc(100vw - 20px) !important;
-    max-width:460px !important;
+    width:calc(100vw - 18px) !important;
+    max-width:480px !important;
     z-index:990 !important;
-    background:rgba(10, 16, 28, 0.94) !important;
-    backdrop-filter:blur(22px) saturate(190%) !important;
-    -webkit-backdrop-filter:blur(22px) saturate(190%) !important;
+    background:rgba(10, 16, 28, 0.95) !important;
+    backdrop-filter:blur(24px) saturate(200%) !important;
+    -webkit-backdrop-filter:blur(24px) saturate(200%) !important;
     color:#ffffff !important;
-    border:1.5px solid rgba(158, 197, 255, 0.48) !important;
+    border:1.5px solid rgba(158, 197, 255, 0.5) !important;
     border-radius:999px !important;
     padding:7px 9px 7px 11px !important;
     margin:0 !important;
-    box-shadow:0 14px 32px -6px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 1px rgba(255,255,255,.18) !important;
+    box-shadow:0 14px 30px -6px rgba(5, 18, 42, .58), 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 1px rgba(255,255,255,.22) !important;
     display:flex !important;
     flex-wrap:nowrap !important;
     align-items:center !important;
     justify-content:space-between !important;
     gap:8px !important;
-    animation:dynamicIslandPopBottom .34s cubic-bezier(.22, 1.25, .36, 1) forwards !important;
+    animation:dynamicIslandPopTop .32s cubic-bezier(.22, 1.25, .36, 1) forwards !important;
   }
   #mcFormStickyHeader > div:first-child{
     display:flex !important;
@@ -1871,10 +1871,10 @@ body.medcard-app-mode .chip.gold{
     box-shadow:0 4px 12px -2px rgba(22, 163, 74, .65) !important;
   }
 
-  /* Clear top padding since Dynamic Island is now docked above Bottom Navigator */
+  /* Reserve clean breathing room below Top Dynamic Island & above Bottom Navigator */
   #mcStandaloneForm{
-    padding-top:4px !important;
-    padding-bottom:66px !important;
+    padding-top:54px !important;
+    padding-bottom:24px !important;
   }
 
   /* Clean mobile layout: hide noisy banners/hints & make form inputs compact 2-col grids */
@@ -1978,7 +1978,7 @@ body.medcard-app-mode .chip.gold{
     border-left:none;
     border-top:2px solid #e6d19a;
     border-radius:20px;
-    padding:14px 12px 76px;
+    padding:14px 12px 115px;
     margin:0 10px;
   }
 
@@ -1986,7 +1986,7 @@ body.medcard-app-mode .chip.gold{
      4. FLOATING BOTTOM NAVIGATION BAR (BOTH MOBILE APPS)
      ========================================================= */
   .toast-stack{
-    bottom:136px;
+    bottom:82px;
     right:10px;
     width:calc(100vw - 20px);
   }
@@ -4477,7 +4477,6 @@ function updateSelectedBedCardHighlight(id){
 function syncMobileStickyOffsets(){
   const navEl = document.querySelector(".mc-pane-nav");
   const bedsEl = document.querySelector(".mc-pane-beds");
-  const bnavEl = $("mcMobileBnav");
   const formHdr = $("mcFormStickyHeader");
   if (window.innerWidth > 820){
     if (bedsEl) bedsEl.style.top = "";
@@ -4488,11 +4487,10 @@ function syncMobileStickyOffsets(){
     return;
   }
   const navH = navEl ? navEl.offsetHeight : 48;
-  const bnavH = (bnavEl && !bnavEl.classList.contains("hidden") && bnavEl.offsetHeight > 0) ? bnavEl.offsetHeight : 64;
   if (bedsEl) bedsEl.style.top = navH + "px";
   if (formHdr){
-    formHdr.style.top = "auto";
-    formHdr.style.bottom = (bnavH + 8) + "px";
+    formHdr.style.top = (navH + 6) + "px";
+    formHdr.style.bottom = "auto";
   }
 }
 window.addEventListener("resize", syncMobileStickyOffsets);
