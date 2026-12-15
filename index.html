@@ -1731,18 +1731,21 @@ body.medcard-app-mode .chip.gold{
   .mc-bed-patient{font-size:13px;margin-top:5px}
   .mc-bed-sub{font-size:10.5px;margin-top:2px}
 
-  /* Sticky Form Patient Banner right below the Bed Strip on Mobile */
+  /* Sticky Form Patient Banner right below the Bed Strip on Mobile (Always visible while scrolling) */
   #mcFormStickyHeader{
+    position:-webkit-sticky !important;
     position:sticky !important;
-    top:198px !important;
-    z-index:50 !important;
+    top:var(--mc-mobile-sticky-top, 188px) !important;
+    z-index:54 !important;
     background:linear-gradient(135deg, #0d3b66 0%, #175298 100%) !important;
     color:#ffffff !important;
-    border:1.5px solid #9ec5ff !important;
+    border:2px solid #9ec5ff !important;
     border-radius:16px !important;
     padding:10px 12px !important;
     margin:0 0 12px 0 !important;
-    box-shadow:0 10px 24px -8px rgba(8, 32, 72, .55) !important;
+    box-shadow:0 12px 26px -6px rgba(8, 32, 72, .62) !important;
+    backdrop-filter:blur(12px) !important;
+    -webkit-backdrop-filter:blur(12px) !important;
   }
   #mcFormStickyHeader #mcFormTitle{
     color:#ffffff !important;
@@ -3504,9 +3507,16 @@ function populateQuickSelectDropdowns(){
 
 function syncQuickBedDropdown(bedVal){
   const qBed = $("mcQuickBedSelect");
-  if (!qBed) return;
-  const matched = Array.from(qBed.options).find(o => !o.disabled && normalizeBedKey(o.value) === normalizeBedKey(bedVal));
-  qBed.value = matched ? matched.value : "";
+  if (qBed){
+    const matched = Array.from(qBed.options).find(o => !o.disabled && normalizeBedKey(o.value) === normalizeBedKey(bedVal));
+    qBed.value = matched ? matched.value : "";
+  }
+  const ptNm = ($("mcFormName")?.value || "").trim();
+  const cleanBed = String(bedVal || "").trim();
+  if (cleanBed || ptNm){
+    $("mcFormTitle").textContent = cleanBed && ptNm ? `เตียง ${cleanBed} • ${ptNm}` : (ptNm || `เตียง ${cleanBed}`);
+  }
+  syncMobileStickyOffsets();
 }
 
 function onQuickBedSelectChange(bedVal){
@@ -3879,6 +3889,8 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
     $("mcStepBanner").className = "alert i";
     $("mcStepBanner").innerHTML = "เลือก <b>เตียงว่าง</b> และ <b>รายชื่อผู้ป่วยที่บันทึกไว้ใน M COLLECT ADMIT</b> (ป้องกันเตียงซ้ำและ AN ซ้ำอัตโนมัติ)";
   }
+  requestAnimationFrame(syncMobileStickyOffsets);
+  setTimeout(syncMobileStickyOffsets, 120);
 }
 
 function collectTimes(prefix, count){
@@ -4294,12 +4306,22 @@ function syncMobileStickyOffsets(){
   const navEl = document.querySelector(".mc-pane-nav");
   const bedsEl = document.querySelector(".mc-pane-beds");
   const formHdr = $("mcFormStickyHeader");
-  const navH = navEl ? navEl.offsetHeight : 56;
+  const navH = navEl ? Math.round(navEl.getBoundingClientRect().height) : 56;
   if (bedsEl) bedsEl.style.top = navH + "px";
-  const bedsH = bedsEl ? bedsEl.offsetHeight : 142;
-  if (formHdr) formHdr.style.top = (navH + bedsH + 4) + "px";
+  const bedsH = bedsEl ? Math.round(bedsEl.getBoundingClientRect().height) : 132;
+  const stickyTop = navH + bedsH + 4;
+  document.documentElement.style.setProperty("--mc-mobile-sticky-top", stickyTop + "px");
+  if (formHdr) formHdr.style.top = stickyTop + "px";
 }
 window.addEventListener("resize", syncMobileStickyOffsets);
+window.addEventListener("scroll", syncMobileStickyOffsets, { passive: true });
+if (typeof ResizeObserver !== "undefined"){
+  const mcStickyRO = new ResizeObserver(() => syncMobileStickyOffsets());
+  const _nav = document.querySelector(".mc-pane-nav");
+  const _beds = document.querySelector(".mc-pane-beds");
+  if (_nav) mcStickyRO.observe(_nav);
+  if (_beds) mcStickyRO.observe(_beds);
+}
 
 function selectMedCardBed(id){
   const isEditingInForm = !$("mcStandaloneForm").classList.contains("hidden");
