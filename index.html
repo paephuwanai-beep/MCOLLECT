@@ -18,24 +18,29 @@
 
   <style>
     :root {
-      /* 1. โทนสีน้ำเงินเข้มชัดขึ้น + High-Contrast Glassmorphism */
-      --navy-950: #061533;
-      --navy-900: #0a224e;
-      --navy-800: #0f3270;
-      --blue-700: #15469b;
-      --blue-600: #1d5bc4;
-      --blue-500: #2970e5;
+      /* 1. โทนสีน้ำเงินเข้มชัดขึ้นเฉพาะโมดูล MED CARD + High-Contrast Modern Glassmorphism */
+      --navy-950: #030e26;
+      --navy-900: #061b47;
+      --navy-800: #0a2a6b;
+      --blue-700: #103d96;
+      --blue-600: #1752c4;
+      --blue-500: #2563eb;
       --sky-400: #38bdf8;
       --amber-400: #fbbf24;
       --emerald-600: #059669;
       --rose-600: #e11d48;
 
-      --glass-bg: rgba(255, 255, 255, 0.84);
-      --glass-bg-strong: rgba(255, 255, 255, 0.94);
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-bg-strong: rgba(255, 255, 255, 0.95);
+      /* Deep Navy Glassmorphism เฉพาะส่วนสีน้ำเงินของ MED CARD */
+      --medcard-navy-glass: linear-gradient(155deg, rgba(3, 14, 38, 0.96) 0%, rgba(10, 42, 107, 0.94) 55%, rgba(16, 61, 150, 0.92) 100%);
+      --medcard-navy-border: rgba(147, 197, 253, 0.42);
+      --medcard-navy-shadow: 0 14px 34px rgba(3, 14, 38, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+
       --glass-navy: linear-gradient(160deg, rgba(6, 21, 51, 0.96) 0%, rgba(15, 50, 112, 0.93) 100%);
-      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.82);
       --glass-shadow: 0 12px 32px rgba(6, 21, 51, 0.14);
-      --text-main: #0a1931;
+      --text-main: #06142e;
       --text-muted: #475569;
     }
 
@@ -50,19 +55,19 @@
       min-height: 100vh;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 12% 14%, rgba(21, 70, 155, 0.24) 0%, transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(10, 34, 78, 0.20) 0%, transparent 45%),
+        radial-gradient(circle at 12% 14%, rgba(16, 61, 150, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(6, 27, 71, 0.18) 0%, transparent 45%),
         linear-gradient(135deg, #dce7f7 0%, #ebf1fa 50%, #d4e2f6 100%);
       background-attachment: fixed;
       overflow-x: hidden;
     }
 
-    /* 2. Modern Glassmorphism Utility Classes */
+    /* Modern Glassmorphism Utility Classes */
     .glass-panel {
       background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(20px) saturate(170%);
+      -webkit-backdrop-filter: blur(20px) saturate(170%);
       border: 1.5px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
       border-radius: 22px;
@@ -73,18 +78,40 @@
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px) saturate(175%);
       -webkit-backdrop-filter: blur(22px) saturate(175%);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 10px 28px rgba(10, 34, 78, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 28px rgba(6, 27, 71, 0.12);
       border-radius: 20px;
     }
 
     .navy-gradient-box {
       background: var(--glass-navy);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #ffffff;
       box-shadow: 0 12px 30px rgba(6, 21, 51, 0.28);
+    }
+
+    /* 1. Deep Navy Glassmorphism เฉพาะส่วนสีน้ำเงินของโมดูล MED CARD */
+    .medcard-navy-surface {
+      background: var(--medcard-navy-glass) !important;
+      backdrop-filter: blur(22px) saturate(185%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+      border: 1.5px solid var(--medcard-navy-border) !important;
+      box-shadow: var(--medcard-navy-shadow) !important;
+      color: #ffffff !important;
+      position: relative;
+      overflow: hidden;
+    }
+    .medcard-navy-surface::before {
+      content: "";
+      position: absolute;
+      top: -45%;
+      left: -15%;
+      width: 65%;
+      height: 140%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      pointer-events: none;
     }
 
     /* Animations */
@@ -97,9 +124,13 @@
       100% { background-position: 200% center; }
     }
     @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(41, 112, 229, 0.45); }
-      70% { box-shadow: 0 0 0 10px rgba(41, 112, 229, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(41, 112, 229, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+      70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    @keyframes soundWave {
+      0%, 100% { transform: scaleY(0.5); }
+      50% { transform: scaleY(1.25); }
     }
 
     .animate-in {
@@ -114,11 +145,48 @@
       animation: shimmerSweep 4.5s linear infinite;
     }
 
+    /* Voice Toast Indicator */
+    #voiceBanner {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 4500;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 99px;
+      background: var(--medcard-navy-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(3, 14, 38, 0.35);
+      font-size: 13px;
+      font-weight: 600;
+      animation: fadeSlideUp 0.25s ease;
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 12px;
+      background: #38bdf8;
+      border-radius: 3px;
+      animation: soundWave 0.65s infinite ease-in-out;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+
     /* Loading Overlay */
     #loadingOverlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 21, 51, 0.72);
+      background: rgba(3, 14, 38, 0.74);
       backdrop-filter: blur(12px);
       z-index: 9999;
       display: none;
@@ -131,10 +199,10 @@
       width: min(360px, 88vw);
       padding: 26px;
       border-radius: 24px;
-      background: rgba(10, 34, 78, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(6, 27, 71, 0.94);
+      border: 1px solid rgba(147, 197, 253, 0.35);
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
     }
     .progress-track {
       width: 100%;
@@ -179,15 +247,15 @@
     .brand-header {
       text-align: center;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
     .robot-avatar {
       width: 68px;
       height: 68px;
       margin: 0 auto 10px;
       border-radius: 22px;
-      background: linear-gradient(145deg, #2970e5, #0a224e);
-      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(145deg, #2563eb, #061b47);
+      border: 2px solid rgba(255, 255, 255, 0.5);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -209,7 +277,7 @@
       width: 100%;
       border: 1px solid transparent;
       background: transparent;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.9);
       padding: 12px 15px;
       border-radius: 15px;
       font-size: 14.5px;
@@ -222,7 +290,7 @@
       text-align: left;
     }
     .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
       transform: translateX(3px);
     }
@@ -230,7 +298,7 @@
       background: #ffffff;
       color: var(--navy-900);
       font-weight: 700;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
     }
     .nav-btn.active i {
       color: var(--blue-600);
@@ -241,7 +309,7 @@
       flex-direction: column;
       gap: 8px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     /* Main Workspace */
@@ -271,16 +339,16 @@
     .btn-primary {
       background: linear-gradient(135deg, var(--blue-600), var(--navy-800));
       color: #fff;
-      box-shadow: 0 6px 16px rgba(15, 50, 112, 0.28);
+      box-shadow: 0 6px 16px rgba(10, 42, 107, 0.32);
     }
     .btn-primary:hover {
       background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
-      box-shadow: 0 8px 22px rgba(21, 70, 155, 0.36);
+      box-shadow: 0 8px 22px rgba(16, 61, 150, 0.4);
     }
     .btn-soft {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--navy-900);
-      border: 1px solid rgba(15, 50, 112, 0.18);
+      border: 1px solid rgba(10, 42, 107, 0.2);
     }
     .btn-soft:hover {
       background: #ffffff;
@@ -300,8 +368,8 @@
       width: 100%;
       padding: 10px 13px;
       border-radius: 12px;
-      border: 1.5px solid rgba(15, 50, 112, 0.2);
-      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid rgba(10, 42, 107, 0.22);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--text-main);
       font-size: 14px;
       outline: none;
@@ -309,7 +377,7 @@
     }
     .form-control:focus, .form-select:focus {
       border-color: var(--blue-600);
-      box-shadow: 0 0 0 3.5px rgba(29, 91, 196, 0.18);
+      box-shadow: 0 0 0 3.5px rgba(23, 82, 196, 0.18);
     }
     .form-label {
       display: block;
@@ -340,10 +408,10 @@
     }
     .stat-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 16px 34px rgba(6, 21, 51, 0.22);
+      box-shadow: 0 16px 34px rgba(6, 21, 51, 0.24);
     }
 
-    /* Treatment Split Layout */
+    /* Treatment Split Layout (MED CARD Module) */
     .treatment-layout {
       display: grid;
       grid-template-columns: 330px 1fr;
@@ -358,8 +426,8 @@
     .patient-item {
       padding: 13px 14px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid rgba(15, 50, 112, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(10, 42, 107, 0.16);
       margin-bottom: 10px;
       cursor: pointer;
       transition: all 0.22s ease;
@@ -370,9 +438,10 @@
     }
     .patient-item.active {
       border: 2px solid var(--blue-600);
-      background: linear-gradient(135deg, rgba(219, 234, 254, 0.95), rgba(255, 255, 255, 0.98));
-      box-shadow: 0 8px 20px rgba(21, 70, 155, 0.16);
+      background: linear-gradient(135deg, rgba(219, 234, 254, 0.96), rgba(255, 255, 255, 0.99));
+      box-shadow: 0 8px 20px rgba(16, 61, 150, 0.18);
     }
+    /* ปรับสีน้ำเงินเข้มชัดขึ้นเฉพาะส่วนสีฟ้าของ MED CARD */
     .bed-badge {
       display: inline-flex;
       align-items: center;
@@ -383,11 +452,22 @@
       border-radius: 12px;
       font-weight: 700;
       font-size: 14px;
-      background: var(--navy-800);
-      color: #fff;
+      background: linear-gradient(145deg, #061b47, #103d96);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(6, 27, 71, 0.28);
     }
-    .bed-badge.special { background: #b45309; }
-    .bed-badge.common { background: #0f766e; }
+    .bed-badge.special { background: linear-gradient(145deg, #92400e, #b45309); }
+    .bed-badge.common { background: linear-gradient(145deg, #115e59, #0f766e); }
+
+    .medcard-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #061b47, #1752c4);
+      color: #ffffff;
+      padding: 3px 10px;
+      border-radius: 99px;
+      box-shadow: 0 3px 8px rgba(6, 27, 71, 0.25);
+    }
 
     /* Bed Map Grid */
     .bed-map-grid {
@@ -398,16 +478,16 @@
     .bed-slot {
       padding: 11px;
       border-radius: 15px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid rgba(15, 50, 112, 0.14);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(10, 42, 107, 0.15);
       font-size: 12.5px;
       transition: 0.2s;
     }
     .bed-slot.occupied {
-      background: linear-gradient(145deg, rgba(15, 50, 112, 0.94), rgba(29, 91, 196, 0.92));
+      background: var(--medcard-navy-glass);
       color: #ffffff;
-      border-color: rgba(255,255,255,0.4);
-      box-shadow: 0 6px 16px rgba(10, 34, 78, 0.2);
+      border-color: rgba(147, 197, 253, 0.45);
+      box-shadow: 0 6px 16px rgba(3, 14, 38, 0.26);
     }
 
     /* Dynamic Form Rows (DTX, Hct, Meds) */
@@ -416,11 +496,11 @@
       grid-template-columns: 1.2fr 1.2fr 1.6fr auto;
       gap: 8px;
       align-items: center;
-      background: rgba(241, 245, 249, 0.9);
+      background: rgba(241, 245, 249, 0.92);
       padding: 9px;
       border-radius: 13px;
       margin-bottom: 8px;
-      border: 1px solid rgba(15, 50, 112, 0.12);
+      border: 1px solid rgba(10, 42, 107, 0.14);
     }
 
     /* DO LIST & WORKLIST Tables */
@@ -433,8 +513,8 @@
     .dolist-tab {
       padding: 9px 16px;
       border-radius: 12px;
-      border: 1.5px solid rgba(15, 50, 112, 0.2);
-      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid rgba(10, 42, 107, 0.22);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--navy-900);
       font-weight: 600;
       cursor: pointer;
@@ -472,7 +552,7 @@
       overflow: auto;
     }
 
-    /* 3. A4 Print Preview Form (Font: Google Sans, ไม่มีคำว่า "พอดีเป๊ะ", ย้าย HN ไปใต้ QR code) */
+    /* 2. A4 Print Preview Form (ฟอนต์ Google Sans, ตัดคำว่า "พอดีเป๊ะ" ออก, ย้าย HN ไปไว้หน้าตัวเลขใต้ QR code) */
     #a4PrintWrapper {
       background: #ffffff;
       width: 210mm;
@@ -480,12 +560,12 @@
       margin: 0 auto;
       padding: 8mm 9mm;
       color: #000000;
-      font-family: 'Google Sans', 'Kanit', sans-serif;
+      font-family: 'Google Sans', sans-serif !important;
       border: 1px solid #cbd5e1;
       box-shadow: 0 12px 30px rgba(0,0,0,0.12);
     }
     #a4PrintWrapper * {
-      font-family: 'Google Sans', 'Kanit', sans-serif !important;
+      font-family: 'Google Sans', sans-serif !important;
     }
     .a4-table {
       width: 100%;
@@ -545,21 +625,21 @@
         left: 10px;
         right: 10px;
         height: 66px;
-        background: var(--glass-navy);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1.5px solid rgba(255,255,255,0.28);
+        background: var(--medcard-navy-glass);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border: 1.5px solid rgba(147, 197, 253, 0.4);
         border-radius: 22px;
         z-index: 1000;
         justify-content: space-around;
         align-items: center;
         padding: 0 6px;
-        box-shadow: 0 12px 30px rgba(6, 21, 51, 0.38);
+        box-shadow: 0 12px 30px rgba(3, 14, 38, 0.42);
       }
       .mob-nav-item {
         background: transparent;
         border: none;
-        color: rgba(255,255,255,0.78);
+        color: rgba(255,255,255,0.82);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -595,6 +675,12 @@
 </head>
 <body>
 
+  <!-- Live Voice Action Banner -->
+  <div id="voiceBanner">
+    <div class="eq-bars"><span></span><span></span><span></span></div>
+    <span id="voiceBannerText">กำลังพูด...</span>
+  </div>
+
   <!-- Loading Overlay -->
   <div id="loadingOverlay">
     <div class="loader-box">
@@ -609,15 +695,15 @@
   </div>
 
   <div class="app-shell">
-    <!-- Left Sidebar -->
-    <aside class="sidebar navy-gradient-box">
+    <!-- Left Sidebar (1. ปรับโทนสีน้ำเงินเข้มชัดขึ้น + Modern Glassmorphism) -->
+    <aside class="sidebar medcard-navy-surface">
       <div>
         <div class="brand-header">
           <div class="robot-avatar">
             <i class="fa-solid fa-user-nurse"></i>
           </div>
-          <div class="shimmer-title" style="font-size: 19px; font-weight: 700; letter-spacing: 0.4px;">MED CARD</div>
-          <div style="font-size: 11.5px; color: #cbd5e1; margin-top: 2px;">All act Nursing • IPD3 คอนสาร</div>
+          <div class="shimmer-title" style="font-size: 20px; font-weight: 700; letter-spacing: 0.4px;">MED CARD</div>
+          <div style="font-size: 11.5px; color: #e2e8f0; margin-top: 2px;">All act Nursing • IPD3 คอนสาร</div>
         </div>
 
         <nav class="nav-list">
@@ -670,7 +756,7 @@
             <div style="font-size: 13.5px; color: #e2e8f0;">ระบบบริหารจัดการทะเบียนผู้ป่วยใน การให้ยา และหัตถการออนไลน์ 100%</div>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="btn btn-soft" onclick="speakText('Hello welcome to M COLLECT', 'en-US')">
+            <button class="btn btn-soft" onclick="playActionVoice('welcome')">
               <i class="fa-solid fa-volume-high"></i> ฟังเสียงต้อนรับ
             </button>
             <button class="btn btn-primary" onclick="syncAllData(true)">
@@ -679,15 +765,15 @@
           </div>
         </div>
 
-        <!-- MCOLLECT Main Action Cards (5, 6, 7, 8, 9 Voice Triggers) -->
+        <!-- MCOLLECT Main Action Cards (Voice Triggers 1-5) -->
         <div class="mcollect-grid">
-          <div class="stat-card navy-gradient-box" onclick="triggerMedCardMenu()">
+          <div class="stat-card medcard-navy-surface" onclick="triggerMedCardMenu()">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size: 13px; color: #93c5fd; font-weight: 600;">ระบบดูแลการให้ยา</span>
               <i class="fa-solid fa-notes-medical" style="font-size: 26px; color: #38bdf8;"></i>
             </div>
             <h2 style="margin: 10px 0 4px; font-size: 22px;">MED CARD</h2>
-            <p style="margin: 0; font-size: 13px; color: #cbd5e1;">จัดการแผนการรักษา ยาต่อเนื่อง H/C และ DO LIST</p>
+            <p style="margin: 0; font-size: 13px; color: #e2e8f0;">จัดการแผนการรักษา ยาต่อเนื่อง H/C และ DO LIST</p>
           </div>
 
           <div class="stat-card glass-card-strong" onclick="triggerAdmitAction()" style="border-left: 6px solid var(--blue-600);">
@@ -744,7 +830,7 @@
         </div>
       </section>
 
-      <!-- 2. TREATMENT VIEW -->
+      <!-- 2. TREATMENT VIEW (MED CARD Module) -->
       <section id="view-treatment" class="view-section active">
         <div class="treatment-layout">
           <!-- Left List -->
@@ -791,9 +877,9 @@
                 </div>
               </div>
 
-              <!-- Nurse Angie Badge -->
-              <div class="glass-card-strong" style="padding: 10px 14px; display:flex; align-items:center; gap: 11px; border-color: rgba(29,91,196,0.28);">
-                <div style="width:42px; height:42px; border-radius:14px; background:var(--navy-800); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px;">
+              <!-- Nurse Angie Badge (Glassmorphism + Dark Navy Accent) -->
+              <div class="glass-card-strong" style="padding: 10px 14px; display:flex; align-items:center; gap: 11px; border-color: rgba(16, 61, 150, 0.32);">
+                <div style="width:42px; height:42px; border-radius:14px; background:linear-gradient(145deg, #061b47, #103d96); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; box-shadow: 0 4px 12px rgba(6,27,71,0.28);">
                   <i class="fa-solid fa-robot"></i>
                 </div>
                 <div>
@@ -803,32 +889,32 @@
               </div>
             </div>
 
-            <!-- Selected Patient Card -->
+            <!-- Selected Patient Card (1. Deep Navy Glassmorphism เฉพาะส่วนสีน้ำเงินใน MED CARD) -->
             <div class="glass-panel" style="padding: 18px;" id="patientDetailCard">
-              <!-- Navy Banner -->
-              <div class="navy-gradient-box" style="padding: 16px 20px; border-radius: 18px; display:flex; align-items:center; gap: 16px; flex-wrap:wrap; margin-bottom: 16px;">
-                <div style="background: rgba(255,255,255,0.95); color: var(--navy-900); border-radius: 15px; padding: 8px 16px; text-align:center; min-width: 68px;">
+              <!-- Deep Navy Glassmorphism Banner -->
+              <div class="medcard-navy-surface" style="padding: 18px 22px; border-radius: 20px; display:flex; align-items:center; gap: 16px; flex-wrap:wrap; margin-bottom: 16px;">
+                <div style="background: rgba(255, 255, 255, 0.96); color: var(--navy-950); border-radius: 16px; padding: 8px 18px; text-align:center; min-width: 72px; box-shadow: 0 6px 16px rgba(0,0,0,0.22);">
                   <div style="font-size: 11px; font-weight: 700; color: var(--blue-700);">เตียง</div>
-                  <div style="font-size: 24px; font-weight: 800; line-height: 1.1;" id="cardBed">-</div>
+                  <div style="font-size: 25px; font-weight: 800; line-height: 1.1;" id="cardBed">-</div>
                 </div>
-                <div style="flex:1;">
-                  <div style="font-size: 21px; font-weight: 700; margin-bottom: 6px;" id="cardName">-</div>
-                  <div style="display:flex; flex-wrap:wrap; gap: 8px; font-size: 12.5px;">
-                    <span style="background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 99px;" id="cardAge">อายุ: -</span>
-                    <span style="background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 99px;" id="cardAn">AN: -</span>
-                    <span style="background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 99px;" id="cardHn">HN: -</span>
-                    <span style="background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 99px;" id="cardDate">วันที่: -</span>
+                <div style="flex:1; position: relative; z-index: 1;">
+                  <div style="font-size: 22px; font-weight: 700; margin-bottom: 7px; letter-spacing: 0.2px; text-shadow: 0 2px 6px rgba(0,0,0,0.35);" id="cardName">-</div>
+                  <div style="display:flex; flex-wrap:wrap; gap: 8px; font-size: 12.5px; font-weight: 600;">
+                    <span style="background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 99px;" id="cardAge">อายุ: -</span>
+                    <span style="background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 99px;" id="cardAn">AN: -</span>
+                    <span style="background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 99px;" id="cardHn">HN: -</span>
+                    <span style="background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255,255,255,0.28); padding: 4px 11px; border-radius: 99px;" id="cardDate">วันที่: -</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Clinical Rows -->
-              <div style="display:grid; grid-template-columns: 135px 1fr; gap: 12px 14px; font-size: 14px; align-items: start;">
+              <!-- Clinical Rows (อ่านง่าย ชัดเจน) -->
+              <div style="display:grid; grid-template-columns: 145px 1fr; gap: 12px 14px; font-size: 14.5px; align-items: start;">
                 <div style="font-weight: 600; color: var(--text-muted);">Diagnosis</div>
-                <div style="font-weight: 600; color: var(--navy-900);" id="cardDx">-</div>
+                <div style="font-weight: 700; color: var(--navy-900);" id="cardDx">-</div>
 
                 <div style="font-weight: 600; color: var(--text-muted);">IV fluid</div>
-                <div style="font-weight: 600; color: var(--blue-700);" id="cardIv">-</div>
+                <div style="font-weight: 700; color: var(--blue-700);" id="cardIv">-</div>
 
                 <div style="font-weight: 600; color: var(--text-muted);">ยาต่อเนื่อง</div>
                 <div id="cardMeds" style="display:flex; flex-direction:column; gap:7px;">-</div>
@@ -837,13 +923,13 @@
                 <div id="cardDtxHct" style="display:flex; flex-wrap:wrap; gap:7px;">-</div>
 
                 <div style="font-weight: 600; color: var(--text-muted);">LAB / X-ray / Consult</div>
-                <div id="cardLabs" style="color: var(--navy-900); font-weight: 500;">-</div>
+                <div style="color: var(--navy-900); font-weight: 600;" id="cardLabs">-</div>
 
                 <div style="font-weight: 600; color: var(--text-muted);">H/C day 2</div>
-                <div style="color: #b45309; font-weight: 600;" id="cardHc2">-</div>
+                <div style="color: #b45309; font-weight: 700;" id="cardHc2">-</div>
 
                 <div style="font-weight: 600; color: var(--text-muted);">H/C day 5</div>
-                <div style="color: #b45309; font-weight: 600;" id="cardHc5">-</div>
+                <div style="color: #b45309; font-weight: 700;" id="cardHc5">-</div>
 
                 <div style="font-weight: 600; color: var(--text-muted);">แพทย์</div>
                 <div style="font-weight: 700; color: var(--navy-900);" id="cardDoctor">-</div>
@@ -853,7 +939,7 @@
         </div>
       </section>
 
-      <!-- 3. DO LIST & WORKLIST VIEW (4. ปรับเงื่อนไข H/C day 2 & day 5) -->
+      <!-- 3. DO LIST & WORKLIST VIEW (3. ช่องหัตถการ เวรดึก เช้า บ่าย เอาตามผล H/C day2, day5 ออก แต่ยังมี LAB ไว้; แท็บ WORKLIST มีครบเหมือนเดิม) -->
       <section id="view-dolist" class="view-section">
         <div class="glass-panel" style="padding: 18px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: 10px; margin-bottom: 14px;">
@@ -885,7 +971,7 @@
         </div>
       </section>
 
-      <!-- 4. SELECT พิมพ์ A4 VIEW (3. ฟอนต์ Google Sans, ตัด "พอดีเป๊ะ", ย้าย HN ไปใต้ QR code) -->
+      <!-- 4. SELECT พิมพ์ A4 VIEW (2. ฟอนต์ Google Sans, ตัดคำว่า "พอดีเป๊ะ" ออก, ย้าย HN ไปไว้หน้าตัวเลขใต้ QR code) -->
       <section id="view-print" class="view-section">
         <div class="glass-panel" style="padding: 16px; margin-bottom: 14px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: 12px;">
           <div style="display:flex; align-items:center; gap: 12px; flex-wrap:wrap;">
@@ -1009,7 +1095,7 @@
               </tr>
             </table>
 
-            <!-- Bottom Detachable Slip (3. เอา HN หลังชื่อแพทย์ออก และใส่คำว่า HN หน้าตัวเลขใต้ QR code แทน) -->
+            <!-- Bottom Detachable Slip (2. เอา HN หลังชื่อแพทย์ออก และใส่คำว่า HN ข้างหน้าตัวเลขใต้ QR code แทน) -->
             <table class="a4-table" style="border-top: none;">
               <tr>
                 <td class="a4-sub-bar" style="width: 26%; font-size: 17px;">IPD3</td>
@@ -1031,7 +1117,7 @@
                 <td><span id="pBotAdmitDate">-</span> &nbsp;&nbsp; อายุ : <span id="pBotAge">-</span></td>
                 <td rowspan="3" style="text-align:center; padding: 6px;">
                   <div id="qrBottom" style="display:inline-block;"></div>
-                  <div style="font-size: 12.5px; font-weight: 700; margin-top: 3px;" id="pBotQrHn">HN 0000000</div>
+                  <div style="font-size: 13px; font-weight: 700; margin-top: 3px;" id="pBotQrHn">HN 0000000</div>
                 </td>
               </tr>
               <tr>
@@ -1077,7 +1163,7 @@
   </nav>
 
   <!-- Modal: Add/Edit MED CARD Treatment -->
-  <div id="treatmentModal" style="display:none; position:fixed; inset:0; background:rgba(6,21,51,0.72); backdrop-filter:blur(10px); z-index:2000; overflow-y:auto; padding:16px;">
+  <div id="treatmentModal" style="display:none; position:fixed; inset:0; background:rgba(3,14,38,0.74); backdrop-filter:blur(10px); z-index:2000; overflow-y:auto; padding:16px;">
     <div class="glass-card-strong" style="max-width: 820px; margin: 14px auto; padding: 22px;">
       <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #cbd5e1; padding-bottom:12px; margin-bottom:14px;">
         <h3 style="margin:0; color: var(--navy-900);" id="modalTitle">บันทึกข้อมูลการรักษา (MED CARD)</h3>
@@ -1185,9 +1271,9 @@
   </div>
 
   <!-- Modal: PDPA Popup -->
-  <div id="pdpaModal" style="display:none; position:fixed; inset:0; background:rgba(6,21,51,0.75); backdrop-filter:blur(10px); z-index:3000; align-items:center; justify-content:center; padding:16px;">
+  <div id="pdpaModal" style="display:none; position:fixed; inset:0; background:rgba(3,14,38,0.78); backdrop-filter:blur(10px); z-index:3000; align-items:center; justify-content:center; padding:16px;">
     <div class="glass-card-strong" style="max-width: 480px; padding: 24px; text-align:center;">
-      <div style="width:56px; height:56px; border-radius:18px; background:var(--navy-800); color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 12px;">
+      <div style="width:56px; height:56px; border-radius:18px; background:linear-gradient(145deg, #061b47, #103d96); color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 12px;">
         <i class="fa-solid fa-user-shield"></i>
       </div>
       <h3 style="margin:0 0 8px; color: var(--navy-900);">การคุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
@@ -1234,9 +1320,61 @@
     };
 
     // =========================================================
-    // 5, 6, 7, 8, 9. TEXT-TO-SPEECH VOICE ENGINE (น้องแองจี้)
+    // 4. EXCITING MODERN ACTION SOUND & VOICE ENGINE (Web Audio + TTS)
     // =========================================================
-    function speakText(text, lang = "th-TH", onEndCallback = null) {
+    let audioCtx = null;
+
+    function playActionChime(style = "pop") {
+      if (!state.voiceEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const patterns = {
+          welcome: [523.25, 659.25, 783.99, 1046.50], // C5-E5-G5-C6 สดใสต้อนรับ
+          admit:   [587.33, 739.99, 880.00],         // D5-F#5-A5 กระฉับกระเฉง
+          refer:   [659.25, 880.00, 659.25, 987.77], // E5-A5-E5-B5 เตือนตื่นเต้น
+          dead:    [440.00, 392.00, 349.23],         // A4-G4-F4 นุ่มนวล
+          medcard: [523.25, 659.25, 987.77, 1046.50],// C5-E5-B5-C6 ทันสมัยแบบหุ่นยนต์พยาบาล
+          pop:     [659.25, 880.00]
+        };
+
+        const notes = patterns[style] || patterns.pop;
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = style === "medcard" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.085);
+
+          gain.gain.setValueAtTime(0.001, now + idx * 0.085);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.085 + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.085 + 0.22);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.085);
+          osc.stop(now + idx * 0.085 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function showVoiceBanner(text) {
+      const banner = document.getElementById("voiceBanner");
+      const label = document.getElementById("voiceBannerText");
+      if (!banner || !label) return;
+      label.textContent = text;
+      banner.style.display = "flex";
+    }
+
+    function hideVoiceBanner() {
+      const banner = document.getElementById("voiceBanner");
+      if (banner) banner.style.display = "none";
+    }
+
+    function speakText(text, lang = "th-TH", rate = 1.08, pitch = 1.12, onEndCallback = null) {
       if (!("speechSynthesis" in window)) {
         if (onEndCallback) onEndCallback();
         return;
@@ -1246,15 +1384,56 @@
         if (onEndCallback) onEndCallback();
         return;
       }
+
+      showVoiceBanner(text);
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
-      utter.rate = 1.02;
-      utter.pitch = 1.08;
-      if (onEndCallback) {
-        utter.onend = onEndCallback;
-        utter.onerror = onEndCallback;
-      }
+      utter.rate = rate;
+      utter.pitch = pitch;
+
+      // เลือกเสียงผู้หญิงที่สดใสเป็นธรรมชาติหากเบราว์เซอร์รองรับ
+      const voices = window.speechSynthesis.getVoices();
+      const preferredVoice = voices.find(v =>
+        v.lang.toLowerCase().includes(lang.slice(0, 2).toLowerCase()) &&
+        (v.name.includes("Premwadee") || v.name.includes("Google") || v.name.includes("Female") || v.name.includes("Samantha"))
+      );
+      if (preferredVoice) utter.voice = preferredVoice;
+
+      utter.onend = () => {
+        hideVoiceBanner();
+        if (onEndCallback) onEndCallback();
+      };
+      utter.onerror = () => {
+        hideVoiceBanner();
+        if (onEndCallback) onEndCallback();
+      };
+
       window.speechSynthesis.speak(utter);
+    }
+
+    // 1-5 Action Voice Presets
+    function playActionVoice(actionKey) {
+      if (actionKey === "welcome") {
+        // 1. เปิด M COLLECT
+        playActionChime("welcome");
+        setTimeout(() => speakText("Hello welcome to M COLLECT", "en-US", 1.06, 1.15), 220);
+      } else if (actionKey === "admit") {
+        // 2. กดเมนู Admit
+        playActionChime("admit");
+        setTimeout(() => speakText("คุณกำลังจะลงทะเบียนแอดมิท", "th-TH", 1.1, 1.14), 200);
+      } else if (actionKey === "refer") {
+        // 3. กดเมนู REFER
+        playActionChime("refer");
+        setTimeout(() => speakText("คุณกำลังจะลงทะเบียนรีเฟอร์ กรุณากรอกเลข AN", "th-TH", 1.1, 1.14), 220);
+      } else if (actionKey === "dead") {
+        // 4. กดเมนู DEAD
+        playActionChime("dead");
+        setTimeout(() => speakText("คุณกำลังจะลงทะเบียนผู้เสียชีวิต คุณจะต้องเปลี่ยนเส้นทางไปยังแอพทะเบียนผู้เสียชีวิต", "th-TH", 1.08, 1.08), 200);
+      } else if (actionKey === "medcard") {
+        // 5. กด MED CARD
+        playActionChime("medcard");
+        setTimeout(() => speakText("MED CARD สวัสดี น้องแองจี้ สวัสดีค่ะ", "th-TH", 1.1, 1.18), 220);
+      }
     }
 
     function openVoiceSettings() {
@@ -1262,30 +1441,31 @@
       Swal.fire({
         icon: state.voiceEnabled ? "success" : "info",
         title: state.voiceEnabled ? "เปิดเสียงน้องแองจี้แล้ว" : "ปิดเสียงชั่วคราวแล้ว",
-        text: state.voiceEnabled ? "ระบบจะอ่านแจ้งเตือนเมนูและรายการยาให้อัตโนมัติ" : "คุณสามารถกดเปิดเสียงใหม่ได้ทุกเมื่อ",
+        text: state.voiceEnabled ? "ระบบจะส่งเสียงเอฟเฟกต์และเสียงพูดแจ้งเตือนอัตโนมัติ" : "คุณสามารถกดเปิดเสียงใหม่ได้ทุกเมื่อ",
         timer: 1800,
         showConfirmButton: false
       });
       if (state.voiceEnabled) {
-        speakText("เปิดระบบเสียงน้องแองจี้เรียบร้อยแล้วค่ะ", "th-TH");
+        playActionChime("medcard");
+        setTimeout(() => speakText("เปิดระบบเสียงน้องแองจี้เรียบร้อยแล้วค่ะ", "th-TH", 1.08, 1.16), 220);
       }
     }
 
-    // 6. กดเมนู Admit
+    // 2. กดเมนู Admit
     function triggerAdmitAction() {
-      speakText("คุณกำลังจะลงทะเบียนแอดมิท", "th-TH");
+      playActionVoice("admit");
       openAdmitReferModal("ADMIT");
     }
 
-    // 7. กดเมนู REFER
+    // 3. กดเมนู REFER
     function triggerReferAction() {
-      speakText("คุณกำลังจะลงทะเบียนรีเฟอร์ กรุณากรอกเลข AN", "th-TH");
+      playActionVoice("refer");
       openAdmitReferModal("REFER");
     }
 
-    // 8. กดเมนู DEAD
+    // 4. กดเมนู DEAD
     function triggerDeadAction() {
-      speakText("คุณกำลังจะลงทะเบียนผู้เสียชีวิต คุณจะต้องเปลี่ยนเส้นทางไปยังแอพทะเบียนผู้เสียชีวิต", "th-TH");
+      playActionVoice("dead");
       Swal.fire({
         icon: "warning",
         title: "เปลี่ยนเส้นทางไปยังระบบทะเบียนผู้เสียชีวิต",
@@ -1293,7 +1473,7 @@
         showCancelButton: true,
         confirmButtonText: "ไปยังระบบทะเบียนผู้เสียชีวิต",
         cancelButtonText: "ยกเลิก",
-        confirmButtonColor: "#0f3270"
+        confirmButtonColor: "#0a2a6b"
       }).then((res) => {
         if (res.isConfirmed) {
           window.open(DEAD_SYSTEM_URL, "_blank");
@@ -1301,19 +1481,37 @@
       });
     }
 
-    // 9. กด MED CARD
+    // 5. กด MED CARD
     function triggerMedCardMenu() {
-      speakText("MED CARD สวัสดี น้องแองจี้ สวัสดีค่ะ", "th-TH");
-      switchView("treatment");
+      playActionVoice("medcard");
+      switchView("treatment", true);
     }
 
     // =========================================================
     // INITIALIZATION & PDPA POPUP
     // =========================================================
     window.addEventListener("DOMContentLoaded", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
       showPdpaPopup(false);
       syncAllData(false);
+
+      // พยายามเล่นเสียงต้อนรับทันทีเมื่อเปิดหน้าเว็บ (และจะเล่นซ้ำทันทีเมื่อคลิกครั้งแรกหากเบราว์เซอร์บล็อก Autoplay)
+      setTimeout(() => {
+        if (!state.welcomed) {
+          playActionVoice("welcome");
+        }
+      }, 450);
     });
+
+    // รองรับการปลดล็อกเสียงอัตโนมัติของเบราว์เซอร์เมื่อแตะหน้าจอครั้งแรก
+    document.addEventListener("pointerdown", () => {
+      if (!state.welcomed && state.pdpaAccepted) {
+        state.welcomed = true;
+        playActionVoice("welcome");
+      }
+    }, { once: true });
 
     function showPdpaPopup(manual) {
       if (!manual && state.pdpaAccepted) return;
@@ -1323,21 +1521,23 @@
     function acceptPdpa() {
       state.pdpaAccepted = true;
       document.getElementById("pdpaModal").style.display = "none";
-      // 5. เสียงต้อนรับเมื่อเปิด M COLLECT
+      // 1. เสียงต้อนรับเมื่อเปิด M COLLECT
       if (!state.welcomed) {
         state.welcomed = true;
-        speakText("Hello welcome to M COLLECT", "en-US");
+        playActionVoice("welcome");
       }
     }
 
     // =========================================================
     // NAVIGATION
     // =========================================================
-    function switchView(viewName) {
-      if (viewName === "mcollect" && state.pdpaAccepted) {
-        speakText("Hello welcome to M COLLECT", "en-US");
-      } else if (viewName === "treatment") {
-        speakText("MED CARD สวัสดี น้องแองจี้ สวัสดีค่ะ", "th-TH");
+    function switchView(viewName, skipVoice = false) {
+      if (!skipVoice) {
+        if (viewName === "mcollect") {
+          playActionVoice("welcome");
+        } else if (viewName === "treatment") {
+          playActionVoice("medcard");
+        }
       }
 
       document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
@@ -1386,7 +1586,6 @@
           state.medCards = data.medCards;
         }
 
-        // Fallback sample if sheet returns empty during initial test
         if (state.medCards.length === 0 && state.mcollectPatients.length === 0) {
           seedSampleData();
         }
@@ -1469,7 +1668,7 @@
         return;
       }
 
-      container.innerHTML = list.map((item, idx) => {
+      container.innerHTML = list.map((item) => {
         const realIdx = state.medCards.indexOf(item);
         const isActive = realIdx === state.selectedIndex;
         const badgeClass = item.bed.startsWith("พ.") ? "special" : (item.bed.startsWith("ส.") ? "common" : "");
@@ -1478,7 +1677,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <span class="bed-badge ${badgeClass}">${item.bed}</span>
               <span style="font-size:11px; font-weight:700; color:var(--blue-700); max-width:150px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.dx || "-"}</span>
-              <span style="font-size:11px; background:${isActive ? "var(--navy-800)" : "#3b82f6"}; color:#fff; padding:3px 9px; border-radius:99px;">${isActive ? "กำลังดู" : "ดูการ์ด"}</span>
+              <span class="medcard-status-pill">${isActive ? "กำลังดู" : "ดูการ์ด"}</span>
             </div>
             <div style="font-weight:700; font-size:15px; color:var(--navy-900);">${item.name}</div>
             <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted); margin-top:4px;">
@@ -1522,7 +1721,7 @@
 
       const medsHtml = (p.meds && p.meds.length > 0)
         ? p.meds.map(m => `
-            <div style="background:rgba(254,249,195,0.65); border:1px solid #fde047; padding:7px 12px; border-radius:11px; font-weight:600; color:#1e293b;">
+            <div style="background:rgba(254,249,195,0.72); border:1px solid #fde047; padding:7px 12px; border-radius:11px; font-weight:600; color:#1e293b;">
               <i class="fa-solid fa-capsules" style="color:#d97706;"></i> ${m.name} <span style="color:var(--blue-700);">[${m.times}]</span>
             </div>
           `).join("")
@@ -1530,8 +1729,8 @@
       document.getElementById("cardMeds").innerHTML = medsHtml;
 
       const dtxHctList = [
-        ...(p.dtx || []).map(d => `<span style="background:#e0f2fe; color:#0369a1; padding:4px 10px; border-radius:99px; font-size:12.5px; font-weight:600;">DTX ${d.freq} (${d.times})</span>`),
-        ...(p.hct || []).map(h => `<span style="background:#fce7f3; color:#be185d; padding:4px 10px; border-radius:99px; font-size:12.5px; font-weight:600;">Hct ${h.freq} (${h.times})</span>`)
+        ...(p.dtx || []).map(d => `<span style="background:#dbeafe; color:#0a2a6b; padding:4px 10px; border-radius:99px; font-size:12.5px; font-weight:700;">DTX ${d.freq} (${d.times})</span>`),
+        ...(p.hct || []).map(h => `<span style="background:#fce7f3; color:#be185d; padding:4px 10px; border-radius:99px; font-size:12.5px; font-weight:700;">Hct ${h.freq} (${h.times})</span>`)
       ];
       document.getElementById("cardDtxHct").innerHTML = dtxHctList.length ? dtxHctList.join("") : "-";
 
@@ -1544,15 +1743,16 @@
     function speakCurrentPatient() {
       const p = state.medCards[state.selectedIndex];
       if (!p) return;
+      playActionChime("pop");
       const meds = (p.meds || []).map(m => `${m.name} เวลา ${m.times}`).join(", ");
       const msg = `เตียง ${p.bed} ${p.name} ${p.ivFluid ? "สารน้ำ " + p.ivFluid : ""} ${meds ? "รายการยา " + meds : ""}`;
-      speakText(msg, "th-TH");
+      setTimeout(() => speakText(msg, "th-TH", 1.06, 1.12), 180);
     }
 
     // =========================================================
-    // 4. DO LIST & WORKLIST LOGIC
-    // - WORKLIST: มีตามผล H/C day 2 และ H/C day 5 เหมือนเดิม
-    // - เวรดึก / เช้า / บ่าย: ช่องหัตถการเอาตามผล H/C day 2, day 5 ออก แต่ยังมี LAB ไว้
+    // 3. DO LIST & WORKLIST LOGIC
+    // - แท็บ WORKLIST: ยังมีตามผล H/C day 2 และ H/C day 5 เหมือนเดิม
+    // - เวรดึก / เช้า / บ่าย: ช่องหัตถการเอาตามผล H/C day 2, day 5 ออก แต่ยังมี LAB ไว้ตรงช่องนี้
     // =========================================================
     function selectShiftTab(shift, btnEl) {
       state.currentShift = shift;
@@ -1636,7 +1836,7 @@
             </tr>
           `;
         } else {
-          // เวรดึก, เช้า, บ่าย: เอาตามผล H/C day 2 และ H/C day 5 ออก แต่ยังมี LAB ไว้ตรงช่องนี้
+          // เวรดึก, เช้า, บ่าย: เอาตามผล H/C day 2 และ H/C day 5 ออก แต่ยังมี LAB ไว้ตรงช่องหัตถการนี้
           const shiftMeds = (p.meds || []).map(m => {
             const matched = filterTimesByShift(m.times, shift);
             return matched.length ? `• ${m.name} <strong>[${matched.join(", ")}]</strong>` : null;
@@ -1651,7 +1851,7 @@
             const matched = filterTimesByShift(h.times, shift);
             if (matched.length) shiftProcs.push(`• Hct ${h.freq} <strong>[${matched.join(", ")}]</strong>`);
           });
-          // คง LAB ไว้ในช่องหัตถการเวรดึก เช้า บ่าย (ไม่มี H/C day 2, day 5)
+          // คง LAB ไว้ในช่องหัตถการของเวรดึก เช้า บ่าย (ไม่มีตามผล H/C day 2 / day 5)
           if (p.labs) {
             shiftProcs.push(`• <strong>LAB:</strong> ${p.labs}`);
           }
@@ -1674,7 +1874,8 @@
     }
 
     // =========================================================
-    // 3. SELECT พิมพ์ A4 (Google Sans, ตัด "พอดีเป๊ะ", ย้าย HN ไปใต้ QR code)
+    // 2. SELECT พิมพ์ A4 (ฟอนต์ Google Sans, เอาคำว่า "พอดีเป๊ะ" ออก,
+    //    เอา HN หลังชื่อแพทย์ในภาพ 3 ออก และเพิ่มคำว่า HN หน้าตัวเลขใต้ QR code)
     // =========================================================
     function populatePrintDropdown() {
       const sel = document.getElementById("printPatientSelect");
@@ -1717,7 +1918,7 @@
       document.getElementById("pTopRight").textContent = mRecord.right || "";
       document.getElementById("pTopQrHn").textContent = hn7;
 
-      // Bottom Detachable Slip (เอา HN หลังชื่อแพทย์ออก และใส่คำว่า HN หน้าตัวเลขใต้ QR code)
+      // Bottom Detachable Slip (เอา HN หลังชื่อแพทย์ออก และเพิ่มคำว่า HN ตรงข้างหน้าตัวเลขใต้ QR code)
       document.getElementById("pBotBed").textContent = p.bed || "-";
       document.getElementById("pBotName").textContent = p.name || "-";
       document.getElementById("pBotAgeInline").textContent = `(${ageClean})`;
@@ -1791,14 +1992,12 @@
       const occupiedBeds = new Set(state.medCards.map(m => m.bed));
       const editingItem = editIndex !== null ? state.medCards[editIndex] : null;
 
-      // Populate Bed dropdown with occupied indicator
       const bedSel = document.getElementById("fBed");
       bedSel.innerHTML = `<option value="">-- เลือกเตียง --</option>` + ALL_BEDS.map(b => {
         const isOcc = occupiedBeds.has(b) && (!editingItem || editingItem.bed !== b);
         return `<option value="${b}" ${isOcc ? "disabled" : ""}>เตียง ${b} ${isOcc ? "(มีผู้ป่วยแล้ว)" : "(ว่าง)"}</option>`;
       }).join("");
 
-      // Populate MCOLLECT patients dropdown
       const patSel = document.getElementById("fPatientSelect");
       patSel.innerHTML = `<option value="">-- เลือกผู้ป่วยจาก MCOLLECT --</option>` +
         state.mcollectPatients.map((pt, i) => `<option value="${i}">เตียง ${pt.bed} — ${pt.name} (AN: ${pt.an})</option>`).join("");
@@ -1922,7 +2121,7 @@
 
     function autoFillHcDay5() {
       const hc2Val = document.getElementById("fHc2").value.trim();
-      if (!hc2Val) return; // คงข้อมูล Day 5 ไว้หากลบ Day 2
+      if (!hc2Val) return;
       const thaiMonths = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
       const match = hc2Val.match(/^(\d{1,2})\s+([^\s]+)\s+(\d{4})(.*)$/);
       if (match) {
@@ -2085,7 +2284,7 @@
         showCancelButton: true,
         confirmButtonText: "บันทึกข้อมูล",
         cancelButtonText: "ยกเลิก",
-        confirmButtonColor: "#0f3270",
+        confirmButtonColor: "#0a2a6b",
         preConfirm: () => {
           const an = document.getElementById("swAn").value.trim();
           const name = document.getElementById("swName").value.trim();
