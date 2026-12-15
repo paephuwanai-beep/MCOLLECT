@@ -1491,7 +1491,7 @@ body.medcard-app-mode .chip.gold{
 @media(max-width:1024px){
   .medcard-shell{grid-template-columns:72px 270px 1fr}
   .medcard-shell.form-4pane{grid-template-columns:72px 1fr}
-  .medcard-shell.form-4pane .mc-pane-beds{display:none}
+  .medcard-shell.form-4pane .mc-pane-beds{display:flex;grid-column:2 / -1;max-height:none}
   .medcard-shell.form-4pane .mc-pane-meds{grid-column:2 / -1;max-height:none;border-left:none;border-top:2px solid #ead6a2}
 }
 @media(max-width:820px){
@@ -1723,22 +1723,23 @@ body.medcard-app-mode .chip.gold{
     border-radius:999px;
   }
 
-  /* Horizontal Bed Strip (hidden during Form Edit so screen is clean) */
+  /* Horizontal Bed Strip — ALWAYS STICKY AT TOP EVEN WHEN SCROLLING OR EDITING FORM */
   .mc-pane-beds{
-    position:sticky;
-    top:48px;
-    z-index:55;
-    max-height:none;
-    border-right:none;
-    border-bottom:1px solid rgba(158, 197, 255, .5);
-    padding:7px 10px 8px;
-    background:rgba(235, 244, 255, 0.95);
-    backdrop-filter:blur(18px);
-    -webkit-backdrop-filter:blur(18px);
-    box-shadow:0 6px 16px -8px rgba(13, 59, 102, .25);
+    position:sticky !important;
+    top:48px !important;
+    z-index:880 !important;
+    max-height:none !important;
+    border-right:none !important;
+    border-bottom:1.5px solid rgba(130, 175, 240, .65) !important;
+    padding:7px 10px 8px !important;
+    background:rgba(232, 242, 255, 0.97) !important;
+    backdrop-filter:blur(18px) !important;
+    -webkit-backdrop-filter:blur(18px) !important;
+    box-shadow:0 8px 20px -8px rgba(13, 59, 102, .32) !important;
+    display:flex !important;
   }
   .medcard-shell.form-4pane .mc-pane-beds{
-    display:none !important;
+    display:flex !important;
   }
   .mc-beds-header{
     padding:6px 10px;
@@ -1786,94 +1787,36 @@ body.medcard-app-mode .chip.gold{
   .mc-bed-sub{font-size:10px;margin-top:2px}
 
   /* =========================================================
-     3. TRUE TOP DYNAMIC ISLAND PILL (ALWAYS FLOATING ON TOP, ZERO OVERLAP)
+     3. CLEAN STICKY-FREE FORM HEADER (BED STRIP STAYS AT TOP INSTEAD)
      ========================================================= */
-  @keyframes dynamicIslandPopTop{
-    0%{opacity:0;transform:translate(-50%, -18px) scale(0.88)}
-    70%{opacity:1;transform:translate(-50%, 2px) scale(1.015)}
-    100%{opacity:1;transform:translate(-50%, 0) scale(1)}
-  }
   #mcFormStickyHeader{
-    position:fixed !important;
-    top:calc(54px + env(safe-area-inset-top, 0px)) !important;
+    position:relative !important;
+    top:auto !important;
     bottom:auto !important;
-    left:50% !important;
+    left:auto !important;
     right:auto !important;
-    transform:translateX(-50%) !important;
-    width:calc(100vw - 18px) !important;
-    max-width:480px !important;
-    z-index:990 !important;
-    background:rgba(10, 16, 28, 0.95) !important;
-    backdrop-filter:blur(24px) saturate(200%) !important;
-    -webkit-backdrop-filter:blur(24px) saturate(200%) !important;
-    color:#ffffff !important;
-    border:1.5px solid rgba(158, 197, 255, 0.5) !important;
-    border-radius:999px !important;
-    padding:7px 9px 7px 11px !important;
-    margin:0 !important;
-    box-shadow:0 14px 30px -6px rgba(5, 18, 42, .58), 0 0 0 1px rgba(255,255,255,.14), inset 0 1px 1px rgba(255,255,255,.22) !important;
+    transform:none !important;
+    width:100% !important;
+    max-width:none !important;
+    z-index:10 !important;
+    background:#ffffff !important;
+    color:var(--ink) !important;
+    border:1.5px solid #bfd7ff !important;
+    border-radius:18px !important;
+    padding:10px 12px !important;
+    margin:0 0 10px 0 !important;
+    box-shadow:0 6px 16px -10px rgba(13, 59, 102, .22) !important;
     display:flex !important;
-    flex-wrap:nowrap !important;
+    flex-wrap:wrap !important;
     align-items:center !important;
     justify-content:space-between !important;
     gap:8px !important;
-    animation:dynamicIslandPopTop .32s cubic-bezier(.22, 1.25, .36, 1) forwards !important;
-  }
-  #mcFormStickyHeader > div:first-child{
-    display:flex !important;
-    align-items:center !important;
-    gap:8px !important;
-    min-width:0 !important;
-    flex:1 !important;
-  }
-  #mcFormStickyHeader #mcFormStepBadge{
-    background:linear-gradient(135deg, #38bdf8, #2563eb) !important;
-    color:#ffffff !important;
-    border:none !important;
-    font-size:11px !important;
-    font-weight:800 !important;
-    padding:5px 10px !important;
-    border-radius:999px !important;
-    white-space:nowrap !important;
-    flex:none !important;
-    box-shadow:0 2px 8px rgba(37, 99, 235, .5) !important;
   }
   #mcFormStickyHeader #mcFormTitle{
-    color:#f8fafc !important;
-    font-size:13px !important;
-    font-weight:700 !important;
-    margin-top:0 !important;
-    line-height:1.2 !important;
-    white-space:nowrap !important;
-    overflow:hidden !important;
-    text-overflow:ellipsis !important;
+    font-size:15px !important;
   }
-  #mcFormStickyHeader .row{
-    flex:none !important;
-    gap:5px !important;
-    flex-wrap:nowrap !important;
-  }
-  #mcFormStickyHeader .btn.sm{
-    background:rgba(255,255,255,.14) !important;
-    color:#e2e8f0 !important;
-    border:none !important;
-    padding:6px 10px !important;
-    font-size:11px !important;
-    border-radius:999px !important;
-  }
-  #mcFormStickyHeader .btn.gold{
-    background:linear-gradient(135deg, #22c55e, #16a34a) !important;
-    color:#ffffff !important;
-    padding:6px 12px !important;
-    font-size:11.5px !important;
-    font-weight:700 !important;
-    border-radius:999px !important;
-    box-shadow:0 4px 12px -2px rgba(22, 163, 74, .65) !important;
-  }
-
-  /* Reserve clean breathing room below Top Dynamic Island & above Bottom Navigator */
   #mcStandaloneForm{
-    padding-top:54px !important;
+    padding-top:4px !important;
     padding-bottom:24px !important;
   }
 
@@ -2103,6 +2046,23 @@ body.medcard-app-mode .chip.gold{
         <button type="submit" class="btn gold">บันทึกการแก้ไข</button>
       </div>
     </form>
+  </div>
+</div>
+
+
+<!-- SWITCH PATIENT CONFIRMATION MODAL (WHEN EDITING MED CARD) -->
+<div id="switchPatientConfirmModal" class="modal hidden">
+  <div class="box" style="max-width:460px;border-top:6px solid var(--mc-sky, #1d63b8)">
+    <span class="chip blue">แจ้งเตือนขณะแก้ไข MED CARD</span>
+    <h3 id="switchPtModalTitle" style="color:#0d3b66">คุณกำลังเปลี่ยนการ์ดผู้ป่วยรายใหม่</h3>
+    <p id="switchPtModalDesc" class="note" style="font-size:14.5px;line-height:1.65">
+      คุณมีการแก้ไขข้อมูล MED CARD ค้างอยู่ ต้องการ <b>บันทึก MED CARD ทันที</b> ก่อนเปลี่ยนคน หรือ <b>ปิด (ไม่บันทึก)</b> เพื่อสลับไปยังผู้ป่วยรายใหม่ทันที?
+    </p>
+    <div class="row" style="justify-content:flex-end;gap:10px">
+      <button type="button" class="btn" onclick="cancelSwitchPatientModal()">ยกเลิก (แก้ไขต่อ)</button>
+      <button type="button" class="btn rose" onclick="confirmSwitchPatientDiscard()">ปิด (ไม่บันทึก)</button>
+      <button type="button" class="btn gold" onclick="confirmSwitchPatientSaveNow()">💾 บันทึก MED CARD ทันที</button>
+    </div>
   </div>
 </div>
 
@@ -2779,65 +2739,40 @@ body.medcard-app-mode .chip.gold{
         </div>
 
         <div class="mc-order-item" id="box_LAB1">
-          <label class="mc-chk"><input type="checkbox" id="chk_LAB1" onchange="toggleOrderBox('LAB1')"><span>LAB 1 (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_LAB1" onchange="toggleOrderBox('LAB1')"><span>LAB 1 (2 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
             <input type="text" id="text_LAB1" class="mc-in" style="flex:1;min-width:210px" placeholder="รายการ LAB 1 เช่น CBC, BUN, Cr, Elyte..." disabled>
             <input type="date" id="date_LAB1" class="mc-in" style="width:148px" disabled>
             <input type="text" id="t_LAB1_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_LAB1_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB1_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB1_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB1_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB1_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB1_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB1_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
           </div>
         </div>
 
         <div class="mc-order-item" id="box_LAB2">
-          <label class="mc-chk"><input type="checkbox" id="chk_LAB2" onchange="toggleOrderBox('LAB2')"><span>LAB 2 (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_LAB2" onchange="toggleOrderBox('LAB2')"><span>LAB 2 (2 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
             <input type="text" id="text_LAB2" class="mc-in" style="flex:1;min-width:210px" placeholder="รายการ LAB 2 เช่น stool exam, UA..." disabled>
             <input type="date" id="date_LAB2" class="mc-in" style="width:148px" disabled>
             <input type="text" id="t_LAB2_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_LAB2_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB2_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB2_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB2_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB2_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB2_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_LAB2_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
           </div>
         </div>
 
         <div class="mc-order-item" id="box_FILM">
-          <label class="mc-chk"><input type="checkbox" id="chk_FILM" onchange="toggleOrderBox('FILM')"><span>Film X-ray (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_FILM" onchange="toggleOrderBox('FILM')"><span>Film X-ray (1 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
             <input type="text" id="text_FILM" class="mc-in" style="flex:1;min-width:210px" placeholder="ระบุ Film เช่น CXR portable..." disabled>
             <input type="date" id="date_FILM" class="mc-in" style="width:148px" disabled>
             <input type="text" id="t_FILM_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FILM_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
           </div>
         </div>
 
         <div class="mc-order-item" id="box_NPO">
-          <label class="mc-chk"><input type="checkbox" id="chk_NPO" onchange="toggleOrderBox('NPO')"><span>NPO for LAB (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_NPO" onchange="toggleOrderBox('NPO')"><span>NPO for LAB (2 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
             <span class="mini">เวลา NPO:</span>
             <input type="text" id="t_NPO_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_NPO_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_NPO_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_NPO_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_NPO_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_NPO_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_NPO_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_NPO_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <span class="mini">น.</span>
           </div>
         </div>
@@ -2875,17 +2810,16 @@ body.medcard-app-mode .chip.gold{
         </div>
 
         <div class="mc-order-item" id="box_WOUND">
-          <label class="mc-chk"><input type="checkbox" id="chk_WOUND" onchange="toggleOrderBox('WOUND')"><span>ทำแผล (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_WOUND" onchange="toggleOrderBox('WOUND')"><span>ทำแผล (2 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
-            <input type="text" id="text_WOUND" class="mc-in" style="flex:1;min-width:210px" placeholder="เช่น Dressing wound OD" disabled>
+            <select id="sel_WOUND" class="mc-in" style="min-width:130px;font-weight:700" onchange="onWoundFreqChange(this.value)" disabled>
+              <option value="">-- เลือกความถี่ --</option>
+              <option value="OD">OD</option>
+              <option value="BID">BID</option>
+            </select>
+            <input type="text" id="text_WOUND" class="mc-in" style="flex:1;min-width:180px" placeholder="ตำแหน่งแผล (ถ้ามี)" disabled>
             <input type="text" id="t_WOUND_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <input type="text" id="t_WOUND_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_WOUND_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_WOUND_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_WOUND_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_WOUND_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_WOUND_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_WOUND_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
           </div>
         </div>
 
@@ -2907,63 +2841,40 @@ body.medcard-app-mode .chip.gold{
         <div class="mc-order-item" id="box_CONSULT">
           <label class="mc-chk"><input type="checkbox" id="chk_CONSULT" onchange="toggleOrderBox('CONSULT')"><span>Consult</span></label>
           <div class="mc-order-fields">
-            <input type="text" id="text_CONSULT" class="mc-in" style="flex:1;min-width:210px" placeholder="เช่น consult จิตบำบัด, ศัลยกรรม..." disabled>
-            <input type="date" id="date_CONSULT" class="mc-in" style="width:148px" disabled>
+            <input type="text" id="text_CONSULT" list="consultHistoryDatalist" class="mc-in" style="flex:1;min-width:220px" placeholder="กรอก consult อะไร เช่น consult ศัลยกรรม, จิตบำบัด..." disabled>
+            <datalist id="consultHistoryDatalist"></datalist>
           </div>
         </div>
 
         <div class="mc-order-item" id="box_FLUSH">
-          <label class="mc-chk"><input type="checkbox" id="chk_FLUSH" onchange="toggleOrderBox('FLUSH')"><span>Flushing (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_FLUSH" onchange="toggleOrderBox('FLUSH')"><span>Flushing</span></label>
           <div class="mc-order-fields">
-            <select id="sel_FLUSH" class="mc-in" style="min-width:170px" disabled>
-              <option value="06.00 , 18.00 น.">06.00 , 18.00 น.</option>
+            <select id="sel_FLUSH" class="mc-in" style="min-width:180px;font-weight:700" disabled>
               <option value="06.00 น.">06.00 น.</option>
               <option value="18.00 น.">18.00 น.</option>
-              <option value="กำหนดเอง">กำหนดเวลาเอง</option>
+              <option value="06.00 , 18.00 น.">06.00 น. , 18.00 น.</option>
             </select>
-            <input type="text" id="t_FLUSH_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_FLUSH_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
           </div>
         </div>
 
         <div class="mc-order-item" id="box_HC2">
-          <label class="mc-chk"><input type="checkbox" id="chk_HC2" onchange="toggleOrderBox('HC2')"><span>H/C day 2 (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_HC2" onchange="toggleOrderBox('HC2')"><span>H/C day 2 (1 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
             <span class="mini">วันที่ครบ Day 2:</span>
             <input type="date" id="date_HC2" class="mc-in" style="width:155px" onchange="syncHcDay5FromDay2()" disabled>
             <span class="mini">เวลา:</span>
             <input type="text" id="t_HC2_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this); syncHcDay5FromDay2(); refreshInputFilledStates();" disabled>
-            <input type="text" id="t_HC2_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC2_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC2_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC2_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC2_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC2_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC2_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <span class="mini">น.</span>
           </div>
         </div>
 
         <div class="mc-order-item" id="box_HC5">
-          <label class="mc-chk"><input type="checkbox" id="chk_HC5" onchange="toggleOrderBox('HC5')"><span>H/C day 5 (8 ช่องเวลา)</span></label>
+          <label class="mc-chk"><input type="checkbox" id="chk_HC5" onchange="toggleOrderBox('HC5')"><span>H/C day 5 (1 ช่องเวลา)</span></label>
           <div class="mc-order-fields">
             <span class="mini">วันที่ครบ Day 5:</span>
             <input type="date" id="date_HC5" class="mc-in" style="width:155px" disabled>
             <span class="mini">เวลา:</span>
             <input type="text" id="t_HC5_1" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_2" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_3" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_4" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_5" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_6" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_7" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
-            <input type="text" id="t_HC5_8" class="mc-in time-round" placeholder="##.##" maxlength="5" onblur="formatRoundTime24(this)" disabled>
             <span class="mini">น.</span>
             <span class="mini" style="color:var(--ok);font-weight:600">(Day 5 จะระบุให้อัตโนมัติ)</span>
           </div>
@@ -3477,7 +3388,8 @@ function openMedCardApp(prefillPatient = null){
   $("medCardStandaloneApp").classList.remove("hidden");
   document.body.classList.add("medcard-app-mode");
   renderAllDropdownSelects();
-  renderMedCardBedsPane();
+  renderConsultDatalist();
+        renderMedCardBedsPane();
   updateVipQueueBadge();
 
   if (prefillPatient){
@@ -3954,6 +3866,7 @@ function populateContinuousMedsFromStr(rawStr){
   const str = String(rawStr || "").trim();
   if (!str){
     addContMedRow();
+renderConsultDatalist();
     return;
   }
   const items = str.split("|").map(s => s.trim()).filter(Boolean);
@@ -4016,7 +3929,7 @@ function resetMedCardStandaloneForm(){
 }
 
 function openMedCardFormMode(prefillPatient = null, editRecord = null){
-  resetMedCardStandaloneForm(); refreshInputFilledStates();
+  resetMedCardStandaloneForm(); renderConsultDatalist(); refreshInputFilledStates();
   mcAppState.editingId = editRecord ? editRecord.ID : null;
   renderAllDropdownSelects();
   setMedCardRightMode("form");
@@ -4078,6 +3991,59 @@ function collectTimes(prefix, count){
   return arr;
 }
 
+const CONSULT_MEMORY_KEY = "ipd3_consult_history_list_v1";
+const DEFAULT_CONSULT_SUGGESTIONS = [
+  "consult ศัลยกรรม",
+  "consult อายุรกรรม",
+  "consult ออร์โธปิดิกส์",
+  "consult จิตเวช / จิตบำบัด",
+  "consult กายภาพบำบัด",
+  "consult โภชนาการ",
+  "consult ทันตกรรม",
+  "consult สูติ-นรีเวช"
+];
+
+function getConsultHistoryList(){
+  let saved = [];
+  try {
+    const raw = localStorage.getItem(CONSULT_MEMORY_KEY);
+    if (raw) saved = JSON.parse(raw);
+  } catch (_) {}
+  const fromRecords = medCardRecords
+    .map(r => String(r["consult"] || "").trim())
+    .filter(Boolean);
+  return Array.from(new Set([...saved, ...fromRecords, ...DEFAULT_CONSULT_SUGGESTIONS]));
+}
+
+function saveConsultToMemory(val){
+  const clean = String(val || "").trim();
+  if (!clean) return;
+  try {
+    const list = getConsultHistoryList();
+    const updated = [clean, ...list.filter(x => x !== clean)].slice(0, 40);
+    localStorage.setItem(CONSULT_MEMORY_KEY, JSON.stringify(updated));
+  } catch (_) {}
+  renderConsultDatalist();
+}
+
+function renderConsultDatalist(){
+  const dl = $("consultHistoryDatalist");
+  if (!dl) return;
+  const items = getConsultHistoryList();
+  dl.innerHTML = items.map(item => `<option value="${esc(item)}"></option>`).join("");
+}
+
+function onWoundFreqChange(freq){
+  if (freq === "OD"){
+    if (!$("t_WOUND_1").value.trim()) $("t_WOUND_1").value = "09.00";
+    $("t_WOUND_2").value = "";
+  } else if (freq === "BID"){
+    if (!$("t_WOUND_1").value.trim()) $("t_WOUND_1").value = "09.00";
+    if (!$("t_WOUND_2").value.trim()) $("t_WOUND_2").value = "18.00";
+  }
+  refreshInputFilledStates();
+}
+
 function buildMedCardPayloadFromForm(){
   const base = {};
   const missing = [];
@@ -4133,26 +4099,26 @@ function buildMedCardPayloadFromForm(){
     countChecked++;
     const txt = $("text_LAB1").value.trim();
     const dt = $("date_LAB1").value ? formatThaiDateShort($("date_LAB1").value) : "";
-    const ts = collectTimes("LAB1", 8);
+    const ts = collectTimes("LAB1", 2);
     cols["LAB 1"] = [txt, dt, ts.length ? ts.join(" , ") + " น." : ""].filter(Boolean).join(" , ") || "LAB 1";
   }
   if ($("chk_LAB2").checked){
     countChecked++;
     const txt = $("text_LAB2").value.trim();
     const dt = $("date_LAB2").value ? formatThaiDateShort($("date_LAB2").value) : "";
-    const ts = collectTimes("LAB2", 8);
+    const ts = collectTimes("LAB2", 2);
     cols["LAB 2"] = [txt, dt, ts.length ? ts.join(" , ") + " น." : ""].filter(Boolean).join(" , ") || "LAB 2";
   }
   if ($("chk_FILM").checked){
     countChecked++;
     const txt = $("text_FILM").value.trim();
     const dt = $("date_FILM").value ? formatThaiDateShort($("date_FILM").value) : "";
-    const ts = collectTimes("FILM", 8);
+    const ts = collectTimes("FILM", 1);
     cols["Film X-ray"] = [txt, dt, ts.length ? ts.join(" , ") + " น." : ""].filter(Boolean).join(" , ") || "Film X-ray";
   }
   if ($("chk_NPO").checked){
     countChecked++;
-    const ts = collectTimes("NPO", 8);
+    const ts = collectTimes("NPO", 2);
     cols["NPO for LAB"] = ts.length ? `${ts.join(" , ")} น.` : "NPO";
   }
   if ($("chk_STAT1").checked){
@@ -4169,9 +4135,10 @@ function buildMedCardPayloadFromForm(){
   }
   if ($("chk_WOUND").checked){
     countChecked++;
+    const freq = ($("sel_WOUND")?.value || "").trim();
     const txt = $("text_WOUND").value.trim();
-    const ts = collectTimes("WOUND", 8);
-    cols["ทำแผล"] = [txt, ts.length ? `เวลา ${ts.join(" , ")} น.` : ""].filter(Boolean).join(" ") || "ทำแผล";
+    const ts = collectTimes("WOUND", 2);
+    cols["ทำแผล"] = [freq, txt, ts.length ? `เวลา ${ts.join(" , ")} น.` : ""].filter(Boolean).join(" ") || "ทำแผล";
   }
   if ($("chk_NEB").checked){
     countChecked++;
@@ -4182,25 +4149,24 @@ function buildMedCardPayloadFromForm(){
   if ($("chk_CONSULT").checked){
     countChecked++;
     const txt = $("text_CONSULT").value.trim();
-    const dt = $("date_CONSULT").value ? formatThaiDateShort($("date_CONSULT").value) : "";
-    cols["consult"] = [txt, dt].filter(Boolean).join(" ") || "Consult";
+    if (txt) saveConsultToMemory(txt);
+    cols["consult"] = txt || "Consult";
   }
   if ($("chk_FLUSH").checked){
     countChecked++;
-    const selVal = $("sel_FLUSH").value || "06.00 , 18.00 น.";
-    const ts = collectTimes("FLUSH", 8);
-    cols["Flushing"] = ts.length ? `${ts.join(" , ")} น.` : (selVal === "กำหนดเอง" ? "Flushing" : selVal);
+    const selVal = $("sel_FLUSH").value || "06.00 น.";
+    cols["Flushing"] = selVal;
   }
   if ($("chk_HC2").checked){
     countChecked++;
     const dt = $("date_HC2").value ? formatThaiDateShort($("date_HC2").value) : "";
-    const ts = collectTimes("HC2", 8);
+    const ts = collectTimes("HC2", 1);
     cols["H/C day 2"] = [dt, ts.length ? `${ts.join(" , ")} น.` : ""].filter(Boolean).join(" ") || "H/C day 2";
   }
   if ($("chk_HC5").checked){
     countChecked++;
     const dt = $("date_HC5").value ? formatThaiDateShort($("date_HC5").value) : "";
-    const ts = collectTimes("HC5", 8);
+    const ts = collectTimes("HC5", 1);
     cols["H/C day 5"] = [dt, ts.length ? `${ts.join(" , ")} น.` : ""].filter(Boolean).join(" ") || "H/C day 5";
   }
   if ($("chk_OTHER").checked){
@@ -4222,6 +4188,7 @@ function buildMedCardPayloadFromForm(){
 }
 
 function populateMedCardFormFromRecord(rec){
+  renderConsultDatalist();
   if (rec["เตียง"] && !dropdowns.beds.includes(rec["เตียง"])){
     dropdowns.beds.push(rec["เตียง"]);
     renderAllDropdownSelects();
@@ -4283,32 +4250,70 @@ function populateMedCardFormFromRecord(rec){
   }
   if (rec["LAB 1"]){
     $("chk_LAB1").checked = true; toggleOrderBox("LAB1");
-    const pL1 = parseSavedDateAndTime(rec["LAB 1"]);
-    $("text_LAB1").value = rec["LAB 1"].replace(/,\s*\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
+    const rawL1 = String(rec["LAB 1"]);
+    const pL1 = parseSavedDateAndTime(rawL1);
+    const timesL1 = rawL1.match(/ ([01]?\d|2[0-4])\.[0-5]\d /g) || [];
+    $("text_LAB1").value = rawL1.replace(/,\s*\d{1,2}\s*[ก-๎.]{2,15}\s*\d{2,4}/g, "").replace(/,?\s*([01]?\d|2[0-4])\.[0-5]\d(\s*,\s*([01]?\d|2[0-4])\.[0-5]\d)*\s*น\.?/g, "").trim();
     if (pL1.dateISO) $("date_LAB1").value = pL1.dateISO;
-    if (pL1.timeStr) $("t_LAB1_1").value = pL1.timeStr;
+    if (timesL1[0]) $("t_LAB1_1").value = timesL1[0];
+    if (timesL1[1]) $("t_LAB1_2").value = timesL1[1];
   }
   if (rec["LAB 2"]){
     $("chk_LAB2").checked = true; toggleOrderBox("LAB2");
-    const pL2 = parseSavedDateAndTime(rec["LAB 2"]);
-    $("text_LAB2").value = rec["LAB 2"].replace(/,\s*\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
+    const rawL2 = String(rec["LAB 2"]);
+    const pL2 = parseSavedDateAndTime(rawL2);
+    const timesL2 = rawL2.match(/ ([01]?\d|2[0-4])\.[0-5]\d /g) || [];
+    $("text_LAB2").value = rawL2.replace(/,\s*\d{1,2}\s*[ก-๎.]{2,15}\s*\d{2,4}/g, "").replace(/,?\s*([01]?\d|2[0-4])\.[0-5]\d(\s*,\s*([01]?\d|2[0-4])\.[0-5]\d)*\s*น\.?/g, "").trim();
     if (pL2.dateISO) $("date_LAB2").value = pL2.dateISO;
-    if (pL2.timeStr) $("t_LAB2_1").value = pL2.timeStr;
+    if (timesL2[0]) $("t_LAB2_1").value = timesL2[0];
+    if (timesL2[1]) $("t_LAB2_2").value = timesL2[1];
   }
   if (rec["Film X-ray"]){
     $("chk_FILM").checked = true; toggleOrderBox("FILM");
-    const pFm = parseSavedDateAndTime(rec["Film X-ray"]);
-    $("text_FILM").value = rec["Film X-ray"].replace(/,\s*\d{1,2}\s*[\u0E01-\u0E4E.]{2,15}\s*\d{2,4}/g, "").replace(/,\s*[01]?\d\.[0-5]\d\s*น\.?/g, "").trim();
+    const rawFm = String(rec["Film X-ray"]);
+    const pFm = parseSavedDateAndTime(rawFm);
+    $("text_FILM").value = rawFm.replace(/,\s*\d{1,2}\s*[ก-๎.]{2,15}\s*\d{2,4}/g, "").replace(/,?\s*([01]?\d|2[0-4])\.[0-5]\d\s*น\.?/g, "").trim();
     if (pFm.dateISO) $("date_FILM").value = pFm.dateISO;
     if (pFm.timeStr) $("t_FILM_1").value = pFm.timeStr;
   }
-  if (rec["NPO for LAB"]){ $("chk_NPO").checked = true; toggleOrderBox("NPO"); $("t_NPO_1").value = String(rec["NPO for LAB"]).replace(/[^0-9.]/g, ""); }
+  if (rec["NPO for LAB"]){
+    $("chk_NPO").checked = true; toggleOrderBox("NPO");
+    const npoTimes = String(rec["NPO for LAB"]).match(/ ([01]?\d|2[0-4])\.[0-5]\d /g) || [];
+    if (npoTimes[0]) $("t_NPO_1").value = npoTimes[0];
+    if (npoTimes[1]) $("t_NPO_2").value = npoTimes[1];
+  }
   if (rec["ยา Stat, one day 1"]){ $("chk_STAT1").checked = true; toggleOrderBox("STAT1"); $("text_STAT1").value = rec["ยา Stat, one day 1"]; }
   if (rec["ยา stat, one day 2"]){ $("chk_STAT2").checked = true; toggleOrderBox("STAT2"); $("text_STAT2").value = rec["ยา stat, one day 2"]; }
-  if (rec["ทำแผล"]){ $("chk_WOUND").checked = true; toggleOrderBox("WOUND"); $("text_WOUND").value = rec["ทำแผล"]; }
+  if (rec["ทำแผล"]){
+    $("chk_WOUND").checked = true; toggleOrderBox("WOUND");
+    const rawW = String(rec["ทำแผล"]).trim();
+    const wTimes = rawW.match(/ ([01]?\d|2[0-4])\.[0-5]\d /g) || [];
+    let wRest = rawW.replace(/เวลา\s*([01]?\d|2[0-4])\.[0-5]\d(\s*,\s*([01]?\d|2[0-4])\.[0-5]\d)*\s*น\.?/g, "").trim();
+    if (/^BID /i.test(wRest)){
+      $("sel_WOUND").value = "BID";
+      wRest = wRest.replace(/^BID /i, "").trim();
+    } else if (/^OD /i.test(wRest)){
+      $("sel_WOUND").value = "OD";
+      wRest = wRest.replace(/^OD /i, "").trim();
+    }
+    $("text_WOUND").value = wRest;
+    if (wTimes[0]) $("t_WOUND_1").value = wTimes[0];
+    if (wTimes[1]) $("t_WOUND_2").value = wTimes[1];
+  }
   if (rec["พ่นยา 1"]){ $("chk_NEB").checked = true; toggleOrderBox("NEB"); $("text_NEB").value = rec["พ่นยา 1"]; }
-  if (rec["consult"]){ $("chk_CONSULT").checked = true; toggleOrderBox("CONSULT"); $("text_CONSULT").value = rec["consult"]; }
-  if (rec["Flushing"]){ $("chk_FLUSH").checked = true; toggleOrderBox("FLUSH"); $("sel_FLUSH").value = rec["Flushing"]; }
+  if (rec["consult"]){
+    $("chk_CONSULT").checked = true; toggleOrderBox("CONSULT");
+    $("text_CONSULT").value = rec["consult"];
+    saveConsultToMemory(rec["consult"]);
+  }
+  if (rec["Flushing"]){
+    $("chk_FLUSH").checked = true; toggleOrderBox("FLUSH");
+    const flVal = String(rec["Flushing"]).trim();
+    const selFl = $("sel_FLUSH");
+    if (flVal.includes("06.00") && flVal.includes("18.00")) selFl.value = "06.00 , 18.00 น.";
+    else if (flVal.includes("18.00")) selFl.value = "18.00 น.";
+    else selFl.value = "06.00 น.";
+  }
 
   const baseRecISO = toInputDateValue(rec["วันที่"], false);
   const rawHc2 = pickFieldByPrefix(rec, ["H/C day 2", "H/C2", "H/C day2", "HC day 2"], ["H/C day 2", "H/C2", "HC2"]);
@@ -4489,19 +4494,37 @@ function syncMobileStickyOffsets(){
   const navH = navEl ? navEl.offsetHeight : 48;
   if (bedsEl) bedsEl.style.top = navH + "px";
   if (formHdr){
-    formHdr.style.top = (navH + 6) + "px";
+    formHdr.style.top = "auto";
     formHdr.style.bottom = "auto";
   }
 }
 window.addEventListener("resize", syncMobileStickyOffsets);
 
+let pendingSwitchPatientId = null;
+
 function selectMedCardBed(id){
   const isEditingInForm = !$("mcStandaloneForm").classList.contains("hidden");
+  if (isEditingInForm && String(id) !== String(mcAppState.editingId || "")){
+    const nextRec = medCardRecords.find(r => r.ID === id);
+    pendingSwitchPatientId = id;
+    if ($("switchPtModalTitle")){
+      $("switchPtModalTitle").textContent = nextRec
+        ? `เปลี่ยนไปยัง เตียง ${nextRec["เตียง"]} — ${nextRec["ชื่อ-นามสกุล"]}`
+        : "เปลี่ยนการ์ดผู้ป่วยรายใหม่";
+    }
+    $("switchPatientConfirmModal").classList.remove("hidden");
+    return;
+  }
+
+  proceedSwitchMedCardBed(id, false);
+}
+
+function proceedSwitchMedCardBed(id, keepFormMode = false){
   mcAppState.selectedId = id;
   mcAppState.showAllCards = false;
   updateSelectedBedCardHighlight(id);
 
-  if (isEditingInForm){
+  if (keepFormMode){
     const rec = medCardRecords.find(r => r.ID === id);
     if (rec){
       openMedCardFormMode(null, rec);
@@ -4517,6 +4540,61 @@ function selectMedCardBed(id){
     detailBox.classList.remove("mc-swap-smooth");
     void detailBox.offsetWidth;
     detailBox.classList.add("mc-swap-smooth");
+  }
+}
+
+function cancelSwitchPatientModal(){
+  pendingSwitchPatientId = null;
+  $("switchPatientConfirmModal").classList.add("hidden");
+}
+
+function confirmSwitchPatientDiscard(){
+  const targetId = pendingSwitchPatientId;
+  pendingSwitchPatientId = null;
+  $("switchPatientConfirmModal").classList.add("hidden");
+  if (targetId) proceedSwitchMedCardBed(targetId, true);
+}
+
+function confirmSwitchPatientSaveNow(){
+  const targetId = pendingSwitchPatientId;
+  const errBox = $("mcFormErr");
+  errBox.classList.add("hidden");
+
+  const res = buildMedCardPayloadFromForm();
+  if (res.error){
+    $("switchPatientConfirmModal").classList.add("hidden");
+    errBox.textContent = res.error;
+    errBox.classList.remove("hidden");
+    errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const payload = res.data;
+  const isEdit = Boolean(mcAppState.editingId);
+  if (isEdit){
+    const idx = medCardRecords.findIndex(r => r.ID === payload.ID);
+    if (idx >= 0) medCardRecords[idx] = { _order: Date.now(), ...payload };
+    else medCardRecords.push({ _order: Date.now(), ...payload });
+  } else {
+    medCardRecords.push({ _order: Date.now(), ...payload });
+  }
+
+  autoPruneVipQueue();
+  populateQuickSelectDropdowns();
+  renderDashboard();
+  renderMedCardBedsPane();
+  showFloatingToast("บันทึก MED CARD ทันทีสำเร็จ", `เตียง ${payload["เตียง"]} • ${payload["ชื่อ-นามสกุล"]}`, false);
+
+  postToGoogleSheetsFast({
+    action: isEdit ? "updateMedCard" : "addMedCard",
+    sheet: "medcard",
+    data: payload
+  });
+
+  pendingSwitchPatientId = null;
+  $("switchPatientConfirmModal").classList.add("hidden");
+  if (targetId){
+    proceedSwitchMedCardBed(targetId, true);
   }
 }
 
