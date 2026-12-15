@@ -1632,12 +1632,13 @@ body.medcard-app-mode .chip.gold{
     flex-direction:row;
     align-items:center;
     justify-content:space-between;
-    padding:10px 14px;
+    padding:8px 12px;
+    height:56px;
     position:sticky;
     top:0;
-    z-index:42;
-    border-radius:0 0 22px 22px;
-    box-shadow:0 8px 22px -6px rgba(45,68,128,.42);
+    z-index:60;
+    border-radius:0;
+    box-shadow:0 4px 16px -4px rgba(11, 37, 69, .45);
   }
   .mc-pane-nav::after{display:none}
   .mc-brand-header{
@@ -1645,18 +1646,18 @@ body.medcard-app-mode .chip.gold{
     text-align:left;
     padding:0;
     margin:0;
-    gap:10px;
+    gap:8px;
   }
   .mc-mini-logo{
     margin-bottom:0;
-    width:40px;
-    height:40px;
-    font-size:13px;
+    width:36px;
+    height:36px;
+    font-size:12px;
     flex:none;
   }
   .mc-mini-logo span{font-size:7.5px;margin-top:2px}
-  .mc-brand-title{font-size:14px}
-  .mc-brand-sub{font-size:10.5px}
+  .mc-brand-title{font-size:13.5px}
+  .mc-brand-sub{font-size:10px}
   /* Hide desktop sidebar nav icons on mobile; use bottom bar instead */
   .mc-pane-nav > .mc-nav-icon{
     display:none !important;
@@ -1668,43 +1669,103 @@ body.medcard-app-mode .chip.gold{
     gap:6px;
   }
   .mc-nav-back-btn{
-    padding:7px 11px;
+    padding:6px 10px;
     font-size:11px;
   }
 
-  /* Horizontal Swipeable Bed Ticket Strip on Mobile App */
+  /* Sticky Horizontal Swipeable Bed Ticket Strip on Mobile App (Always visible on top!) */
   .mc-pane-beds{
+    position:sticky;
+    top:56px;
+    z-index:55;
     max-height:none;
     border-right:none;
-    border-bottom:1.5px solid #dde2f0;
-    padding:12px 12px 10px;
-    background:#f4f6fc;
+    border-bottom:2px solid #9ec5ff;
+    padding:8px 10px 8px;
+    background:rgba(235, 244, 255, 0.96);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 8px 20px -10px rgba(13, 59, 102, .32);
   }
   .mc-beds-header{
-    padding:12px;
-    border-radius:18px;
-    margin-bottom:10px;
+    padding:7px 10px;
+    border-radius:14px;
+    margin-bottom:7px;
   }
-  .mc-beds-top h2{font-size:15px}
+  .mc-beds-top{
+    margin-bottom:6px;
+  }
+  .mc-beds-top h2{font-size:13.5px}
+  .mc-pill-search-wrap{
+    padding:5px 10px;
+  }
+  .mc-pill-search-ic{
+    width:20px;
+    height:20px;
+    font-size:10px;
+  }
+  .mc-bed-search{
+    font-size:12px;
+  }
   .mc-beds-list{
     flex-direction:row;
     overflow-x:auto;
     overflow-y:hidden;
-    padding:2px 2px 8px;
-    gap:10px;
+    padding:2px 2px 4px;
+    gap:8px;
     scroll-snap-type:x mandatory;
     -webkit-overflow-scrolling:touch;
   }
   .mc-bed-item{
-    min-width:235px;
-    max-width:255px;
+    min-width:195px;
+    max-width:225px;
     flex:0 0 auto;
     scroll-snap-align:start;
-    padding:11px 14px;
-    border-radius:18px;
+    padding:8px 11px;
+    border-radius:14px;
   }
   .mc-bed-item::before, .mc-bed-item::after{display:none}
-  .mc-bed-patient{font-size:14px}
+  .mc-ticket-top{padding-bottom:5px;gap:6px}
+  .mc-bed-num{font-size:15px;padding:2px 9px;border-radius:10px}
+  .mc-ticket-pill-btn{font-size:9.5px;padding:3px 8px}
+  .mc-bed-patient{font-size:13px;margin-top:5px}
+  .mc-bed-sub{font-size:10.5px;margin-top:2px}
+
+  /* Sticky Form Patient Banner right below the Bed Strip on Mobile */
+  #mcFormStickyHeader{
+    position:sticky !important;
+    top:198px !important;
+    z-index:50 !important;
+    background:linear-gradient(135deg, #0d3b66 0%, #175298 100%) !important;
+    color:#ffffff !important;
+    border:1.5px solid #9ec5ff !important;
+    border-radius:16px !important;
+    padding:10px 12px !important;
+    margin:0 0 12px 0 !important;
+    box-shadow:0 10px 24px -8px rgba(8, 32, 72, .55) !important;
+  }
+  #mcFormStickyHeader #mcFormTitle{
+    color:#ffffff !important;
+    font-size:15px !important;
+    line-height:1.25 !important;
+  }
+  #mcFormStickyHeader #mcFormStepBadge{
+    background:rgba(255,255,255,.18) !important;
+    color:#ffd166 !important;
+    border:1px solid rgba(255,209,102,.45);
+    font-size:10.5px;
+  }
+  #mcFormStickyHeader .btn.sm{
+    background:rgba(255,255,255,.18);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.35);
+    padding:6px 10px;
+    font-size:11px;
+  }
+  #mcFormStickyHeader .btn.gold{
+    padding:7px 12px;
+    font-size:11.5px;
+  }
 
   /* Right Workspace Full App Card on Mobile */
   .mc-pane-work{
@@ -2416,14 +2477,14 @@ body.medcard-app-mode .chip.gold{
 
     <!-- โหมด B: แบบฟอร์มกรอก / แก้ไขข้อมูล MED CARD -->
     <form id="mcStandaloneForm" class="hidden" onsubmit="handleMedCardSave(event)" novalidate>
-      <div class="mc-work-topbar" style="position:sticky;top:-20px;z-index:15;background:#ffffff;padding-top:12px;margin-top:-12px;box-shadow:0 6px 14px -10px rgba(30,60,60,.25)">
-        <div>
+      <div id="mcFormStickyHeader" class="mc-work-topbar" style="position:sticky;top:-18px;z-index:25;background:#ffffff;padding-top:12px;margin-top:-12px;box-shadow:0 8px 20px -10px rgba(13,59,102,.32);border:1.5px solid #bfd7ff">
+        <div style="min-width:0;flex:1">
           <span class="chip gold" id="mcFormStepBadge">STEP 1: เลือกเตียง &amp; เลือกผู้ป่วยจาก Admit</span>
-          <h2 id="mcFormTitle" style="font-size:20px;color:var(--green);margin-top:4px">เพิ่มรายการ MED CARD</h2>
+          <h2 id="mcFormTitle" style="font-size:19px;color:var(--mc-indigo);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">เพิ่มรายการ MED CARD</h2>
         </div>
-        <div class="row">
+        <div class="row" style="flex:none">
           <button class="btn sm" type="button" onclick="setMedCardRightMode('detail')">ยกเลิก</button>
-          <button id="mcSaveBtnTop" class="btn gold" type="submit">💾 บันทึก MED CARD</button>
+          <button id="mcSaveBtnTop" class="btn gold" type="submit">💾 บันทึก</button>
         </div>
       </div>
 
@@ -3275,6 +3336,7 @@ function setMedCardRightMode(mode){
   if (mode === "doList") renderDoListPane();
   if (mode === "selectPrint") renderSelectPrintPane();
   if (mode === "vipQueue") renderVipQueuePane();
+  requestAnimationFrame(syncMobileStickyOffsets);
 }
 
 function openBedOverviewMap(){
@@ -3459,7 +3521,11 @@ function onQuickBedSelectChange(bedVal){
     renderAllDropdownSelects();
   }
   $("mcFormBed").value = bedVal;
+  const ptNm = ($("mcFormName")?.value || "").trim();
+  $("mcFormStepBadge").textContent = `กำลังลงข้อมูล • เตียง ${bedVal}`;
+  if (ptNm) $("mcFormTitle").textContent = `เตียง ${bedVal} • ${ptNm}`;
   refreshInputFilledStates();
+  syncMobileStickyOffsets();
 }
 
 function onQuickPatientSelectChange(idxStr){
@@ -3490,7 +3556,10 @@ function onQuickPatientSelectChange(idxStr){
     }
     $("mcFormDoctor").value = doc;
   }
+  const curBed = ($("mcFormBed")?.value || "").trim();
+  $("mcFormTitle").textContent = curBed ? `เตียง ${curBed} • ${pt["ชื่อ-นามสกุล"]}` : `${pt["ชื่อ-นามสกุล"]} (AN: ${pt["AN"] || "-"})`;
   refreshInputFilledStates();
+  syncMobileStickyOffsets();
   $("mcStepBanner").className = "alert s";
   $("mcStepBanner").textContent = `เลือกผู้ป่วยจาก M COLLECT ADMIT แล้ว: ${pt["ชื่อ-นามสกุล"]} (AN: ${pt["AN"] || "-"}, HN: ${pt["HN"] || "-"})`;
 }
@@ -3768,8 +3837,8 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
   setMedCardRightMode("form");
 
   if (editRecord){
-    $("mcFormStepBadge").textContent = `แก้ไข MED CARD • เตียง ${editRecord["เตียง"]}`;
-    $("mcFormTitle").textContent = `แก้ไขรายการ: ${editRecord["ชื่อ-นามสกุล"]}`;
+    $("mcFormStepBadge").textContent = `กำลังแก้ไข • เตียง ${editRecord["เตียง"]} (AN: ${editRecord["AN"] || "-"})`;
+    $("mcFormTitle").textContent = `เตียง ${editRecord["เตียง"]} • ${editRecord["ชื่อ-นามสกุล"]}`;
     $("mcStepBanner").className = "alert i";
     $("mcStepBanner").textContent = "แก้ไขรายการสารน้ำ (IV fluid) ยาต่อเนื่อง หัตถการ หรือเวลา แล้วกดบันทึก MED CARD ในระบบ";
     populateMedCardFormFromRecord(editRecord); refreshInputFilledStates();
@@ -4220,14 +4289,35 @@ function updateSelectedBedCardHighlight(id){
   });
 }
 
+function syncMobileStickyOffsets(){
+  if (window.innerWidth > 820) return;
+  const navEl = document.querySelector(".mc-pane-nav");
+  const bedsEl = document.querySelector(".mc-pane-beds");
+  const formHdr = $("mcFormStickyHeader");
+  const navH = navEl ? navEl.offsetHeight : 56;
+  if (bedsEl) bedsEl.style.top = navH + "px";
+  const bedsH = bedsEl ? bedsEl.offsetHeight : 142;
+  if (formHdr) formHdr.style.top = (navH + bedsH + 4) + "px";
+}
+window.addEventListener("resize", syncMobileStickyOffsets);
+
 function selectMedCardBed(id){
-  if (mcAppState.selectedId === id && !mcAppState.showAllCards && !$("mcRightDetailPane").classList.contains("hidden")){
-    return;
-  }
+  const isEditingInForm = !$("mcStandaloneForm").classList.contains("hidden");
   mcAppState.selectedId = id;
   mcAppState.showAllCards = false;
   updateSelectedBedCardHighlight(id);
+
+  if (isEditingInForm){
+    const rec = medCardRecords.find(r => r.ID === id);
+    if (rec){
+      openMedCardFormMode(null, rec);
+      syncMobileStickyOffsets();
+      return;
+    }
+  }
+
   setMedCardRightMode("detail");
+  syncMobileStickyOffsets();
   const detailBox = $("mcDetailBodyContainer");
   if (detailBox){
     detailBox.classList.remove("mc-swap-smooth");
