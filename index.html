@@ -1500,18 +1500,11 @@ body.medcard-app-mode .chip.gold{
     padding:0 0 84px 0 !important;
     overflow-x:hidden;
   }
-  body::before{
-    width:220px;
-    height:220px;
-    top:-90px;
-    left:-90px;
-    opacity:.65;
-  }
-  body::after{
-    display:none;
+  body::before, body::after{
+    display:none !important;
   }
 
-  /* ===== MOBILE APP SHELL: MC IPD3 ===== */
+  /* ===== MOBILE APP SHELL: MC IPD3 (CLEAN & COMPACT) ===== */
   .app{
     grid-template-columns:1fr;
     border-radius:0;
@@ -1527,11 +1520,11 @@ body.medcard-app-mode .chip.gold{
     top:0;
     z-index:40;
     background:linear-gradient(135deg, var(--green-dark) 0%, var(--green) 100%);
-    box-shadow:0 6px 20px -6px rgba(25,45,45,.38);
-    border-bottom:2px solid rgba(212,160,32,.45);
+    box-shadow:0 4px 14px -4px rgba(25,45,45,.32);
+    border-bottom:1.5px solid rgba(212,160,32,.4);
   }
   .brand{
-    padding:10px 14px;
+    padding:8px 14px;
     display:flex;
     gap:10px;
     align-items:center;
@@ -1541,82 +1534,82 @@ body.medcard-app-mode .chip.gold{
   }
   .logo{
     margin:0;
-    width:44px;
-    height:44px;
+    width:38px;
+    height:38px;
     flex:none;
     border-width:2px;
   }
-  .logo b{font-size:15px}
-  .logo span{font-size:8px;margin-top:2px;letter-spacing:1px}
-  .brand h1{font-size:14.5px;letter-spacing:1px}
-  .brand p{font-size:11px;margin-top:1px}
+  .logo b{font-size:14px}
+  .logo span{font-size:7.5px;margin-top:1px;letter-spacing:1px}
+  .brand h1{font-size:14px;letter-spacing:.8px}
+  .brand p{font-size:10.5px;margin-top:0}
   nav.snav, .side-foot{display:none !important}
 
   main{
-    padding:12px 12px 24px;
+    padding:10px 10px 22px;
   }
   .bar{
-    border-radius:20px;
-    padding:14px 14px;
-    margin-bottom:14px;
-    gap:10px;
-    box-shadow:0 8px 20px -12px rgba(30,55,55,.22);
+    border-radius:16px;
+    padding:10px 12px;
+    margin-bottom:10px;
+    gap:8px;
+    box-shadow:0 6px 16px -10px rgba(30,55,55,.2);
   }
-  .bar h2{font-size:17px}
+  .bar h2{font-size:15.5px}
   .bar > .row{
     width:100%;
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:8px;
+    gap:6px;
   }
   .search-box{
     grid-column:1 / -1;
     min-width:100%;
-    padding:9px 14px;
+    padding:7px 12px;
   }
   .bar > .row .btn:first-of-type{
     grid-column:1 / -1;
   }
   .bar > .row .btn{
     width:100%;
-    padding:10px 12px;
-    font-size:12px;
+    padding:8px 10px;
+    font-size:11.5px;
   }
 
   /* App-style Menu Cards on Home */
   .grid.g5{
     grid-template-columns:1fr 1fr;
-    gap:10px;
+    gap:8px;
   }
   .ticket{
-    min-height:142px;
-    padding:15px 14px;
-    border-radius:20px;
+    min-height:118px;
+    padding:12px 12px;
+    border-radius:16px;
   }
   .ticket.featured, .ticket.med-ticket{
     grid-column:1 / -1;
-    min-height:124px;
+    min-height:104px;
   }
-  .ticket h3{font-size:15px}
-  .ticket p{font-size:11.5px;line-height:1.4}
-  .ticket .ic{width:38px;height:38px;border-radius:12px;font-size:13px}
+  .ticket h3{font-size:14.5px}
+  .ticket p{font-size:11px;line-height:1.35}
+  .ticket .ic{width:34px;height:34px;border-radius:10px;font-size:12px}
 
   .card{
-    border-radius:20px;
-    padding:16px 14px;
+    border-radius:16px;
+    padding:14px 12px;
   }
   .panel-dark{
-    min-height:106px;
-    padding:14px;
-    border-radius:20px;
+    min-height:96px;
+    padding:12px;
+    border-radius:16px;
   }
-  .stat{font-size:26px}
+  .stat{font-size:24px}
   .rec-cards{grid-template-columns:1fr}
 
-  /* ===== MOBILE APP SHELL: STANDALONE MED CARD ===== */
+  /* ===== MOBILE APP SHELL: STANDALONE MED CARD (CLEAN + FLOATING ISLAND) ===== */
   body.medcard-app-mode{
-    background:linear-gradient(180deg, #0b2545 0%, #164882 35%, #e4effc 100%);
-    padding:0 0 86px 0 !important;
+    background:linear-gradient(180deg, #0b2545 0%, #164882 32%, #e6f0fc 100%);
+    padding:0 0 84px 0 !important;
   }
   .medcard-shell, .medcard-shell.form-4pane{
     display:flex;
@@ -1627,18 +1620,19 @@ body.medcard-app-mode .chip.gold{
     box-shadow:none;
     background:transparent;
   }
-  /* Top App Bar for MED CARD on Mobile */
+
+  /* Compact Top App Bar for MED CARD on Mobile */
   .mc-pane-nav{
     flex-direction:row;
     align-items:center;
     justify-content:space-between;
-    padding:8px 12px;
-    height:56px;
+    padding:6px 12px;
+    height:50px;
     position:sticky;
     top:0;
-    z-index:60;
+    z-index:70;
     border-radius:0;
-    box-shadow:0 4px 16px -4px rgba(11, 37, 69, .45);
+    box-shadow:0 4px 14px -4px rgba(11, 37, 69, .45);
   }
   .mc-pane-nav::after{display:none}
   .mc-brand-header{
@@ -1650,15 +1644,14 @@ body.medcard-app-mode .chip.gold{
   }
   .mc-mini-logo{
     margin-bottom:0;
-    width:36px;
-    height:36px;
-    font-size:12px;
+    width:32px;
+    height:32px;
+    font-size:11px;
     flex:none;
   }
-  .mc-mini-logo span{font-size:7.5px;margin-top:2px}
-  .mc-brand-title{font-size:13.5px}
-  .mc-brand-sub{font-size:10px}
-  /* Hide desktop sidebar nav icons on mobile; use bottom bar instead */
+  .mc-mini-logo span{font-size:7px;margin-top:1px}
+  .mc-brand-title{font-size:13px}
+  .mc-brand-sub{display:none}
   .mc-pane-nav > .mc-nav-icon{
     display:none !important;
   }
@@ -1669,148 +1662,204 @@ body.medcard-app-mode .chip.gold{
     gap:6px;
   }
   .mc-nav-back-btn{
-    padding:6px 10px;
-    font-size:11px;
+    padding:5px 9px;
+    font-size:10.5px;
   }
 
-  /* Sticky Horizontal Swipeable Bed Ticket Strip on Mobile App (Always visible on top!) */
+  /* Bed Strip: visible when browsing, hidden during form edit to maximize screen & let Floating Island shine */
   .mc-pane-beds{
     position:sticky;
-    top:56px;
+    top:50px;
     z-index:55;
     max-height:none;
     border-right:none;
-    border-bottom:2px solid #9ec5ff;
-    padding:8px 10px 8px;
+    border-bottom:1.5px solid #9ec5ff;
+    padding:6px 10px 7px;
     background:rgba(235, 244, 255, 0.96);
     backdrop-filter:blur(16px);
     -webkit-backdrop-filter:blur(16px);
-    box-shadow:0 8px 20px -10px rgba(13, 59, 102, .32);
+    box-shadow:0 6px 16px -8px rgba(13, 59, 102, .28);
+  }
+  .medcard-shell.form-4pane .mc-pane-beds{
+    display:none !important;
   }
   .mc-beds-header{
-    padding:7px 10px;
-    border-radius:14px;
-    margin-bottom:7px;
-  }
-  .mc-beds-top{
+    padding:6px 10px;
+    border-radius:12px;
     margin-bottom:6px;
   }
-  .mc-beds-top h2{font-size:13.5px}
+  .mc-beds-top{
+    margin-bottom:5px;
+  }
+  .mc-beds-top h2{font-size:13px}
   .mc-pill-search-wrap{
-    padding:5px 10px;
+    padding:4px 10px;
   }
   .mc-pill-search-ic{
-    width:20px;
-    height:20px;
-    font-size:10px;
+    width:18px;
+    height:18px;
+    font-size:9.5px;
   }
   .mc-bed-search{
-    font-size:12px;
+    font-size:11.5px;
   }
   .mc-beds-list{
     flex-direction:row;
     overflow-x:auto;
     overflow-y:hidden;
-    padding:2px 2px 4px;
-    gap:8px;
+    padding:2px 2px 3px;
+    gap:7px;
     scroll-snap-type:x mandatory;
     -webkit-overflow-scrolling:touch;
   }
   .mc-bed-item{
-    min-width:195px;
-    max-width:225px;
+    min-width:185px;
+    max-width:215px;
     flex:0 0 auto;
     scroll-snap-align:start;
-    padding:8px 11px;
-    border-radius:14px;
+    padding:7px 10px;
+    border-radius:12px;
   }
   .mc-bed-item::before, .mc-bed-item::after{display:none}
-  .mc-ticket-top{padding-bottom:5px;gap:6px}
-  .mc-bed-num{font-size:15px;padding:2px 9px;border-radius:10px}
-  .mc-ticket-pill-btn{font-size:9.5px;padding:3px 8px}
-  .mc-bed-patient{font-size:13px;margin-top:5px}
-  .mc-bed-sub{font-size:10.5px;margin-top:2px}
+  .mc-ticket-top{padding-bottom:4px;gap:5px}
+  .mc-bed-num{font-size:14px;padding:2px 8px;border-radius:8px}
+  .mc-ticket-pill-btn{font-size:9px;padding:2px 7px}
+  .mc-bed-patient{font-size:12.5px;margin-top:4px}
+  .mc-bed-sub{font-size:10px;margin-top:2px}
 
-  /* Sticky Form Patient Banner right below the Bed Strip on Mobile (Always visible while scrolling) */
+  /* ===== DYNAMIC FLOATING PILL ISLAND FOR BED & PATIENT NAME WHEN EDITING ===== */
   #mcFormStickyHeader{
-    position:-webkit-sticky !important;
-    position:sticky !important;
-    top:var(--mc-mobile-sticky-top, 188px) !important;
-    z-index:54 !important;
-    background:linear-gradient(135deg, #0d3b66 0%, #175298 100%) !important;
+    position:fixed !important;
+    top:56px !important;
+    left:10px !important;
+    right:10px !important;
+    z-index:85 !important;
+    background:rgba(8, 30, 62, 0.94) !important;
+    backdrop-filter:blur(18px) saturate(180%) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(180%) !important;
     color:#ffffff !important;
-    border:2px solid #9ec5ff !important;
-    border-radius:16px !important;
-    padding:10px 12px !important;
-    margin:0 0 12px 0 !important;
-    box-shadow:0 12px 26px -6px rgba(8, 32, 72, .62) !important;
-    backdrop-filter:blur(12px) !important;
-    -webkit-backdrop-filter:blur(12px) !important;
+    border:1.5px solid rgba(158, 197, 255, 0.65) !important;
+    border-radius:999px !important;
+    padding:7px 10px 7px 14px !important;
+    margin:0 !important;
+    box-shadow:0 12px 28px -6px rgba(4, 18, 42, .62), 0 0 0 1px rgba(255,255,255,.12) !important;
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px !important;
+  }
+  #mcFormStickyHeader > div:first-child{
+    display:flex !important;
+    align-items:center !important;
+    gap:8px !important;
+    min-width:0 !important;
+    flex:1 !important;
+  }
+  #mcFormStickyHeader #mcFormStepBadge{
+    background:linear-gradient(135deg, #ffd166, #f4a261) !important;
+    color:#0b2545 !important;
+    border:none !important;
+    font-size:11px !important;
+    font-weight:800 !important;
+    padding:4px 9px !important;
+    border-radius:999px !important;
+    white-space:nowrap !important;
+    flex:none !important;
   }
   #mcFormStickyHeader #mcFormTitle{
     color:#ffffff !important;
-    font-size:15px !important;
-    line-height:1.25 !important;
+    font-size:13.5px !important;
+    font-weight:700 !important;
+    margin-top:0 !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+    overflow:hidden !important;
+    text-overflow:ellipsis !important;
   }
-  #mcFormStickyHeader #mcFormStepBadge{
-    background:rgba(255,255,255,.18) !important;
-    color:#ffd166 !important;
-    border:1px solid rgba(255,209,102,.45);
-    font-size:10.5px;
+  #mcFormStickyHeader .row{
+    flex:none !important;
+    gap:5px !important;
+    flex-wrap:nowrap !important;
   }
   #mcFormStickyHeader .btn.sm{
-    background:rgba(255,255,255,.18);
-    color:#fff;
-    border:1px solid rgba(255,255,255,.35);
-    padding:6px 10px;
-    font-size:11px;
+    background:rgba(255,255,255,.16) !important;
+    color:#fff !important;
+    border:1px solid rgba(255,255,255,.28) !important;
+    padding:6px 10px !important;
+    font-size:11px !important;
+    border-radius:999px !important;
   }
   #mcFormStickyHeader .btn.gold{
-    padding:7px 12px;
-    font-size:11.5px;
+    padding:6px 12px !important;
+    font-size:11.5px !important;
+    border-radius:999px !important;
+    box-shadow:0 4px 12px -2px rgba(29,99,184,.7) !important;
+  }
+
+  /* Add top breathing room inside form so content never hides underneath the floating island */
+  #mcStandaloneForm{
+    padding-top:52px !important;
+  }
+
+  /* Clean mobile screen: hide non-essential helper banners/hints on small screens */
+  #mcStepBanner,
+  .mc-kbd-hint,
+  .robot-nurse-badge{
+    display:none !important;
   }
 
   /* Right Workspace Full App Card on Mobile */
   .mc-pane-work{
     max-height:none;
-    padding:12px 12px 20px;
+    padding:10px 10px 20px;
     overflow-y:visible;
   }
   .mc-work-topbar{
-    border-radius:18px;
-    padding:12px 14px;
-    margin-bottom:12px;
+    border-radius:16px;
+    padding:10px 12px;
+    margin-bottom:10px;
   }
-  .mc-work-topbar h2{font-size:16.5px !important}
-  .mc-kbd-hint{display:none}
+  .mc-work-topbar h2{font-size:15.5px !important}
   .mc-detail-card{
-    border-radius:18px;
-    padding:14px;
+    border-radius:16px;
+    padding:12px;
   }
   .mc-hero-patient{
-    border-radius:18px;
-    padding:14px;
-    gap:12px;
+    border-radius:16px;
+    padding:12px;
+    gap:10px;
   }
   .mc-hero-bed-box{
-    padding:8px 14px;
-    min-width:76px;
+    padding:6px 12px;
+    min-width:68px;
   }
-  .mc-hero-bed-box b{font-size:22px}
-  .mc-hero-name{font-size:17.5px}
-  .mc-order-item{grid-template-columns:1fr}
-  .mc-detail-grid{grid-template-columns:105px 1fr;font-size:13px}
+  .mc-hero-bed-box b{font-size:20px}
+  .mc-hero-name{font-size:16.5px}
+  .mc-order-box{
+    padding:10px;
+    border-radius:16px;
+    gap:8px;
+  }
+  .mc-order-item{
+    grid-template-columns:1fr;
+    padding:10px 11px;
+    border-radius:14px;
+    gap:8px;
+  }
+  .mc-detail-grid{grid-template-columns:98px 1fr;font-size:12.5px}
   .medcard-shell.form-4pane .mc-pane-meds{
     max-height:none;
     border-left:none;
     border-top:2px solid #e6d19a;
-    border-radius:20px 20px 0 0;
-    padding:16px 14px 24px;
+    border-radius:18px 18px 0 0;
+    padding:14px 12px 24px;
+    margin:0 10px;
   }
 
   /* ===== MOBILE APP BOTTOM NAVIGATOR (BOTH APPS) ===== */
   .toast-stack{
-    bottom:82px;
+    bottom:78px;
     right:10px;
     width:calc(100vw - 20px);
   }
@@ -1824,12 +1873,12 @@ body.medcard-app-mode .chip.gold{
     background:rgba(46, 70, 68, 0.98);
     backdrop-filter:blur(12px);
     -webkit-backdrop-filter:blur(12px);
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    padding:5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
     justify-content:space-around;
     align-items:center;
     border-top:1.5px solid rgba(212,160,32,.4);
-    border-radius:20px 20px 0 0;
-    box-shadow:0 -10px 28px rgba(18,38,38,.32);
+    border-radius:18px 18px 0 0;
+    box-shadow:0 -8px 24px rgba(18,38,38,.3);
   }
   .mobile-bnav.hidden{
     display:none !important;
@@ -1837,7 +1886,7 @@ body.medcard-app-mode .chip.gold{
   .mobile-bnav.mc-bnav-theme{
     background:linear-gradient(135deg, rgba(11, 45, 92, 0.96), rgba(18, 66, 130, 0.98));
     border-top:1.5px solid rgba(158, 197, 255, .5);
-    box-shadow:0 -10px 28px rgba(28,42,92,.35);
+    box-shadow:0 -8px 24px rgba(28,42,92,.35);
   }
   .mb-btn{
     all:unset;
@@ -1847,18 +1896,18 @@ body.medcard-app-mode .chip.gold{
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap:3px;
+    gap:2px;
     color:#dce8e7;
     font-size:10px;
     font-weight:600;
-    padding:6px 4px;
-    border-radius:14px;
+    padding:5px 4px;
+    border-radius:12px;
     position:relative;
     transition:all .18s ease;
   }
   .mb-btn svg{
-    width:20px;
-    height:20px;
+    width:19px;
+    height:19px;
     stroke:currentColor;
     fill:none;
     stroke-width:1.9;
@@ -3507,16 +3556,9 @@ function populateQuickSelectDropdowns(){
 
 function syncQuickBedDropdown(bedVal){
   const qBed = $("mcQuickBedSelect");
-  if (qBed){
-    const matched = Array.from(qBed.options).find(o => !o.disabled && normalizeBedKey(o.value) === normalizeBedKey(bedVal));
-    qBed.value = matched ? matched.value : "";
-  }
-  const ptNm = ($("mcFormName")?.value || "").trim();
-  const cleanBed = String(bedVal || "").trim();
-  if (cleanBed || ptNm){
-    $("mcFormTitle").textContent = cleanBed && ptNm ? `เตียง ${cleanBed} • ${ptNm}` : (ptNm || `เตียง ${cleanBed}`);
-  }
-  syncMobileStickyOffsets();
+  if (!qBed) return;
+  const matched = Array.from(qBed.options).find(o => !o.disabled && normalizeBedKey(o.value) === normalizeBedKey(bedVal));
+  qBed.value = matched ? matched.value : "";
 }
 
 function onQuickBedSelectChange(bedVal){
@@ -3532,8 +3574,8 @@ function onQuickBedSelectChange(bedVal){
   }
   $("mcFormBed").value = bedVal;
   const ptNm = ($("mcFormName")?.value || "").trim();
-  $("mcFormStepBadge").textContent = `กำลังลงข้อมูล • เตียง ${bedVal}`;
-  if (ptNm) $("mcFormTitle").textContent = `เตียง ${bedVal} • ${ptNm}`;
+  $("mcFormStepBadge").textContent = `เตียง ${bedVal}`;
+  if (ptNm) $("mcFormTitle").textContent = `${ptNm}`;
   refreshInputFilledStates();
   syncMobileStickyOffsets();
 }
@@ -3567,7 +3609,8 @@ function onQuickPatientSelectChange(idxStr){
     $("mcFormDoctor").value = doc;
   }
   const curBed = ($("mcFormBed")?.value || "").trim();
-  $("mcFormTitle").textContent = curBed ? `เตียง ${curBed} • ${pt["ชื่อ-นามสกุล"]}` : `${pt["ชื่อ-นามสกุล"]} (AN: ${pt["AN"] || "-"})`;
+  if (curBed) $("mcFormStepBadge").textContent = `เตียง ${curBed}`;
+  $("mcFormTitle").textContent = `${pt["ชื่อ-นามสกุล"]} (AN: ${pt["AN"] || "-"})`;
   refreshInputFilledStates();
   syncMobileStickyOffsets();
   $("mcStepBanner").className = "alert s";
@@ -3847,8 +3890,8 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
   setMedCardRightMode("form");
 
   if (editRecord){
-    $("mcFormStepBadge").textContent = `กำลังแก้ไข • เตียง ${editRecord["เตียง"]} (AN: ${editRecord["AN"] || "-"})`;
-    $("mcFormTitle").textContent = `เตียง ${editRecord["เตียง"]} • ${editRecord["ชื่อ-นามสกุล"]}`;
+    $("mcFormStepBadge").textContent = `เตียง ${editRecord["เตียง"] || "-"}`;
+    $("mcFormTitle").textContent = `${editRecord["ชื่อ-นามสกุล"] || "-"} (AN: ${editRecord["AN"] || "-"})`;
     $("mcStepBanner").className = "alert i";
     $("mcStepBanner").textContent = "แก้ไขรายการสารน้ำ (IV fluid) ยาต่อเนื่อง หัตถการ หรือเวลา แล้วกดบันทึก MED CARD ในระบบ";
     populateMedCardFormFromRecord(editRecord); refreshInputFilledStates();
@@ -3862,8 +3905,8 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
       return;
     }
 
-    $("mcFormStepBadge").textContent = "STEP 2: เลือกเตียงว่าง & สั่งการพยาบาล";
-    $("mcFormTitle").textContent = "เพิ่ม MED CARD จากทะเบียน ADMIT";
+    $("mcFormStepBadge").textContent = "เลือกเตียง";
+    $("mcFormTitle").textContent = `${prefillPatient["ชื่อ-นามสกุล"] || "เพิ่ม MED CARD"}`;
     $("mcStepBanner").className = "alert s";
     $("mcStepBanner").innerHTML = `ดึงข้อมูลผู้ป่วยจาก Admit แล้ว: <b>${esc(prefillPatient["ชื่อ-นามสกุล"])}</b> (AN: ${esc(cleanAN)}) — <b>กรุณาเลือกเตียงว่างด้านล่าง</b>`;
 
@@ -3884,13 +3927,11 @@ function openMedCardFormMode(prefillPatient = null, editRecord = null){
     refreshInputFilledStates();
     requestAnimationFrame(() => $("mcQuickBedSelect").focus());
   } else {
-    $("mcFormStepBadge").textContent = "STEP 1: เลือกเตียงว่าง & เลือกผู้ป่วยจาก Admit";
-    $("mcFormTitle").textContent = "เพิ่มรายการ MED CARD ใหม่";
+    $("mcFormStepBadge").textContent = "เพิ่มใหม่";
+    $("mcFormTitle").textContent = "เลือกเตียง & ชื่อผู้ป่วย";
     $("mcStepBanner").className = "alert i";
     $("mcStepBanner").innerHTML = "เลือก <b>เตียงว่าง</b> และ <b>รายชื่อผู้ป่วยที่บันทึกไว้ใน M COLLECT ADMIT</b> (ป้องกันเตียงซ้ำและ AN ซ้ำอัตโนมัติ)";
   }
-  requestAnimationFrame(syncMobileStickyOffsets);
-  setTimeout(syncMobileStickyOffsets, 120);
 }
 
 function collectTimes(prefix, count){
@@ -4302,26 +4343,19 @@ function updateSelectedBedCardHighlight(id){
 }
 
 function syncMobileStickyOffsets(){
-  if (window.innerWidth > 820) return;
   const navEl = document.querySelector(".mc-pane-nav");
   const bedsEl = document.querySelector(".mc-pane-beds");
   const formHdr = $("mcFormStickyHeader");
-  const navH = navEl ? Math.round(navEl.getBoundingClientRect().height) : 56;
+  if (window.innerWidth > 820){
+    if (bedsEl) bedsEl.style.top = "";
+    if (formHdr) formHdr.style.top = "-18px";
+    return;
+  }
+  const navH = navEl ? navEl.offsetHeight : 50;
   if (bedsEl) bedsEl.style.top = navH + "px";
-  const bedsH = bedsEl ? Math.round(bedsEl.getBoundingClientRect().height) : 132;
-  const stickyTop = navH + bedsH + 4;
-  document.documentElement.style.setProperty("--mc-mobile-sticky-top", stickyTop + "px");
-  if (formHdr) formHdr.style.top = stickyTop + "px";
+  if (formHdr) formHdr.style.top = (navH + 6) + "px";
 }
 window.addEventListener("resize", syncMobileStickyOffsets);
-window.addEventListener("scroll", syncMobileStickyOffsets, { passive: true });
-if (typeof ResizeObserver !== "undefined"){
-  const mcStickyRO = new ResizeObserver(() => syncMobileStickyOffsets());
-  const _nav = document.querySelector(".mc-pane-nav");
-  const _beds = document.querySelector(".mc-pane-beds");
-  if (_nav) mcStickyRO.observe(_nav);
-  if (_beds) mcStickyRO.observe(_beds);
-}
 
 function selectMedCardBed(id){
   const isEditingInForm = !$("mcStandaloneForm").classList.contains("hidden");
