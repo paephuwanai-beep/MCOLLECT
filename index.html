@@ -1493,7 +1493,8 @@ body.medcard-app-mode .chip.gold{
   html, body{
     background:#eef3f4;
     padding:0 0 86px 0 !important;
-    overflow-x:hidden;
+    overflow-x:clip !important;
+    overflow-y:auto !important;
     -webkit-tap-highlight-color:transparent;
   }
   body::before, body::after{
@@ -1667,6 +1668,7 @@ body.medcard-app-mode .chip.gold{
     border:none;
     box-shadow:none;
     background:transparent;
+    overflow:visible !important;
   }
 
   /* Top App Bar for MED CARD */
@@ -1676,11 +1678,12 @@ body.medcard-app-mode .chip.gold{
     justify-content:space-between;
     padding:6px 12px;
     height:48px;
-    position:sticky;
-    top:0;
-    z-index:70;
+    position:-webkit-sticky !important;
+    position:sticky !important;
+    top:0 !important;
+    z-index:900 !important;
     border-radius:0;
-    background:rgba(9, 34, 72, 0.94);
+    background:rgba(9, 34, 72, 0.97);
     backdrop-filter:blur(16px);
     -webkit-backdrop-filter:blur(16px);
     box-shadow:0 4px 16px -4px rgba(5, 20, 45, .5);
@@ -1720,18 +1723,19 @@ body.medcard-app-mode .chip.gold{
 
   /* Horizontal Bed Strip — ALWAYS STICKY AT TOP EVEN WHEN SCROLLING OR EDITING FORM */
   .mc-pane-beds{
+    position:-webkit-sticky !important;
     position:sticky !important;
     top:48px !important;
-    z-index:880 !important;
+    z-index:890 !important;
     width:100% !important;
     max-height:none !important;
     border-right:none !important;
-    border-bottom:1.5px solid rgba(130, 175, 240, .65) !important;
+    border-bottom:1.5px solid rgba(130, 175, 240, .75) !important;
     padding:7px 12px 8px !important;
-    background:rgba(232, 242, 255, 0.97) !important;
+    background:rgba(232, 242, 255, 0.98) !important;
     backdrop-filter:blur(18px) !important;
     -webkit-backdrop-filter:blur(18px) !important;
-    box-shadow:0 8px 20px -8px rgba(13, 59, 102, .32) !important;
+    box-shadow:0 8px 20px -8px rgba(13, 59, 102, .35) !important;
     display:flex !important;
     flex-direction:column !important;
   }
