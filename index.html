@@ -3383,7 +3383,7 @@ function openMedCardVipQueue(){ openMedCardApp(); setMedCardRightMode("vipQueue"
 
 function openMedCardApp(prefillPatient = null){
   playActionSynth("medcard");
-  speakActionVoice("เข้าสู่ระบบ MED CARD , น้องแองจี้ สวัสดีค่ะ , พร้อมดูแลผู้ป่วยแล้ว", "th-TH", 0.82, 1.02);
+  speakActionVoice("เข้าสู่ระบบ MED CARD , น้องแองจี้ สวัสดีค่ะ พร้อมดูแลผู้ป่วยแล้วค่ะ", "th-TH", 0.82, 1.02);
   $("mainRegistryApp").classList.add("hidden");
   $("mobileBnav").classList.add("hidden");
   if ($("mcMobileBnav")) $("mcMobileBnav").classList.remove("hidden");
